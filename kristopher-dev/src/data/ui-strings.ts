@@ -29,8 +29,9 @@ export const uiStrings = {
       cta: "Hablemos",
     },
     hero: {
-      welcomeTitle: "Bienvenido/a al Portafolio de Kristopher Astudillo",
-      subtitle: "Desarrollador Full Stack · AI Engineering · Spec-Driven Development",
+      welcomeTitle: "Kristopher Astudillo",
+      subtitle: "Desarrollador Full Stack · AI Engineering",
+      pitch: "Construyo aplicaciones web de punta a punta y uso IA para entregarlas más rápido y con calidad.",
     },
     stackSection: {
       eyebrow: "Stack técnico",
@@ -577,8 +578,9 @@ export const uiStrings = {
       cta: "Let's talk",
     },
     hero: {
-      welcomeTitle: "Welcome to Kristopher Astudillo's Portfolio",
-      subtitle: "Full Stack Developer · AI Engineering · Spec-Driven Development",
+      welcomeTitle: "Kristopher Astudillo",
+      subtitle: "Full Stack Developer · AI Engineering",
+      pitch: "I build web applications end to end and use AI to ship them faster and with quality.",
     },
     stackSection: {
       eyebrow: "Tech stack",

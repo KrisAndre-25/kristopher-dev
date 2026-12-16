@@ -12,9 +12,17 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+:root { --nav-h: 60px; }
+
+html,
+body {
+  /* Mismo negro que el sitio y el footer: sin franja azulada al final ni en
+     el rebote (overscroll) de móvil y trackpad. */
+  background: rgb(var(--n-950));
+}
+
 body {
   margin: 0;
-  background: var(--black);
   color: var(--ink);
   font-family: var(--display);
   font-size: var(--t-0);
@@ -263,7 +271,7 @@ html.theme-light {
   --acc-300: 29 78 216; --acc-400: 37 99 235;
 }
 
-html.theme-light body { background: rgb(var(--n-950)); color: rgb(var(--n-200)); }
+html.theme-light body { color: rgb(var(--n-200)); }
 
 /* Cambio de tema suave, sin animar cada propiedad de la página */
 html.theme-switching *,

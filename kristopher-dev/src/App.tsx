@@ -3,7 +3,6 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { A11yProvider, useA11y } from "./hooks/useA11y";
 import { NavbarDemo } from "./components/demos/navbar-demo";
 import { HeroDemo } from "./components/demos/hero-demo";
-import { ScrollVelocityDemo } from "./components/demos/scroll-velocity-demo";
 import { SectionHeading } from "./components/SectionHeading";
 import { LoaderComponent } from "./components/ui/loader";
 import { ScrollProgress } from "./components/scroll/ScrollProgress";
@@ -97,7 +96,6 @@ export default function App() {
             <HeroDemo />
           </section>
 
-          <ScrollVelocityDemo />
 
           <section id="tecnologias" className="px-4 py-20 sm:py-24">
             <Suspense fallback={null}>

@@ -11,7 +11,6 @@ import {
   IconWorld,
   IconMail,
   IconChevronDown,
-  IconBrandGithub,
 } from "@tabler/icons-react";
 import {
   Navbar,
@@ -24,8 +23,6 @@ import {
 } from "@/components/ui/resizable-navbar";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { Download } from "lucide-react";
-import { useOnePage } from "@/data/onepage";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { scrollToId } from "@/lib/smooth-scroll";
 import { LanguageToggle } from "@/components/ui/language-toggle";
@@ -63,7 +60,6 @@ export function NavbarDemo() {
 
   const activeId = useActiveSection(items.map((item) => item.href.slice(1)));
   const activeHref = `#${activeId}`;
-  const cvLabel = useOnePage().hero.cv;
 
   // Mientras el menú móvil está abierto, los botones flotantes (chat y
   // WhatsApp) se ocultan para no tapar sus opciones.
@@ -88,7 +84,7 @@ export function NavbarDemo() {
             className="h-5 w-5 shrink-0"
             aria-hidden="true"
           />
-          <span className="sr-only xl:not-sr-only">{profile.name}</span>
+          <span>{profile.name}</span>
         </NavbarLogo>
 
         <NavLinks items={items} activeHref={activeHref} />
@@ -96,30 +92,6 @@ export function NavbarDemo() {
         <div className="relative z-20 hidden shrink-0 items-center gap-2 lg:flex">
           <ThemeToggle />
           <LanguageToggle />
-
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-neutral-200 transition hover:-translate-y-0.5 hover:border-sky-400/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
-          >
-            <IconBrandGithub className="h-[18px] w-[18px]" aria-hidden="true" />
-          </a>
-
-          {/* CV: descarga directa. En lg solo ícono + "CV"; en xl el texto completo. */}
-          <a
-            href={profile.cv}
-            download={profile.cvName}
-            aria-label={cvLabel}
-            title={cvLabel}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 px-3.5 text-sm font-semibold text-neutral-200 transition hover:-translate-y-0.5 hover:border-sky-400/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span className="xl:hidden">CV</span>
-            <span className="hidden xl:inline">{cvLabel}</span>
-          </a>
 
           <button
             type="button"
@@ -173,27 +145,6 @@ export function NavbarDemo() {
             <span className="text-xs font-medium text-neutral-400">{t.navbar.languageAria}</span>
             <LanguageToggle />
           </div>
-
-          <a
-            href={profile.cv}
-            download={profile.cvName}
-            onClick={() => setIsOpen(false)}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            {cvLabel}
-          </a>
-
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setIsOpen(false)}
-            className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
-          >
-            <IconBrandGithub className="h-4 w-4" aria-hidden="true" />
-            GitHub
-          </a>
 
           <button
             type="button"
