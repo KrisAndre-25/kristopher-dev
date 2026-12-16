@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { IconArrowUp, IconCode, IconPlayerStopFilled, IconSparkles, IconX } from "@tabler/icons-react";
+import { IconArrowUp, IconBrandWhatsapp, IconCode, IconPlayerStopFilled, IconSparkles, IconX } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string; local?: boolean };
@@ -35,7 +35,7 @@ export type AiChatStrings = {
 const ENDPOINT = "/.netlify/functions/chat";
 const MAX_CHARS = 1000;
 /** Tope por pestaña, además del límite por IP del servidor: protege la cuota. */
-const SESSION_MAX = 20;
+const SESSION_MAX = 30;
 const SESSION_KEY = "kd-chat-count";
 
 function sessionCount() {
@@ -54,7 +54,14 @@ function bumpSessionCount() {
 }
 
 /** Chat flotante con IA. Habla con la función del servidor, nunca con el proveedor de IA directo. */
-export function AiChat({ strings: s }: { strings: AiChatStrings }) {
+export function AiChat({
+  strings: s,
+  whatsapp,
+}: {
+  strings: AiChatStrings;
+  /** Acceso directo a WhatsApp, apilado sobre el botón del chat. */
+  whatsapp?: { href: string; label: string };
+}) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -82,6 +89,32 @@ export function AiChat({ strings: s }: { strings: AiChatStrings }) {
   }, [messages, streaming, error]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
+
+  // Móvil: el panel ocupa la pantalla; se bloquea el scroll del fondo y el
+  // alto sigue al viewport visible, así el input queda sobre el teclado.
+  useEffect(() => {
+    if (!open) return;
+    const mobile = window.matchMedia("(max-width: 639px)").matches;
+    if (!mobile) return;
+    const root = document.documentElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const vv = window.visualViewport;
+    const sync = () => {
+      root.style.setProperty("--chat-vh", `${vv ? vv.height : window.innerHeight}px`);
+      root.style.setProperty("--chat-top", `${vv ? vv.offsetTop : 0}px`);
+    };
+    sync();
+    vv?.addEventListener("resize", sync);
+    vv?.addEventListener("scroll", sync);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      vv?.removeEventListener("resize", sync);
+      vv?.removeEventListener("scroll", sync);
+      root.style.removeProperty("--chat-vh");
+      root.style.removeProperty("--chat-top");
+    };
+  }, [open]);
 
   const close = () => {
     setOpen(false);
@@ -172,16 +205,34 @@ export function AiChat({ strings: s }: { strings: AiChatStrings }) {
 
   return (
     <>
+      {whatsapp && !open && (
+        <a
+          href={whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={whatsapp.label}
+          title={whatsapp.label}
+          className="fixed right-4 z-[150] flex h-12 w-12 items-center justify-center rounded-full max-lg:[html[data-nav-open]_&]:hidden border border-white/10 bg-neutral-950/90 text-[#25D366] shadow-lg shadow-black/40 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#25D366]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+          style={{ bottom: "calc(max(1rem, env(safe-area-inset-bottom)) + 3.75rem)" }}
+        >
+          <IconBrandWhatsapp className="h-6 w-6" aria-hidden="true" />
+        </a>
+      )}
       <button
         ref={triggerRef}
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
         aria-expanded={open}
         aria-controls={open ? titleId : undefined}
-        className="fixed bottom-4 right-4 z-[150] flex h-12 items-center gap-2 rounded-full border border-sky-400/40 bg-neutral-950/90 pl-3.5 pr-4 text-sm font-semibold text-white shadow-[0_0_30px_-8px_rgba(56,189,248,0.6)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+        style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
+        className={cn(
+          "fixed right-4 z-[150] h-12 items-center gap-2 rounded-full border max-lg:[html[data-nav-open]_&]:!hidden border-sky-400/40 bg-neutral-950/90 pl-3.5 pr-4 text-sm font-semibold text-white shadow-[0_0_30px_-8px_rgba(56,189,248,0.6)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400",
+          // En móvil el panel es pantalla completa y se cierra desde su cabecera.
+          open ? "hidden sm:flex" : "flex",
+        )}
       >
         {open ? <IconX className="h-5 w-5" aria-hidden="true" /> : <IconSparkles className="h-5 w-5 text-sky-300" aria-hidden="true" />}
-        <span className={cn(open && "sr-only sm:not-sr-only")}>{open ? s.close : s.triggerLabel}</span>
+        <span>{open ? s.close : s.triggerLabel}</span>
       </button>
 
       <AnimatePresence>
@@ -197,9 +248,9 @@ export function AiChat({ strings: s }: { strings: AiChatStrings }) {
             onKeyDown={(e) => {
               if (e.key === "Escape") close();
             }}
-            className="fixed inset-x-3 bottom-20 z-[150] flex max-h-[min(70vh,600px)] flex-col overflow-hidden rounded-2xl border border-white/10 bg-neutral-950/95 shadow-2xl backdrop-blur-xl sm:inset-x-auto sm:right-4 sm:w-[400px]"
+            className="fixed inset-x-0 top-[var(--chat-top,0px)] z-[160] flex h-[var(--chat-vh,100dvh)] max-w-full flex-col overflow-hidden bg-neutral-950 sm:inset-x-auto sm:bottom-20 sm:right-4 sm:top-auto sm:z-[150] sm:h-auto sm:max-h-[min(70dvh,600px)] sm:w-[400px] sm:rounded-2xl sm:border sm:border-white/10 sm:bg-neutral-950/95 sm:shadow-2xl sm:backdrop-blur-xl"
           >
-            <header className="flex items-start gap-3 border-b border-white/10 px-4 py-3">
+            <header className="flex shrink-0 items-start gap-3 border-b border-white/10 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-3">
               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-400/10 text-sky-300 ring-1 ring-sky-400/20">
                 <IconSparkles className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -215,13 +266,13 @@ export function AiChat({ strings: s }: { strings: AiChatStrings }) {
                 type="button"
                 onClick={close}
                 aria-label={s.close}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-neutral-400 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-neutral-400 sm:h-8 sm:w-8 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
               >
                 <IconX className="h-4 w-4" aria-hidden="true" />
               </button>
             </header>
 
-            <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite" aria-busy={streaming}>
+            <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overflow-x-hidden overscroll-contain px-4 py-4 [-webkit-overflow-scrolling:touch]" aria-live="polite" aria-busy={streaming}>
               <Bubble role="assistant">{s.greeting}</Bubble>
               {s.credit && (
                 <p className="flex items-start gap-1.5 pl-1 text-[0.68rem] leading-snug text-neutral-500">
@@ -267,7 +318,7 @@ export function AiChat({ strings: s }: { strings: AiChatStrings }) {
               )}
             </div>
 
-            <form onSubmit={onSubmit} className="border-t border-white/10 p-3">
+            <form onSubmit={onSubmit} className="shrink-0 border-t border-white/10 bg-neutral-950 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-3">
               <div className="flex items-end gap-2 rounded-xl border border-white/10 bg-neutral-900 p-1.5 focus-within:border-sky-400/60">
                 <label htmlFor={`${titleId}-input`} className="sr-only">
                   {s.inputLabel}
@@ -281,14 +332,14 @@ export function AiChat({ strings: s }: { strings: AiChatStrings }) {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={onKeyDown}
                   placeholder={s.placeholder}
-                  className="max-h-28 min-h-[2.25rem] flex-1 resize-none bg-transparent px-2 py-2 text-sm text-white outline-none placeholder:text-neutral-500"
+                  className="max-h-28 min-h-[2.75rem] min-w-0 flex-1 resize-none bg-transparent px-2 py-2.5 text-base text-white outline-none placeholder:text-neutral-500 sm:min-h-[2.25rem] sm:py-2 sm:text-sm"
                 />
                 {streaming ? (
                   <button
                     type="button"
                     onClick={stop}
                     aria-label={s.stop}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-neutral-950 transition hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-neutral-950 sm:h-9 sm:w-9 transition hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
                   >
                     <IconPlayerStopFilled className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -297,7 +348,7 @@ export function AiChat({ strings: s }: { strings: AiChatStrings }) {
                     type="submit"
                     aria-label={s.send}
                     disabled={!input.trim()}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-400 text-neutral-950 transition hover:bg-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sky-400 sm:h-9 sm:w-9 text-neutral-950 transition hover:bg-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <IconArrowUp className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -319,7 +370,7 @@ function Bubble({ role, children }: { role: ChatMessage["role"]; children: React
     <div className={cn("flex", isUser ? "justify-end" : "justify-start")}>
       <div
         className={cn(
-          "max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
+          "max-w-[85%] whitespace-pre-wrap break-words [overflow-wrap:anywhere] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
           isUser ? "rounded-br-md bg-sky-400 text-neutral-950" : "rounded-bl-md border border-white/10 bg-neutral-900 text-neutral-100",
         )}
       >

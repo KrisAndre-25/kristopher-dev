@@ -24,6 +24,8 @@ import {
 import { motion } from "framer-motion";
 import type { FloatingDockItem } from "@/components/ui/floating-dock";
 import { cn } from "@/lib/utils";
+import { Download } from "lucide-react";
+import { useOnePage } from "@/data/onepage";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { scrollToId } from "@/lib/smooth-scroll";
 import { LanguageToggle } from "@/components/ui/language-toggle";
@@ -59,6 +61,18 @@ export function NavbarDemo() {
 
   const activeId = useActiveSection(items.map((item) => item.href.slice(1)));
   const activeHref = `#${activeId}`;
+  const cvLabel = useOnePage().hero.cv;
+
+  // Mientras el menú móvil está abierto, los botones flotantes (chat y
+  // WhatsApp) se ocultan para no tapar sus opciones.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isOpen) root.dataset.navOpen = "";
+    else delete root.dataset.navOpen;
+    return () => {
+      delete root.dataset.navOpen;
+    };
+  }, [isOpen]);
 
   return (
     <Navbar>
@@ -72,7 +86,7 @@ export function NavbarDemo() {
             className="h-5 w-5 shrink-0"
             aria-hidden="true"
           />
-          {profile.name}
+          <span className="sr-only xl:not-sr-only">{profile.name}</span>
         </NavbarLogo>
 
         <NavLinks items={items} activeHref={activeHref} />
@@ -80,6 +94,19 @@ export function NavbarDemo() {
         <div className="relative z-20 hidden shrink-0 items-center gap-2 lg:flex">
           <ThemeToggle />
           <LanguageToggle />
+
+          {/* CV: descarga directa. En lg solo ícono + "CV"; en xl el texto completo. */}
+          <a
+            href={profile.cv}
+            download={profile.cvName}
+            aria-label={cvLabel}
+            title={cvLabel}
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 px-3.5 text-sm font-semibold text-neutral-200 transition hover:-translate-y-0.5 hover:border-sky-400/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span className="xl:hidden">CV</span>
+            <span className="hidden xl:inline">{cvLabel}</span>
+          </a>
 
           <button
             type="button"
@@ -134,6 +161,16 @@ export function NavbarDemo() {
             <LanguageToggle />
           </div>
 
+          <a
+            href={profile.cv}
+            download={profile.cvName}
+            onClick={() => setIsOpen(false)}
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            {cvLabel}
+          </a>
+
           <button
             type="button"
             onClick={() => {
@@ -141,7 +178,7 @@ export function NavbarDemo() {
               scrollToContact();
             }}
             aria-label={t.navbar.contactAria}
-            className="mt-2 w-full rounded-full bg-white px-4 py-2.5 text-center text-sm font-semibold text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+            className="w-full rounded-full bg-white px-4 py-2.5 text-center text-sm font-semibold text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
           >
             {t.navbar.hablemos}
           </button>

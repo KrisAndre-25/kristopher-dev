@@ -297,7 +297,7 @@ export const Card = ({
         layoutId={layout ? `card-${card.title}` : undefined}
         onClick={handleOpen}
         aria-label={`${card.title}: ${card.category}`}
-        className="group relative z-10 flex h-[25rem] w-64 flex-col items-start justify-start overflow-hidden rounded-3xl bg-neutral-950 text-left ring-1 ring-white/10 transition-shadow duration-300 hover:shadow-[0_24px_60px_-24px_var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 md:h-[30rem] md:w-96"
+        className="group relative z-10 flex h-[25rem] w-64 flex-col items-start justify-start overflow-hidden rounded-3xl border border-white/10 bg-neutral-950 text-left shadow-[0_18px_40px_-28px_rgba(0,0,0,0.9)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_28px_60px_-30px_rgba(0,0,0,0.95)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 motion-reduce:hover:translate-y-0 md:h-[30rem] md:w-96"
         style={{ ["--accent" as string]: accent }}
       >
         {/* Fondo: brillo y filo superior del color de la empresa */}
@@ -323,22 +323,22 @@ export const Card = ({
             )}
             <motion.p
               layoutId={layout ? `category-${card.title}` : undefined}
-              className="min-w-0 text-left font-mono text-[0.68rem] font-medium uppercase leading-snug tracking-[0.12em] text-neutral-300 md:text-xs"
+              className="line-clamp-2 flex min-h-[2.4rem] min-w-0 items-center text-left font-mono text-[0.68rem] font-medium uppercase leading-snug tracking-[0.12em] text-neutral-300 md:text-xs"
             >
               {card.category}
             </motion.p>
           </div>
           <motion.p
             layoutId={layout ? `title-${card.title}` : undefined}
-            className="mt-4 text-left font-sans text-2xl font-semibold leading-tight [text-wrap:balance] text-white md:text-3xl"
+            className="mt-4 line-clamp-2 min-h-[2lh] text-left font-sans text-2xl font-semibold leading-tight [text-wrap:balance] text-white md:text-3xl"
           >
             {card.title}
           </motion.p>
         </div>
 
-        <div className={cn("relative z-10 flex w-full flex-1 items-center justify-center px-6", card.href ? "pb-20" : "pb-12")}>
+        <div className="relative z-10 flex w-full flex-1 items-center justify-center px-6 pb-20">
           <div className="flex aspect-square w-full max-w-[9.5rem] items-center justify-center rounded-[1.75rem] bg-[#fff] shadow-2xl ring-1 ring-black/5 transition-transform duration-500 group-hover:scale-[1.04] md:max-w-[12rem]">
-            <BlurImage src={card.src} alt={alt} className="h-[70%] w-[76%] object-contain" />
+            <BlurImage src={card.src} alt={alt} className="h-[68%] w-[72%] object-contain" />
           </div>
         </div>
 

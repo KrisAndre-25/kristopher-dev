@@ -41,9 +41,6 @@ const CardDemo = lazy(() =>
 const ContactFormDemo = lazy(() =>
   import("./components/demos/contact-form-demo").then((m) => ({ default: m.ContactFormDemo })),
 );
-const ContactExtrasDemo = lazy(() =>
-  import("./components/demos/contact-extras-demo").then((m) => ({ default: m.ContactExtrasDemo })),
-);
 const AiChatDemo = lazy(() =>
   import("./components/demos/ai-chat-demo").then((m) => ({ default: m.AiChatDemo })),
 );
@@ -164,11 +161,10 @@ export default function App() {
                 </>
               }
             />
-            <div className="mx-auto grid max-w-4xl grid-cols-1 items-start gap-8 lg:grid-cols-2">
-              <div className="flex flex-col items-center">
+            <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+              <div className="flex justify-center lg:justify-start">
                 <Suspense fallback={null}>
                   <CardDemo />
-                  <ContactExtrasDemo />
                 </Suspense>
               </div>
               <div className="flex justify-center">

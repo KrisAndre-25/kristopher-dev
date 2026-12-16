@@ -31,7 +31,7 @@ export function CertificationsDemo() {
     () =>
       certifications
         .filter((c) => c.image ?? c.thumb)
-        .map((c) => ({ src: (c.image ?? c.thumb) as string, alt: c.name })),
+        .map((c) => ({ src: (c.thumb ?? c.image) as string, alt: c.name })),
     [certifications],
   );
   const withImage = useMemo(() => certifications.filter((c) => c.image ?? c.thumb), [certifications]);
@@ -74,19 +74,21 @@ export function CertificationsDemo() {
 
       {/* Lista accesible (teclado y lectores de pantalla) con los mismos destinos */}
       <nav aria-label={t.certificaciones.listLabel} className="border-t border-white/10 px-4 py-6">
-        <ul className="mx-auto flex max-w-5xl flex-wrap justify-center gap-2">
+        <ul className="mx-auto grid max-w-5xl grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((cert) => (
-            <li key={cert.id}>
+            <li key={cert.id} className="flex">
+              {/* Todas las tarjetas: mismo alto, padding y alineación */}
               <button
                 type="button"
                 onClick={() => setActive(cert)}
-                className="flex items-center gap-2 rounded-full border border-white/15 bg-neutral-900 px-4 py-2 text-left text-xs text-neutral-200 transition hover:border-sky-400/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 sm:text-sm"
+                className="flex h-[5.25rem] w-full items-center gap-3 rounded-2xl border border-white/10 bg-neutral-900/70 px-4 py-3 text-left transition hover:-translate-y-0.5 hover:border-sky-400/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
               >
-                <span className="font-mono text-[0.65rem] uppercase tracking-widest text-sky-400">{cert.org}</span>
-                <span aria-hidden="true" className="h-3 w-px bg-white/15" />
-                <span className="font-medium">{cert.name}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-mono text-[0.62rem] uppercase tracking-widest text-sky-400">{cert.org}</span>
+                  <span className="mt-1 line-clamp-2 text-sm font-medium leading-snug text-neutral-100 [text-wrap:balance]">{cert.name}</span>
+                </span>
                 {cert.verifyUrl && (
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-label={t.certificaciones.verificable} />
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" aria-label={t.certificaciones.verificable} />
                 )}
               </button>
             </li>
