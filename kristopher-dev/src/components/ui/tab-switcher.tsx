@@ -15,9 +15,9 @@ export type TabSwitcherItem = {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Tiempo que se muestra cada habilidad en el modo automático. */
-const AUTO_MS = 6000;
+const AUTO_MS = 4000;
 /** Tras una interacción manual, el modo automático espera esto antes de seguir. */
-const RESUME_MS = 12000;
+const RESUME_MS = 8000;
 
 /**
  * Acordeón numerado a la izquierda + imagen a la derecha que cambia con un
@@ -47,13 +47,14 @@ export function TabSwitcher({
   const [open, setOpen] = useState<number | null>(defaultIndex);
   const [shown, setShown] = useState(defaultIndex);
   const [playing, setPlaying] = useState(autoPlay);
-  const [hovered, setHovered] = useState(false);
   const [heldUntil, setHeldUntil] = useState(0);
   const reduced = useReducedMotion();
-  const inView = useInView(rootRef, { amount: 0.4 });
-  // Corre solo si: está activado, se ve en pantalla, el cursor no está encima,
-  // no hubo un clic reciente y el usuario no pidió reducir el movimiento.
-  const running = playing && inView && !hovered && !reduced && Date.now() >= heldUntil;
+  const inView = useInView(rootRef, { amount: 0.25 });
+  // Corre solo si: está activado, se ve en pantalla, no hubo un clic reciente y
+  // el usuario no pidió reducir el movimiento. No se pausa con el hover: el
+  // bloque ocupa todo el ancho y el cursor suele quedar encima al hacer scroll
+  // (y en táctil el "hover" nunca termina), lo que lo dejaba detenido.
+  const running = playing && inView && !reduced && Date.now() >= heldUntil;
 
   useEffect(() => {
     if (!running) return;
@@ -89,8 +90,6 @@ export function TabSwitcher({
   return (
     <div
       ref={rootRef}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       className={cn("grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16", className)}
     >
       {/* Lista */}
