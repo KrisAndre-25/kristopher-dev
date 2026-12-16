@@ -39,8 +39,13 @@ type Card = {
   /** "cover" (original) recorta; "contain" muestra la imagen completa;
    *  "logo" centra el logo en una placa clara del mismo tamaño en todas las tarjetas. */
   fit?: "cover" | "contain" | "logo";
-  /** Color del brillo de fondo en modo "logo". */
+  /** Color de la empresa en modo "logo" (brillo, filo e ícono). */
   accent?: string;
+  /** Ícono de la empresa/rubro, junto a la categoría. */
+  icon?: React.ReactNode;
+  /** Sitio publicado: muestra "Ir al sitio" en la tarjeta. */
+  href?: string;
+  hrefLabel?: string;
 };
 
 /** Alias de compatibilidad con código anterior del proyecto. */
@@ -94,8 +99,8 @@ export const Carousel = ({
 
   const handleCardClose = (index: number) => {
     if (carouselRef.current) {
-      const cardWidth = isMobile() ? 230 : 384; // (md:w-96)
-      const gap = isMobile() ? 4 : 8;
+      const cardWidth = isMobile() ? 256 : 384; // w-64 / md:w-96
+      const gap = 16; // gap-4
       const scrollPosition = (cardWidth + gap) * (index + 1);
       carouselRef.current.scrollTo({
         left: scrollPosition,
@@ -178,10 +183,13 @@ export const Card = ({
   index,
   layout = false,
   closeLabel = "Close",
+  detailLabel = "Ver detalle",
 }: {
   card: Card;
   index: number;
   layout?: boolean;
+  /** Texto de la pista "ver detalle" en la tarjeta. */
+  detailLabel?: string;
   /** Etiqueta accesible del botón de cierre. */
   closeLabel?: string;
 }) => {
@@ -276,9 +284,90 @@ export const Card = ({
       </AnimatePresence>
   );
 
+  const accent = card.accent ?? "#3b82f6";
+
+  // Tarjeta de proyecto (modo "logo"): color e ícono propios de cada empresa,
+  // logo EN EL FLUJO debajo del título (un título largo lo empuja, nunca lo
+  // tapa) y, si el proyecto está publicado, botón "Ir al sitio" visible en la
+  // tarjeta sin abrir el detalle.
+  const projectFront = (
+    <div className="relative">
+      <motion.button
+        type="button"
+        layoutId={layout ? `card-${card.title}` : undefined}
+        onClick={handleOpen}
+        aria-label={`${card.title}: ${card.category}`}
+        className="group relative z-10 flex h-[25rem] w-64 flex-col items-start justify-start overflow-hidden rounded-3xl bg-neutral-950 text-left ring-1 ring-white/10 transition-shadow duration-300 hover:shadow-[0_24px_60px_-24px_var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 md:h-[30rem] md:w-96"
+        style={{ ["--accent" as string]: accent }}
+      >
+        {/* Fondo: brillo y filo superior del color de la empresa */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: `radial-gradient(120% 70% at 50% 100%, ${accent}33, transparent 60%), linear-gradient(180deg, ${accent}14, transparent 40%)`,
+          }}
+        />
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1" style={{ background: accent }} />
+
+        <div className="relative z-10 w-full p-5 md:p-7">
+          <div className="flex items-center gap-2.5">
+            {card.icon && (
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+                style={{ color: accent, backgroundColor: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}40` }}
+              >
+                {card.icon}
+              </span>
+            )}
+            <motion.p
+              layoutId={layout ? `category-${card.title}` : undefined}
+              className="min-w-0 text-left font-mono text-[0.68rem] font-medium uppercase leading-snug tracking-[0.12em] text-neutral-300 md:text-xs"
+            >
+              {card.category}
+            </motion.p>
+          </div>
+          <motion.p
+            layoutId={layout ? `title-${card.title}` : undefined}
+            className="mt-4 text-left font-sans text-2xl font-semibold leading-tight [text-wrap:balance] text-white md:text-3xl"
+          >
+            {card.title}
+          </motion.p>
+        </div>
+
+        <div className={cn("relative z-10 flex w-full flex-1 items-center justify-center px-6", card.href ? "pb-20" : "pb-12")}>
+          <div className="flex aspect-square w-full max-w-[9.5rem] items-center justify-center rounded-[1.75rem] bg-[#fff] shadow-2xl ring-1 ring-black/5 transition-transform duration-500 group-hover:scale-[1.04] md:max-w-[12rem]">
+            <BlurImage src={card.src} alt={alt} className="h-[70%] w-[76%] object-contain" />
+          </div>
+        </div>
+
+        <span className="absolute bottom-5 right-5 z-10 font-mono text-[0.65rem] uppercase tracking-widest text-neutral-500 transition-colors group-hover:text-neutral-300">
+          {detailLabel} +
+        </span>
+      </motion.button>
+
+      {card.href && (
+        <a
+          href={card.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute bottom-4 left-4 z-20 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#fff] px-4 text-sm font-semibold text-[#0a0a0a] shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+        >
+          {card.hrefLabel ?? "Ir al sitio"}
+          <span aria-hidden="true">↗</span>
+          <span className="sr-only"> · {card.title}</span>
+        </a>
+      )}
+    </div>
+  );
+
   return (
     <>
       {typeof document !== "undefined" ? createPortal(overlay, document.body) : null}
+      {card.fit === "logo" ? (
+        projectFront
+      ) : (
       <motion.button
         type="button"
         layoutId={layout ? `card-${card.title}` : undefined}
@@ -300,28 +389,7 @@ export const Card = ({
             {card.title}
           </motion.p>
         </div>
-        {card.fit === "logo" ? (
-          <>
-            {/* Fondo uniforme: oscuro con un brillo del color del proyecto */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 z-10 bg-neutral-950"
-              style={{
-                backgroundImage: `radial-gradient(circle at 50% 62%, ${card.accent ?? "#38bdf8"}55, transparent 62%)`,
-              }}
-            />
-            {/* Placa: mismo tamaño y posición en todas las tarjetas */}
-            <div className="absolute inset-x-0 bottom-0 top-[28%] z-20 flex items-center justify-center">
-              <div className="flex aspect-square w-[72%] items-center justify-center rounded-[2rem] bg-white shadow-2xl ring-1 ring-white/30">
-                <BlurImage
-                  src={card.src}
-                  alt={alt}
-                  className="h-[72%] w-[78%] object-contain"
-                />
-              </div>
-            </div>
-          </>
-        ) : card.fit === "contain" ? (
+        {card.fit === "contain" ? (
           <>
             {/* Fondo: la misma imagen desenfocada llena la tarjeta */}
             {/* <img> simple: BlurImage añade blur-0 al cargar y, con
@@ -345,9 +413,11 @@ export const Card = ({
           <BlurImage src={card.src} alt={alt} className="absolute inset-0 z-10 object-cover" />
         )}
       </motion.button>
+      )}
     </>
   );
 };
+
 
 export const BlurImage = ({
   height,

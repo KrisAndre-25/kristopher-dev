@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, GraduationCap, Factory, Stethoscope, PartyPopper, Code2 } from "lucide-react";
 import { IconBrandGithub } from "@tabler/icons-react";
 import { Carousel, Card } from "@/components/ui/apple-cards-carousel";
 import { useContent } from "@/data/useContent";
 import { useUiStrings } from "@/data/ui-strings";
 import { studymatchImages } from "@/data/studymatch-shots";
+import { useOnePage } from "@/data/onepage";
 
 type Img = { src: string; alt: string };
 
@@ -15,8 +16,13 @@ interface ProjectEntry {
   blurb: string;
   /** Logo del proyecto: lo que se ve en su tarjeta. */
   logo: Img;
-  /** Color del brillo detrás del logo. */
+  /** Color de la empresa: brillo, filo superior e ícono de la tarjeta. */
   accent: string;
+  /** Ícono del rubro/empresa. */
+  icon: ReactNode;
+  /** Sitio publicado o repositorio: botón visible en la tarjeta. */
+  href?: string;
+  hrefLabel?: string;
   /** Galería completa, visible al abrir el proyecto. */
   gallery: Img[];
   tags: readonly string[];
@@ -101,11 +107,14 @@ export function ProjectCardsDemo() {
   const { project, experience, profile } = useContent();
   const t = useUiStrings();
   const speaknosis = experience[0];
+  const op = useOnePage().projects;
+  const lp = op.lagartopiedra;
   const timelineImages = t.trayectoriaTimeline.images;
   const dmaix = t.proyectos.dmaix;
-  const dmaixThumbs = ["dmaix/dmaix-hero.svg", "dmaix/dmaix-dmaic.svg", "dmaix/dmaix-trace.svg", "dmaix/dmaix-grade.svg"];
+  // Capturas reales de https://dmaix.netlify.app
+  const dmaixThumbs = ["dmaix/web/inicio.webp", "dmaix/web/piso-de-planta.webp", "dmaix/web/lean-six-sigma.webp", "dmaix/web/equipo.webp"];
   const smShots = studymatchImages(timelineImages.studymatchShots);
-  const dmaixImages = dmaix.cards.map((card, i) => ({ src: dmaixThumbs[i], alt: card.alt }));
+  const dmaixImages = dmaixThumbs.map((src, i) => ({ src, alt: op.dmaixShots[i] }));
 
   const PROJECTS: ProjectEntry[] = [
     {
@@ -114,7 +123,8 @@ export function ProjectCardsDemo() {
       title: project.name,
       blurb: project.summary,
       logo: { src: "LOGOS/web/studymatch.webp", alt: "Logo de StudyMatch" },
-      accent: "#22d3ee",
+      accent: "#22c3ee",
+      icon: <GraduationCap className="h-[18px] w-[18px]" strokeWidth={1.75} />,
       gallery: smShots,
       tags: project.stack,
       body: (
@@ -134,7 +144,10 @@ export function ProjectCardsDemo() {
       title: dmaix.title,
       blurb: dmaix.description,
       logo: { src: "LOGOS/web/dmaix.webp", alt: "Logo de DMAIX" },
-      accent: "#3b82f6",
+      accent: "#10b981",
+      icon: <Factory className="h-[18px] w-[18px]" strokeWidth={1.75} />,
+      href: dmaix.link,
+      hrefLabel: op.visit,
       gallery: dmaixImages,
       tags: dmaix.stack,
       body: (
@@ -164,7 +177,8 @@ export function ProjectCardsDemo() {
       title: `${t.proyectos.speaknosisTitlePrefix}${speaknosis.org}`,
       blurb: speaknosis.context,
       logo: { src: "LOGOS/speaknosis_logo.svg", alt: "Logo de Speaknosis" },
-      accent: "#40e0d0",
+      accent: "#3b6fd8",
+      icon: <Stethoscope className="h-[18px] w-[18px]" strokeWidth={1.75} />,
       gallery: [
         { src: "APS2026/speaknosis1.jpeg", alt: timelineImages.aps1Alt },
         { src: "capturas/speaknosis_img1.jpg", alt: timelineImages.speaknosisImg1Alt },
@@ -180,12 +194,40 @@ export function ProjectCardsDemo() {
       ),
     },
     {
+      id: "lagartopiedra",
+      category: lp.category,
+      title: lp.title,
+      blurb: lp.blurb,
+      logo: { src: "lagartopiedra/logo.webp", alt: "Logo de Lagartopiedra" },
+      accent: "#f59e0b",
+      icon: <PartyPopper className="h-[18px] w-[18px]" strokeWidth={1.75} />,
+      href: "https://lagartopiedra.cl",
+      hrefLabel: op.visit,
+      gallery: ["1440-1-inicio", "1440-4-eventos", "1440-5-galeria", "1440-8-contacto"].map((f, i) => ({
+        src: `lagartopiedra/${f}.webp`,
+        alt: lp.shots[i],
+      })),
+      tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "GSAP", "Lenis", "Claude Code"],
+      body: (
+        <>
+          <ComoLoHice heading={t.proyectos.comoLoHiceHeading} paragraph={lp.blurb} items={lp.features} />
+          <LinkButton href="https://lagartopiedra.cl">
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            {lp.linkLabel}
+          </LinkButton>
+        </>
+      ),
+    },
+    {
       id: "portfolio",
       category: t.proyectos.portfolioCategory,
       title: t.proyectos.portfolioTitle,
       blurb: t.proyectos.portfolioDetail,
       logo: { src: "ka-logo.png", alt: "Logo KA de Kristopher Astudillo" },
-      accent: "#2f7bff",
+      accent: "#e5e7eb",
+      icon: <Code2 className="h-[18px] w-[18px]" strokeWidth={1.75} />,
+      href: profile.githubRepo,
+      hrefLabel: op.code,
       gallery: [],
       tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "Claude Code"],
       body: (
@@ -210,6 +252,7 @@ export function ProjectCardsDemo() {
       index={index}
       layout={true}
       closeLabel={t.proyectos.cerrar}
+      detailLabel={op.detail}
       card={{
         category: `${String(index + 1).padStart(2, "0")} · ${p.category}`,
         title: p.title,
@@ -217,6 +260,9 @@ export function ProjectCardsDemo() {
         alt: p.logo.alt,
         fit: "logo",
         accent: p.accent,
+        icon: p.icon,
+        href: p.href,
+        hrefLabel: p.hrefLabel,
         content: <ProjectPanel entry={p} />,
       }}
     />
