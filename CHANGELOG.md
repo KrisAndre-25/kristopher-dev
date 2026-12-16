@@ -5,6 +5,27 @@ Todos los cambios relevantes del portafolio. El formato sigue
 [versionado semántico](https://semver.org/lang/es/). Los commits siguen
 [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
 
+## [2.1.0] — 2026-12-16
+
+### Añadido
+- Sección Disponibilidad con estado en vivo, hora local de Santiago y datos de
+  modalidad, ubicación, incorporación y rol.
+- GitHub visible en el hero, la barra de navegación, el menú móvil y la tarjeta
+  de contacto.
+- CV con enlaces pulsables y metadatos (autor, asunto, palabras clave, idioma).
+
+### Cambiado
+- Tarjetas de proyectos rediseñadas: vitrina con el color de cada empresa,
+  descripción breve y tecnologías principales; los logos con fondo propio
+  llenan su cuadro.
+- Línea de tiempo con haz de progreso, puntos que se encienden al avanzar y
+  años destacados.
+- Las habilidades rotan solas cada 4 s y ya no se detienen con el cursor.
+- CV: separador "Cargo | Empresa" y paginación sin títulos huérfanos.
+
+### Eliminado
+- Globo 3D de disponibilidad y su dependencia `cobe`.
+
 ## [2.0.0] — 2026-12-16
 
 Rediseño completo del portafolio hacia el perfil Full Stack + AI Engineering,
@@ -39,4 +60,5 @@ desarrollado con Claude Code como agente de programación.
 Primera versión pública del portafolio: SPA en React + Vite + TypeScript con
 proyectos, trayectoria, certificaciones y formulario de contacto.
 
+[2.1.0]: https://github.com/KrisAndre-25/kristopher-dev/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/KrisAndre-25/kristopher-dev/compare/6d8d0f6...v2.0.0
