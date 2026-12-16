@@ -23,6 +23,8 @@ interface ProjectEntry {
   /** Sitio publicado o repositorio: botón visible en la tarjeta. */
   href?: string;
   hrefLabel?: string;
+  /** El logo trae fondo propio: llena todo su cuadro. */
+  logoFit?: "cover" | "contain";
   /** Galería completa, visible al abrir el proyecto. */
   gallery: Img[];
   tags: readonly string[];
@@ -144,6 +146,7 @@ export function ProjectCardsDemo() {
       title: dmaix.title,
       blurb: dmaix.description,
       logo: { src: "LOGOS/web/dmaix.webp", alt: "Logo de DMAIX" },
+      logoFit: "cover",
       accent: "#10b981",
       icon: <Factory className="h-[18px] w-[18px]" strokeWidth={1.75} />,
       href: dmaix.link,
@@ -199,6 +202,7 @@ export function ProjectCardsDemo() {
       title: lp.title,
       blurb: lp.blurb,
       logo: { src: "lagartopiedra/logo.webp", alt: "Logo de Lagartopiedra" },
+      logoFit: "cover",
       accent: "#f59e0b",
       icon: <PartyPopper className="h-[18px] w-[18px]" strokeWidth={1.75} />,
       href: "https://lagartopiedra.cl",
@@ -224,7 +228,7 @@ export function ProjectCardsDemo() {
       title: t.proyectos.portfolioTitle,
       blurb: t.proyectos.portfolioDetail,
       logo: { src: "ka-logo.png", alt: "Logo KA de Kristopher Astudillo" },
-      accent: "#e5e7eb",
+      accent: "#94a3b8",
       icon: <Code2 className="h-[18px] w-[18px]" strokeWidth={1.75} />,
       href: profile.githubRepo,
       hrefLabel: op.code,
@@ -254,7 +258,11 @@ export function ProjectCardsDemo() {
       closeLabel={t.proyectos.cerrar}
       detailLabel={op.detail}
       card={{
-        category: `${String(index + 1).padStart(2, "0")} · ${p.category}`,
+        category: p.category,
+        index: String(index + 1).padStart(2, "0"),
+        description: p.blurb,
+        tags: p.tags,
+        logoFit: p.logoFit,
         title: p.title,
         src: p.logo.src,
         alt: p.logo.alt,

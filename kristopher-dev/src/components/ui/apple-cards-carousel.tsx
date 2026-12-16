@@ -46,6 +46,14 @@ type Card = {
   /** Sitio publicado: muestra "Ir al sitio" en la tarjeta. */
   href?: string;
   hrefLabel?: string;
+  /** "cover": el logo trae fondo propio y llena su cuadro; "contain" (por defecto) va sobre blanco. */
+  logoFit?: "cover" | "contain";
+  /** Tecnologías principales (se muestran 3 en la tarjeta). */
+  tags?: readonly string[];
+  /** Número de la tarjeta, p. ej. "04". */
+  index?: string;
+  /** Descripción breve (2 líneas) bajo el título. */
+  description?: string;
 };
 
 /** Alias de compatibilidad con código anterior del proyecto. */
@@ -297,54 +305,95 @@ export const Card = ({
         layoutId={layout ? `card-${card.title}` : undefined}
         onClick={handleOpen}
         aria-label={`${card.title}: ${card.category}`}
-        className="group relative z-10 flex h-[25rem] w-64 flex-col items-start justify-start overflow-hidden rounded-3xl border border-white/10 bg-neutral-950 text-left shadow-[0_18px_40px_-28px_rgba(0,0,0,0.9)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_28px_60px_-30px_rgba(0,0,0,0.95)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 motion-reduce:hover:translate-y-0 md:h-[30rem] md:w-96"
+        className="group relative z-10 flex h-[29rem] w-64 flex-col overflow-hidden rounded-[1.75rem] border border-white/[0.09] bg-gradient-to-b from-neutral-900/90 to-neutral-950 text-left shadow-[0_18px_40px_-28px_rgba(0,0,0,0.9)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_30px_60px_-30px_var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 motion-reduce:hover:translate-y-0 md:h-[31rem] md:w-96"
         style={{ ["--accent" as string]: accent }}
       >
-        {/* Fondo: brillo y filo superior del color de la empresa */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage: `radial-gradient(120% 70% at 50% 100%, ${accent}33, transparent 60%), linear-gradient(180deg, ${accent}14, transparent 40%)`,
-          }}
-        />
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1" style={{ background: accent }} />
-
-        <div className="relative z-10 w-full p-5 md:p-7">
-          <div className="flex items-center gap-2.5">
-            {card.icon && (
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                style={{ color: accent, backgroundColor: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}40` }}
-              >
-                {card.icon}
-              </span>
-            )}
-            <motion.p
-              layoutId={layout ? `category-${card.title}` : undefined}
-              className="line-clamp-2 flex min-h-[2.4rem] min-w-0 items-center text-left font-mono text-[0.68rem] font-medium uppercase leading-snug tracking-[0.12em] text-neutral-300 md:text-xs"
+        {/* ── Vitrina: logo sobre el color de la empresa ── */}
+        <div className="relative m-2.5 flex h-[42%] shrink-0 md:h-[47%] items-center justify-center overflow-hidden rounded-[1.35rem] ring-1 ring-inset ring-white/10">
+          <span
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `radial-gradient(90% 80% at 50% 110%, ${accent}55, transparent 70%), radial-gradient(60% 50% at 15% 0%, ${accent}26, transparent 70%), linear-gradient(180deg, #0b0b0f, #050507)`,
+            }}
+          />
+          {/* Trama fina de puntos: textura sin ruido visual */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(70%_70%_at_50%_50%,black,transparent)]"
+            style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px)", backgroundSize: "14px 14px" }}
+          />
+          <span className="absolute left-3 top-3 z-10 font-mono text-[0.65rem] tracking-[0.2em] text-white/60">
+            {card.index}
+          </span>
+          {card.icon && (
+            <span
+              aria-hidden="true"
+              className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-sm"
+              style={{ color: accent, backgroundColor: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}55` }}
             >
-              {card.category}
-            </motion.p>
+              {card.icon}
+            </span>
+          )}
+          <div
+            className={cn(
+              "relative z-10 flex aspect-square w-[48%] items-center justify-center overflow-hidden rounded-[1.4rem] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.8)] ring-1 transition-transform duration-500 group-hover:scale-[1.05] motion-reduce:group-hover:scale-100",
+              card.logoFit === "cover" ? "bg-black ring-white/15" : "bg-[#fff] ring-black/5",
+            )}
+          >
+            <BlurImage
+              src={card.src}
+              alt={alt}
+              className={card.logoFit === "cover" ? "h-full w-full object-cover" : "h-[70%] w-[74%] object-contain"}
+            />
           </div>
+        </div>
+
+        {/* ── Contenido ── */}
+        <div className="flex min-h-0 flex-1 flex-col px-5 pb-5 pt-2 md:px-6">
+          <motion.p
+            layoutId={layout ? `category-${card.title}` : undefined}
+            className="line-clamp-1 shrink-0 font-mono text-[0.65rem] font-medium uppercase tracking-[0.14em]"
+            style={{ color: accent }}
+          >
+            {card.category}
+          </motion.p>
           <motion.p
             layoutId={layout ? `title-${card.title}` : undefined}
-            className="mt-4 line-clamp-2 min-h-[2lh] text-left font-sans text-2xl font-semibold leading-tight [text-wrap:balance] text-white md:text-3xl"
+            className="mt-2 line-clamp-2 shrink-0 font-sans text-lg font-semibold md:text-2xl leading-snug tracking-tight text-white [text-wrap:balance]"
           >
             {card.title}
           </motion.p>
+          {card.description && (
+            <p className="mt-2 line-clamp-2 shrink-0 text-[0.8rem] leading-relaxed text-neutral-400 md:text-sm">{card.description}</p>
+          )}
+          {card.tags && card.tags.length > 0 && (
+            <ul className="mt-3 flex shrink-0 flex-nowrap gap-1.5 overflow-hidden" aria-label="Tecnologías">
+              {/* 2 etiquetas en móvil, 3 desde md: siempre en una sola fila */}
+              {card.tags.slice(0, 3).map((tag, i) => (
+                <li
+                  key={tag}
+                  className={cn(
+                    "shrink-0 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[0.7rem] text-neutral-300",
+                    i === 2 && "hidden md:block",
+                  )}
+                >
+                  {tag}
+                </li>
+              ))}
+              {card.tags.length > 2 && (
+                <li className="shrink-0 px-1 py-0.5 text-[0.7rem] text-neutral-500 md:hidden">+{card.tags.length - 2}</li>
+              )}
+              {card.tags.length > 3 && (
+                <li className="hidden shrink-0 px-1 py-0.5 text-[0.7rem] text-neutral-500 md:block">+{card.tags.length - 3}</li>
+              )}
+            </ul>
+          )}
+          <span className="mt-auto flex items-center justify-end gap-1.5 pt-4 text-xs font-medium text-neutral-400 transition-colors group-hover:text-white">
+            {detailLabel}
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+          </span>
         </div>
-
-        <div className="relative z-10 flex w-full flex-1 items-center justify-center px-6 pb-20">
-          <div className="flex aspect-square w-full max-w-[9.5rem] items-center justify-center rounded-[1.75rem] bg-[#fff] shadow-2xl ring-1 ring-black/5 transition-transform duration-500 group-hover:scale-[1.04] md:max-w-[12rem]">
-            <BlurImage src={card.src} alt={alt} className="h-[68%] w-[72%] object-contain" />
-          </div>
-        </div>
-
-        <span className="absolute bottom-5 right-5 z-10 font-mono text-[0.65rem] uppercase tracking-widest text-neutral-500 transition-colors group-hover:text-neutral-300">
-          {detailLabel} +
-        </span>
       </motion.button>
 
       {card.href && (
@@ -352,7 +401,7 @@ export const Card = ({
           href={card.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute bottom-4 left-4 z-20 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#fff] px-4 text-sm font-semibold text-[#0a0a0a] shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          className="absolute bottom-4 left-5 z-20 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#fff] px-4 text-xs font-semibold text-[#0a0a0a] shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 md:left-6"
         >
           {card.hrefLabel ?? "Ir al sitio"}
           <span aria-hidden="true">↗</span>
