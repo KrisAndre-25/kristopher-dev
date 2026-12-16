@@ -280,7 +280,7 @@ export const uiStrings = {
     trayectoriaTimeline: {
       items: [
         {
-          period: "Nov 2026",
+          period: "Ago 2026 — Dic 2026",
           heading: "AI Engineer — O.inc · cliente Parés & Álvarez",
           badge: "Contrato por proyecto",
           subtitle: "Automatización con IA · Figma · Dailies y Trello",
@@ -305,7 +305,7 @@ export const uiStrings = {
           link: { href: "https://lagartopiedra.cl", label: "Ver lagartopiedra.cl" },
         },
         {
-          period: "2026 · EXPO APS",
+          period: "5–6 Oct 2026 · EXPO APS",
           heading: "EXPO APS 2026 junto a Speaknosis",
           badge: "177.000+ palabras",
           gallery: "aps2026",
@@ -832,7 +832,7 @@ export const uiStrings = {
     trayectoriaTimeline: {
       items: [
         {
-          period: "Nov 2026",
+          period: "Aug 2026 — Dec 2026",
           heading: "AI Engineer — O.inc · client Parés & Álvarez",
           badge: "Project contract",
           subtitle: "AI automation · Figma · Dailies and Trello",
@@ -857,7 +857,7 @@ export const uiStrings = {
           link: { href: "https://lagartopiedra.cl", label: "Visit lagartopiedra.cl" },
         },
         {
-          period: "2026 · APS EXPO",
+          period: "Oct 5–6, 2026 · APS EXPO",
           heading: "APS EXPO 2026 with Speaknosis",
           badge: "177,000+ words",
           gallery: "aps2026",

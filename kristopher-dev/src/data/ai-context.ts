@@ -33,11 +33,11 @@ const KNOWLEDGE = `
 ${stack}
 
 # Experiencia
-- AI Engineer (contrato por proyecto) — O.inc, para el cliente Parés & Álvarez (noviembre de 2026). Automatizó con IA la construcción de pantallas en Figma desde el design system del cliente (75 componentes, 65 íconos) y la captura de 122 estados de la plataforma con Playwright; rediseñó el Sistema Integral de Proyectos (63 pantallas en 7 módulos, más de 140 vistas y estados, demo navegable); hizo un benchmark UX de 11 plataformas; trabajó con dailies y Trello (con actualizaciones por API). Los diseños son confidenciales del cliente: se muestran en entrevista.
+- AI Engineer (contrato por proyecto) — O.inc, para el cliente Parés & Álvarez (agosto a diciembre de 2026). Automatizó con IA la construcción de pantallas en Figma desde el design system del cliente (75 componentes, 65 íconos) y la captura de 122 estados de la plataforma con Playwright; rediseñó el Sistema Integral de Proyectos (63 pantallas en 7 módulos, más de 140 vistas y estados, demo navegable); hizo un benchmark UX de 11 plataformas; trabajó con dailies y Trello (con actualizaciones por API). Los diseños son confidenciales del cliente: se muestran en entrevista.
 - Software Developer (contrato por proyecto) — Lagartopiedra / Lagarto Rock, centro de eventos en Pirque (diciembre de 2026). Migró un sitio en HTML estático a React 19, TypeScript y Vite con 46 componentes reutilizables, animaciones con scroll en GSAP y Lenis, imágenes AVIF/WebP y SEO; usó IA (Claude Code) para acelerar arquitectura, desarrollo y QA. Sitio: https://lagartopiedra.cl
 - ${speaknosis.role} — ${speaknosis.org} (${speaknosis.period}). ${speaknosis.context}
   Logros: ${speaknosis.points.join(" ")}
-- EXPO APS 2026 junto a Speaknosis: despliegue presencial transcribiendo la data de todas las charlas, con un equipo multidisciplinario; más de 177.000 palabras transcritas.
+- EXPO APS 2026 (5 y 6 de octubre de 2026) junto a Speaknosis: despliegue presencial transcribiendo la data de todas las charlas, con un equipo multidisciplinario; más de 177.000 palabras transcritas.
 
 # Proyectos
 - ${project.name} (${project.kind}): ${project.summary} Stack: ${project.stack.join(", ")}.

@@ -369,7 +369,7 @@ export const intents: Intent[] = [
     keys: ["aps", "expo", "event", "transcription", "transcribe", "177", "words"],
     question: "What did he do at APS EXPO 2026?",
     answer:
-      "At APS EXPO 2026 he joined Speaknosis for an on-site deployment, transcribing the data from every talk with a multidisciplinary team. They processed more than 177,000 transcribed words.",
+      "At APS EXPO 2026, on October 5–6, he joined Speaknosis for an on-site deployment, transcribing the data from every talk with a multidisciplinary team. They processed more than 177,000 transcribed words.",
   },
   {
     id: "ia",
@@ -541,7 +541,7 @@ export const intents: Intent[] = [
     keys: ["experience", "work experience", "internship", "speaknosis", "job", "employment", "resume", "cv", "background", "pya", "o.inc", "lagartopiedra", "ai engineer", "figma"],
     question: "What experience does he have?",
     answer:
-      "He worked as an AI Engineer on a project contract at O.inc (client: Parés & Álvarez, November 2026), automating Figma screen building and Playwright state capture with AI, working with dailies and Trello. In December 2026, as a Software Developer on a project contract, he migrated the Lagartopiedra website from HTML to React and TypeScript. Before that he interned at Speaknosis Chile (March–May 2026), building 100% of the E2E suite with Playwright. You can download his CV from the top of the page.",
+      "He worked as an AI Engineer on a project contract at O.inc (client: Parés & Álvarez, August to December 2026), automating Figma screen building and Playwright state capture with AI, working with dailies and Trello. In December 2026, as a Software Developer on a project contract, he migrated the Lagartopiedra website from HTML to React and TypeScript. Before that he interned at Speaknosis Chile (March–May 2026), building 100% of the E2E suite with Playwright. You can download his CV from the top of the page.",
     suggested: true,
   },
   {

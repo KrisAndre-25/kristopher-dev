@@ -413,7 +413,7 @@ export const intents: Intent[] = [
     keys: ["aps", "expo", "evento", "transcripcion", "transcribir", "177", "palabras"],
     question: "¿Qué hizo en la EXPO APS 2026?",
     answer:
-      "En la EXPO APS 2026 participó junto a Speaknosis en un despliegue presencial, transcribiendo la data de todas las charlas con un equipo multidisciplinario. Procesaron más de 177.000 palabras transcritas.",
+      "En la EXPO APS 2026, el 5 y 6 de octubre, participó junto a Speaknosis en un despliegue presencial, transcribiendo la data de todas las charlas con un equipo multidisciplinario. Procesaron más de 177.000 palabras transcritas.",
   },
   {
     id: "ia",
@@ -596,7 +596,7 @@ export const intents: Intent[] = [
     keys: ["experiencia", "experiencia laboral", "practica", "práctica", "speaknosis", "laboral", "empleo", "curriculum", "cv", "trayectoria", "pya", "o.inc", "lagartopiedra", "lagarto rock", "ai engineer", "figma"],
     question: "¿Qué experiencia tiene?",
     answer:
-      "Trabajó como AI Engineer con contrato por proyecto en O.inc (cliente Parés & Álvarez, noviembre de 2026): automatizó con IA la construcción de pantallas en Figma y la captura de estados con Playwright, y trabajó con dailies y Trello. Ese contrato ya terminó. En diciembre de 2026, como Software Developer con contrato por proyecto, migró el sitio de Lagartopiedra de HTML a React y TypeScript. Antes hizo su práctica en Speaknosis Chile (marzo a mayo de 2026), donde implementó el 100% de la suite E2E con Playwright. Puedes descargar su CV desde el inicio.",
+      "Trabajó como AI Engineer con contrato por proyecto en O.inc (cliente Parés & Álvarez, de agosto a diciembre de 2026): automatizó con IA la construcción de pantallas en Figma y la captura de estados con Playwright, y trabajó con dailies y Trello. Ese contrato ya terminó. En diciembre de 2026, como Software Developer con contrato por proyecto, migró el sitio de Lagartopiedra de HTML a React y TypeScript. Antes hizo su práctica en Speaknosis Chile (marzo a mayo de 2026), donde implementó el 100% de la suite E2E con Playwright. Puedes descargar su CV desde el inicio.",
     suggested: true,
   },
   {
