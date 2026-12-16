@@ -10,7 +10,7 @@
 
 # 👋 Hola, soy Kristopher Astudillo — Full Stack Developer · AI Engineer
 
-*"El mejor código no es el más ingenioso, es el que otra persona puede leer, mantener y confiar a las 3 AM de un incidente."*
+*ENJOY CODE! 😎💻*
 
 [**🚀 Ver portafolio en vivo**](https://kristopher-astudillo-portfolio.netlify.app) · [**📄 Descargar CV**](kristopher-dev/public/cv/CV_Kristopher_Astudillo.pdf) · [**💼 LinkedIn**](https://www.linkedin.com/in/kristopher-astudillo-dur%C3%A1n-b69083312/)
 
