@@ -28,6 +28,8 @@ const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_DEFAULT_MODEL = "llama-3.3-70b-versatile";
+/** Si Groq retira un modelo (400/404), se prueban estos en orden. */
+const GROQ_FALLBACK_MODELS = ["llama-3.1-8b-instant", "openai/gpt-oss-20b"];
 
 const MAX_MESSAGE_CHARS = 1000;
 const MAX_TURNS = 16;
@@ -61,9 +63,14 @@ function json(status: number, body: Record<string, unknown>) {
   });
 }
 
-function textResponse(text: string, source: "local") {
+/** Diagnóstico sin datos sensibles: solo códigos de estado por proveedor. */
+type Diag = Record<string, string>;
+const diagHeader = (d: Diag) => Object.entries(d).map(([k, v]) => `${k}=${v}`).join(";");
+
+function textResponse(text: string, source: "local", diag: Diag = {}) {
   return new Response(text, {
     headers: {
+      "x-chat-debug": diagHeader(diag),
       "content-type": "text/plain; charset=utf-8",
       "cache-control": "no-store",
       "x-content-type-options": "nosniff",
@@ -123,8 +130,9 @@ export default async (req: Request) => {
   if (!messages) return json(400, { error: "bad_request" });
   const lastQuestion = messages[messages.length - 1].content;
 
-  const upstream = (await callGemini(messages)) ?? (await callGroq(messages));
-  if (!upstream) return textResponse(localAnswer(lastQuestion), "local");
+  const diag: Diag = {};
+  const upstream = (await callGemini(messages, diag)) ?? (await callGroq(messages, diag));
+  if (!upstream) return textResponse(localAnswer(lastQuestion), "local", diag);
 
   const stream = sseToText(upstream.body, upstream.extract);
 
@@ -145,9 +153,12 @@ type Upstream = {
   extract: (chunk: any) => string;
 };
 
-async function callGemini(messages: ChatMessage[]): Promise<Upstream | null> {
+async function callGemini(messages: ChatMessage[], diag: Diag): Promise<Upstream | null> {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return null;
+  if (!apiKey) {
+    diag.gemini = "nokey";
+    return null;
+  }
   const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
   const res = await fetch(`${API_BASE}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
     method: "POST",
@@ -163,7 +174,8 @@ async function callGemini(messages: ChatMessage[]): Promise<Upstream | null> {
   }).catch(() => null);
   if (!res || !res.ok || !res.body) {
     // Solo el código de estado: nunca se registra el contenido del chat.
-    console.error("gemini_error", res?.status ?? "network");
+    diag.gemini = String(res?.status ?? "network");
+    console.error("gemini_error", diag.gemini);
     return null;
   }
   return {
@@ -177,29 +189,41 @@ async function callGemini(messages: ChatMessage[]): Promise<Upstream | null> {
   };
 }
 
-async function callGroq(messages: ChatMessage[]): Promise<Upstream | null> {
-  const apiKey = process.env.GROQ_API_KEY;
-  if (!apiKey) return null;
-  const res = await fetch(GROQ_URL, {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model: process.env.GROQ_MODEL || GROQ_DEFAULT_MODEL,
-      stream: true,
-      max_tokens: MAX_OUTPUT_TOKENS,
-      temperature: 0.4,
-      messages: [{ role: "system", content: SYSTEM_INSTRUCTION }, ...messages],
-    }),
-  }).catch(() => null);
-  if (!res || !res.ok || !res.body) {
-    console.error("groq_error", res?.status ?? "network");
+async function callGroq(messages: ChatMessage[], diag: Diag): Promise<Upstream | null> {
+  const apiKey = process.env.GROQ_API_KEY?.trim();
+  if (!apiKey) {
+    diag.groq = "nokey";
     return null;
   }
-  return {
-    source: "groq",
-    body: res.body,
-    extract: (chunk) => chunk?.choices?.[0]?.delta?.content ?? "",
-  };
+  const models = [process.env.GROQ_MODEL || GROQ_DEFAULT_MODEL, ...GROQ_FALLBACK_MODELS];
+  const tried: string[] = [];
+  for (const model of [...new Set(models)]) {
+    const res = await fetch(GROQ_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model,
+        stream: true,
+        max_tokens: MAX_OUTPUT_TOKENS,
+        temperature: 0.4,
+        messages: [{ role: "system", content: SYSTEM_INSTRUCTION }, ...messages],
+      }),
+    }).catch(() => null);
+    if (res?.ok && res.body) {
+      return {
+        source: "groq",
+        body: res.body,
+        extract: (chunk) => chunk?.choices?.[0]?.delta?.content ?? "",
+      };
+    }
+    const status = String(res?.status ?? "network");
+    tried.push(status);
+    // Solo un modelo retirado o inválido justifica probar el siguiente.
+    if (status !== "400" && status !== "404") break;
+  }
+  diag.groq = tried.join(",");
+  console.error("groq_error", diag.groq);
+  return null;
 }
 
 /** Convierte un SSE (líneas "data: {json}") en texto plano en streaming. */
