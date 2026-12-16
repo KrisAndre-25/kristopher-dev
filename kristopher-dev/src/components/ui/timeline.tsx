@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 export interface TimelineEntry {
   title: string;
@@ -108,8 +108,11 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
   }, []);
 
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start 45%", "end 55%"] });
-  const beam = useTransform(scrollYProgress, [0, 1], [0, height]);
-  const headOpacity = useTransform(scrollYProgress, [0, 0.03, 0.97, 1], [0, 1, 1, 0]);
+  // El scroll pasa por un resorte: la pelota se desliza con inercia en vez de
+  // saltar con cada evento de la rueda o del trackpad.
+  const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 26, mass: 0.35, restDelta: 0.0005 });
+  const headY = useTransform(smooth, (v) => v * height);
+  const headOpacity = useTransform(smooth, [0, 0.02, 0.98, 1], [0, 1, 1, 0]);
 
   return (
     <div ref={containerRef} className="relative w-full font-sans md:px-10">
@@ -124,18 +127,26 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
           style={{ height }}
           className="absolute left-8 top-0 w-px bg-white/10 [mask-image:linear-gradient(to_bottom,transparent_0%,black_6%,black_94%,transparent_100%)]"
         >
+          {/* scaleY en vez de height: se anima en la GPU, sin recalcular el layout */}
           <motion.div
-            style={{ height: reduced ? height : beam }}
-            className="absolute inset-x-0 top-0 w-px bg-gradient-to-b from-transparent via-blue-500 to-sky-300 shadow-[0_0_10px_rgba(56,189,248,0.6)]"
+            style={{ scaleY: reduced ? 1 : smooth }}
+            className="absolute inset-0 w-px origin-top bg-gradient-to-b from-transparent via-blue-500 to-sky-300 shadow-[0_0_10px_rgba(56,189,248,0.6)] will-change-transform"
           />
         </div>
         {/* Cabeza luminosa que recorre la línea */}
         {!reduced && (
           <motion.span
             aria-hidden="true"
-            style={{ y: beam, opacity: headOpacity }}
-            className="pointer-events-none absolute left-8 top-0 -ml-[3px] h-[7px] w-[7px] -translate-y-1/2 rounded-full bg-sky-200 shadow-[0_0_12px_3px_rgba(56,189,248,0.8)]"
-          />
+            style={{ y: headY, opacity: headOpacity }}
+            className="pointer-events-none absolute left-8 top-0 z-30 h-0 w-0 will-change-transform"
+          >
+            {/* Estela */}
+            <span className="absolute -top-14 left-1/2 h-14 w-[3px] -translate-x-1/2 rounded-full bg-gradient-to-b from-transparent via-sky-400/40 to-sky-200/90 blur-[1px]" />
+            {/* Halo */}
+            <span className="absolute left-1/2 top-0 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400/25 blur-md" />
+            {/* Núcleo */}
+            <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,#fff,#bae6fd_45%,#38bdf8_100%)] shadow-[0_0_10px_2px_rgba(56,189,248,0.9),0_0_24px_6px_rgba(37,99,235,0.45)]" />
+          </motion.span>
         )}
       </div>
     </div>
