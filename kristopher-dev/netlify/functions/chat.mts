@@ -5,7 +5,7 @@
  * función reenvía la conversación a Gemini con la key guardada en la variable
  * de entorno GEMINI_API_KEY (Netlify → Site configuration → Environment variables).
  *
- * Respuesta: texto plano en streaming (se va escribiendo a medida que llega).
+ * Respuesta: texto plano completo (el navegador lo lee igual que un stream).
  *
  * Protecciones básicas para que nadie use el endpoint para gastar tu cuota:
  * - Solo acepta peticiones del mismo origen (tu sitio).
@@ -131,38 +131,36 @@ export default async (req: Request) => {
   const lastQuestion = messages[messages.length - 1].content;
 
   const diag: Diag = {};
-  const upstream = (await callGemini(messages, diag)) ?? (await callGroq(messages, diag));
-  if (!upstream) return textResponse(localAnswer(lastQuestion), "local", diag);
-
-  const stream = sseToText(upstream.body, upstream.extract);
-
-  return new Response(stream, {
+  // Respuesta completa (sin streaming): Groq responde en ~1 s y así se evitan
+  // cortes de conexión entre el proveedor, Netlify y el navegador.
+  const answer = (await askGemini(messages, diag)) ?? (await askGroq(messages, diag));
+  if (!answer) return textResponse(localAnswer(lastQuestion), "local", diag);
+  return new Response(answer.text, {
     headers: {
       "content-type": "text/plain; charset=utf-8",
       "cache-control": "no-store",
       "x-content-type-options": "nosniff",
-      "x-chat-source": upstream.source,
+      "x-chat-source": answer.source,
+      "x-chat-debug": diagHeader(diag),
     },
   });
 };
 
-type Upstream = {
-  source: "gemini" | "groq";
-  body: ReadableStream<Uint8Array>;
-  /** Saca el texto de un evento SSE ya parseado. */
-  extract: (chunk: any) => string;
-};
+type Answer = { source: "gemini" | "groq"; text: string };
 
-async function callGemini(messages: ChatMessage[], diag: Diag): Promise<Upstream | null> {
-  const apiKey = process.env.GEMINI_API_KEY;
+const TIMEOUT_MS = 15000;
+
+async function askGemini(messages: ChatMessage[], diag: Diag): Promise<Answer | null> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
     diag.gemini = "nokey";
     return null;
   }
   const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
-  const res = await fetch(`${API_BASE}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+  const res = await fetch(`${API_BASE}/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
     body: JSON.stringify({
       system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
       contents: messages.map((m) => ({
@@ -172,51 +170,56 @@ async function callGemini(messages: ChatMessage[], diag: Diag): Promise<Upstream
       generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS },
     }),
   }).catch(() => null);
-  if (!res || !res.ok || !res.body) {
+  if (!res?.ok) {
     // Solo el código de estado: nunca se registra el contenido del chat.
     diag.gemini = String(res?.status ?? "network");
     console.error("gemini_error", diag.gemini);
     return null;
   }
-  return {
-    source: "gemini",
-    body: res.body,
-    extract: (chunk) =>
-      ((chunk?.candidates?.[0]?.content?.parts ?? []) as { text?: string; thought?: boolean }[])
-        .filter((p) => !p.thought)
-        .map((p) => p.text ?? "")
-        .join(""),
-  };
+  const data = (await res.json().catch(() => null)) as any;
+  const text = ((data?.candidates?.[0]?.content?.parts ?? []) as { text?: string; thought?: boolean }[])
+    .filter((p) => !p.thought)
+    .map((p) => p.text ?? "")
+    .join("")
+    .trim();
+  if (!text) {
+    diag.gemini = "empty";
+    return null;
+  }
+  return { source: "gemini", text };
 }
 
-async function callGroq(messages: ChatMessage[], diag: Diag): Promise<Upstream | null> {
+async function askGroq(messages: ChatMessage[], diag: Diag): Promise<Answer | null> {
   const apiKey = process.env.GROQ_API_KEY?.trim();
   if (!apiKey) {
     diag.groq = "nokey";
     return null;
   }
-  const models = [process.env.GROQ_MODEL || GROQ_DEFAULT_MODEL, ...GROQ_FALLBACK_MODELS];
+  const models = [...new Set([process.env.GROQ_MODEL || GROQ_DEFAULT_MODEL, ...GROQ_FALLBACK_MODELS])];
   const tried: string[] = [];
-  for (const model of [...new Set(models)]) {
+  for (const model of models) {
     const res = await fetch(GROQ_URL, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
       body: JSON.stringify({
         model,
-        stream: true,
         max_tokens: MAX_OUTPUT_TOKENS,
         temperature: 0.4,
         messages: [{ role: "system", content: SYSTEM_INSTRUCTION }, ...messages],
       }),
     }).catch(() => null);
-    if (res?.ok && res.body) {
-      return {
-        source: "groq",
-        body: res.body,
-        extract: (chunk) => chunk?.choices?.[0]?.delta?.content ?? "",
-      };
-    }
     const status = String(res?.status ?? "network");
+    if (res?.ok) {
+      const data = (await res.json().catch(() => null)) as any;
+      const text = String(data?.choices?.[0]?.message?.content ?? "").trim();
+      if (text) {
+        diag.groq = [...tried, "200"].join(",");
+        return { source: "groq", text };
+      }
+      tried.push("200-empty");
+      continue;
+    }
     tried.push(status);
     // Solo un modelo retirado o inválido justifica probar el siguiente.
     if (status !== "400" && status !== "404") break;
@@ -224,38 +227,4 @@ async function callGroq(messages: ChatMessage[], diag: Diag): Promise<Upstream |
   diag.groq = tried.join(",");
   console.error("groq_error", diag.groq);
   return null;
-}
-
-/** Convierte un SSE (líneas "data: {json}") en texto plano en streaming. */
-function sseToText(body: ReadableStream<Uint8Array>, extract: Upstream["extract"]) {
-  const encoder = new TextEncoder();
-  const decoder = new TextDecoder();
-  const reader = body.getReader();
-  let buffer = "";
-  return new ReadableStream<Uint8Array>({
-    async pull(controller) {
-      const { done, value } = await reader.read();
-      if (done) {
-        controller.close();
-        return;
-      }
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split(/\r?\n/);
-      buffer = lines.pop() ?? "";
-      for (const line of lines) {
-        if (!line.startsWith("data:")) continue;
-        const data = line.slice(5).trim();
-        if (!data || data === "[DONE]") continue;
-        try {
-          const text = extract(JSON.parse(data));
-          if (text) controller.enqueue(encoder.encode(text));
-        } catch {
-          /* fragmento incompleto o no JSON: se ignora */
-        }
-      }
-    },
-    cancel() {
-      reader.cancel().catch(() => undefined);
-    },
-  });
 }
