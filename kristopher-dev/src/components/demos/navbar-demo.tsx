@@ -11,6 +11,7 @@ import {
   IconWorld,
   IconMail,
   IconChevronDown,
+  IconBrandGithub,
 } from "@tabler/icons-react";
 import {
   Navbar,
@@ -96,6 +97,17 @@ export function NavbarDemo() {
           <ThemeToggle />
           <LanguageToggle />
 
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-neutral-200 transition hover:-translate-y-0.5 hover:border-sky-400/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          >
+            <IconBrandGithub className="h-[18px] w-[18px]" aria-hidden="true" />
+          </a>
+
           {/* CV: descarga directa. En lg solo ícono + "CV"; en xl el texto completo. */}
           <a
             href={profile.cv}
@@ -170,6 +182,17 @@ export function NavbarDemo() {
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             {cvLabel}
+          </a>
+
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsOpen(false)}
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          >
+            <IconBrandGithub className="h-4 w-4" aria-hidden="true" />
+            GitHub
           </a>
 
           <button

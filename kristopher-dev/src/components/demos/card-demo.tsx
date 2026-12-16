@@ -1,11 +1,11 @@
 import { Mail, Download } from "lucide-react";
-import { IconBrandLinkedin } from "@tabler/icons-react";
+import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 import { useContent } from "@/data/useContent";
 import { useUiStrings } from "@/data/ui-strings";
 
 /**
  * Bloque de contacto compacto junto al formulario (que ya es el canal de
- * correo): disponibilidad, LinkedIn, CV y el correo como enlace de texto.
+ * correo): disponibilidad, LinkedIn, GitHub, CV y el correo como enlace de texto.
  * WhatsApp vive en el botón flotante.
  */
 export function CardDemo() {
@@ -23,21 +23,29 @@ export function CardDemo() {
       </div>
       <p className="mt-3 text-sm leading-relaxed text-neutral-400">{t.contacto.card.incorporacion}</p>
 
-      <div className="mt-6 grid grid-cols-2 gap-3">
+      <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
         <a
           href={profile.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 px-3 text-sm font-medium text-neutral-200 transition hover:border-sky-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-white/10 px-2 text-[0.8rem] sm:gap-2 sm:px-3 sm:text-sm font-medium text-neutral-200 transition hover:border-sky-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
         >
-          <IconBrandLinkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
+          <IconBrandLinkedin className="h-4 w-4 shrink-0" aria-hidden="true" /> LinkedIn
+        </a>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-white/10 px-2 text-[0.8rem] sm:gap-2 sm:px-3 sm:text-sm font-medium text-neutral-200 transition hover:border-sky-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+        >
+          <IconBrandGithub className="h-4 w-4 shrink-0" aria-hidden="true" /> GitHub
         </a>
         <a
           href={profile.cv}
           download={profile.cvName}
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 px-3 text-sm font-medium text-neutral-200 transition hover:border-sky-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-white/10 px-2 text-[0.8rem] sm:gap-2 sm:px-3 sm:text-sm font-medium text-neutral-200 transition hover:border-sky-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
         >
-          <Download className="h-4 w-4" aria-hidden="true" /> {t.contacto.card.descargarCv}
+          <Download className="h-4 w-4 shrink-0" aria-hidden="true" /> CV
         </a>
       </div>
 

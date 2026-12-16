@@ -1,5 +1,6 @@
 import { BackgroundBeams } from "@/components/ui/background-beams";
 import { Download, Mail } from "lucide-react";
+import { IconBrandGithub } from "@tabler/icons-react";
 import { useUiStrings } from "@/data/ui-strings";
 import { useContent } from "@/data/useContent";
 import { useOnePage } from "@/data/onepage";
@@ -37,6 +38,15 @@ export function HeroDemo() {
             <Mail className="h-4 w-4" aria-hidden="true" />
             {h.contact}
           </button>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-semibold text-white transition hover:border-sky-400/60 hover:text-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          >
+            <IconBrandGithub className="h-4 w-4" aria-hidden="true" />
+            GitHub
+          </a>
         </div>
       </div>
       <BackgroundBeams />
