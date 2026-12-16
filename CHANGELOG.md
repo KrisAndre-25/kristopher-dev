@@ -5,6 +5,20 @@ Todos los cambios relevantes del portafolio. El formato sigue
 [versionado semántico](https://semver.org/lang/es/). Los commits siguen
 [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
 
+## [2.2.0] — 2026-12-16
+
+### Cambiado
+- Home en un solo pantallazo (también a 1366×768 y 375×812): nombre, rol, una
+  bajada breve y las acciones Descargar CV y GitHub; la barra ya no las repite.
+- Disponibilidad con una declaración destacada, acciones y ficha formal.
+- Contacto en una sola tarjeta: canales directos y formulario compacto.
+- Footer con el wordmark KRISTOPHER DEV.
+- Pelota de la línea de tiempo más suave (resorte y animación en GPU).
+
+### Corregido
+- Franja azul bajo el footer y en el rebote del scroll.
+- Fechas: O.inc de agosto a diciembre de 2026 y EXPO APS el 5 y 6 de octubre.
+
 ## [2.1.0] — 2026-12-16
 
 ### Añadido
@@ -60,5 +74,6 @@ desarrollado con Claude Code como agente de programación.
 Primera versión pública del portafolio: SPA en React + Vite + TypeScript con
 proyectos, trayectoria, certificaciones y formulario de contacto.
 
+[2.2.0]: https://github.com/KrisAndre-25/kristopher-dev/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/KrisAndre-25/kristopher-dev/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/KrisAndre-25/kristopher-dev/compare/6d8d0f6...v2.0.0
