@@ -420,7 +420,9 @@ export const uiStrings = {
     disponibilidad: {
       eyebrow: "Disponibilidad",
       title: "Cómo y desde dónde trabajo",
-      status: "Disponible para nuevas oportunidades",
+      status: "Disponible ahora",
+      headlineA: "Listo para sumarme a ",
+      headlineB: "tu equipo.",
       localTime: "Hora local",
       subtitle: "Remoto, híbrido o presencial desde Santiago de Chile, con incorporación inmediata.",
       items: [
@@ -969,7 +971,9 @@ export const uiStrings = {
     disponibilidad: {
       eyebrow: "Availability",
       title: "How and where I work",
-      status: "Open to new opportunities",
+      status: "Available now",
+      headlineA: "Ready to join ",
+      headlineB: "your team.",
       localTime: "Local time",
       subtitle: "Remote, hybrid or on-site from Santiago, Chile, available to start immediately.",
       items: [
