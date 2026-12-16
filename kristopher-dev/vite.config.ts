@@ -5,7 +5,7 @@ import path from 'node:path'
 /**
  * En desarrollo (`npm run dev`) sirve /.netlify/functions/chat con la misma
  * función que usa Netlify en producción, así el chat funciona en local sin
- * instalar Netlify CLI. La key se lee de `.env` (GEMINI_API_KEY, sin prefijo
+ * instalar Netlify CLI. La key se lee de `.env.local` (GROQ_API_KEY, sin prefijo
  * VITE_ para que nunca llegue al código del navegador).
  */
 function netlifyChatDev(env: Record<string, string>): Plugin {
@@ -13,7 +13,7 @@ function netlifyChatDev(env: Record<string, string>): Plugin {
     name: 'netlify-chat-dev',
     apply: 'serve',
     configureServer(server) {
-      for (const key of ['GEMINI_API_KEY', 'GEMINI_MODEL']) {
+      for (const key of ['GROQ_API_KEY', 'GROQ_MODEL']) {
         if (env[key] && !process.env[key]) process.env[key] = env[key]
       }
       server.middlewares.use('/.netlify/functions/chat', async (req, res) => {
