@@ -12,8 +12,8 @@ import { useUiStrings } from "./data/ui-strings";
 import { useLanguage } from "./hooks/useLanguage";
 
 // Todo lo que vive debajo del hero se carga bajo demanda para aligerar
-// el bundle inicial (three.js/cobe, gsap y frameworks de animacion pesados
-// quedan fuera del chunk critico de arranque).
+// el bundle inicial (las secciones con animaciones y galerías quedan fuera
+// del chunk crítico de arranque).
 const HeroScrollDemo = lazy(() =>
   import("./components/demos/hero-scroll-demo").then((m) => ({ default: m.HeroScrollDemo })),
 );
@@ -32,8 +32,8 @@ const CertificationsDemo = lazy(() =>
 const TimelineDemo = lazy(() =>
   import("./components/sections/timeline-section").then((m) => ({ default: m.TimelineDemo })),
 );
-const GlobeDemo = lazy(() =>
-  import("./components/demos/globe-demo").then((m) => ({ default: m.GlobeDemo })),
+const AvailabilityDemo = lazy(() =>
+  import("./components/demos/availability-demo").then((m) => ({ default: m.AvailabilityDemo })),
 );
 const CardDemo = lazy(() =>
   import("./components/demos/card-demo").then((m) => ({ default: m.CardDemo })),
@@ -145,7 +145,7 @@ export default function App() {
           <section id="disponibilidad" className="py-20 sm:py-24">
             <SectionReveal>
             <Suspense fallback={null}>
-              <GlobeDemo />
+              <AvailabilityDemo />
             </Suspense>            </SectionReveal>
           </section>
 

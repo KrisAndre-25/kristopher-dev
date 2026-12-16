@@ -43,6 +43,7 @@ export default {
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       animation: {
+        "edge-run": "edge-run 6s ease-in-out infinite",
         marquee: "marquee var(--duration,40s) linear infinite",
         "marquee-vertical": "marquee-vertical var(--duration,40s) linear infinite",
         "spin-slow": "spin 20s linear infinite",
@@ -51,6 +52,12 @@ export default {
         "border-beam": "border-beam calc(var(--duration,6)*1s) infinite linear",
       },
       keyframes: {
+        "edge-run": {
+          "0%": { transform: "translateX(0)", opacity: "0" },
+          "15%": { opacity: "1" },
+          "85%": { opacity: "1" },
+          "100%": { transform: "translateX(400%)", opacity: "0" },
+        },
         marquee: {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(calc(-100% - var(--gap,1rem)))" },

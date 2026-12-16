@@ -418,9 +418,16 @@ export const uiStrings = {
     },
     disponibilidad: {
       eyebrow: "Disponibilidad",
-      title: "Lugares donde puedo trabajar",
-      subtitle:
-        "Spoiler: en todo el mundo — remoto sin problema, o presencial si eres de Santiago de Chile.",
+      title: "Cómo y desde dónde trabajo",
+      status: "Disponible para nuevas oportunidades",
+      localTime: "Hora local",
+      subtitle: "Remoto, híbrido o presencial desde Santiago de Chile, con incorporación inmediata.",
+      items: [
+        { label: "Modalidad", value: "Remoto, híbrido o presencial" },
+        { label: "Ubicación", value: "Santiago, Chile" },
+        { label: "Incorporación", value: "Inmediata" },
+        { label: "Rol", value: "Full Stack y AI Engineering" },
+      ],
     },
     contacto: {
       eyebrow: "Contacto",
@@ -959,8 +966,16 @@ export const uiStrings = {
     },
     disponibilidad: {
       eyebrow: "Availability",
-      title: "Places I can work from",
-      subtitle: "Spoiler: anywhere in the world — remote, no problem, or on-site if you're in Santiago, Chile.",
+      title: "How and where I work",
+      status: "Open to new opportunities",
+      localTime: "Local time",
+      subtitle: "Remote, hybrid or on-site from Santiago, Chile, available to start immediately.",
+      items: [
+        { label: "Work mode", value: "Remote, hybrid or on-site" },
+        { label: "Location", value: "Santiago, Chile" },
+        { label: "Start date", value: "Immediate" },
+        { label: "Role", value: "Full Stack and AI Engineering" },
+      ],
     },
     contacto: {
       eyebrow: "Contact",
