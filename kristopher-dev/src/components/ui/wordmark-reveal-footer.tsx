@@ -431,7 +431,7 @@ export function WordmarkRevealFooter({
                     WebkitTextFillColor: "transparent",
                   }}
                 >
-                  {letter === " " ? " " : letter}
+                  {letter === " " ? "\u00A0" : letter}
                 </span>
               </span>
             ))}
@@ -454,7 +454,7 @@ export function WordmarkRevealFooter({
                     className="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
                     style={{ transform: hover === i ? "translateY(-6px)" : "translateY(0px)", color: "var(--wm)", filter: "blur(1px)" }}
                   >
-                    {letter === " " ? " " : letter}
+                    {letter === " " ? "\u00A0" : letter}
                   </span>
                 ))}
               </div>

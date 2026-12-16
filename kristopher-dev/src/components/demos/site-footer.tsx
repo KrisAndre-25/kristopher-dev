@@ -50,7 +50,7 @@ export function SiteFooter() {
 
   return (
     <WordmarkRevealFooter
-      wordmark="KRISTOPHER"
+      wordmark="KRISTOPHER DEV"
       brand={{
         name: profile.fullName,
         mark: <img src="ka-logo.png" alt="" width={44} height={27} className="h-6 w-auto" />,
