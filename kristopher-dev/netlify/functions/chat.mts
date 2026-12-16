@@ -14,15 +14,20 @@
  * - Tamaño máximo por mensaje, por historial y de la respuesta.
  * - No guarda ni registra el contenido de las conversaciones.
  *
- * Respaldo gratis: si no hay key, o Gemini responde con error o sin cuota,
- * contesta con las respuestas preescritas del portafolio (sin IA). La
- * cabecera `x-chat-source` indica "gemini" o "local".
+ * Proveedores, en orden (todos opcionales, el primero que responda gana):
+ *   1. Gemini  — GEMINI_API_KEY (+ GEMINI_MODEL opcional)
+ *   2. Groq    — GROQ_API_KEY   (+ GROQ_MODEL opcional). Nivel gratis sin
+ *                tarjeta: https://console.groq.com/keys
+ *   3. Local   — respuestas preescritas del portafolio (sin IA, siempre).
+ * La cabecera `x-chat-source` indica "gemini", "groq" o "local".
  */
 import { SYSTEM_INSTRUCTION } from "../../src/data/ai-context";
 import { localAnswer } from "../../src/data/local-answers";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const GROQ_DEFAULT_MODEL = "llama-3.3-70b-versatile";
 
 const MAX_MESSAGE_CHARS = 1000;
 const MAX_TURNS = 16;
@@ -118,11 +123,33 @@ export default async (req: Request) => {
   if (!messages) return json(400, { error: "bad_request" });
   const lastQuestion = messages[messages.length - 1].content;
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return textResponse(localAnswer(lastQuestion), "local");
+  const upstream = (await callGemini(messages)) ?? (await callGroq(messages));
+  if (!upstream) return textResponse(localAnswer(lastQuestion), "local");
 
+  const stream = sseToText(upstream.body, upstream.extract);
+
+  return new Response(stream, {
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "x-chat-source": upstream.source,
+    },
+  });
+};
+
+type Upstream = {
+  source: "gemini" | "groq";
+  body: ReadableStream<Uint8Array>;
+  /** Saca el texto de un evento SSE ya parseado. */
+  extract: (chunk: any) => string;
+};
+
+async function callGemini(messages: ChatMessage[]): Promise<Upstream | null> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
   const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
-  const upstream = await fetch(`${API_BASE}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+  const res = await fetch(`${API_BASE}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
     body: JSON.stringify({
@@ -134,20 +161,54 @@ export default async (req: Request) => {
       generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS },
     }),
   }).catch(() => null);
-
-  if (!upstream || !upstream.ok || !upstream.body) {
+  if (!res || !res.ok || !res.body) {
     // Solo el código de estado: nunca se registra el contenido del chat.
-    console.error("gemini_error", upstream?.status ?? "network");
-    return textResponse(localAnswer(lastQuestion), "local");
+    console.error("gemini_error", res?.status ?? "network");
+    return null;
   }
+  return {
+    source: "gemini",
+    body: res.body,
+    extract: (chunk) =>
+      ((chunk?.candidates?.[0]?.content?.parts ?? []) as { text?: string; thought?: boolean }[])
+        .filter((p) => !p.thought)
+        .map((p) => p.text ?? "")
+        .join(""),
+  };
+}
 
-  // Convierte el SSE de Gemini (líneas "data: {json}") en texto plano.
+async function callGroq(messages: ChatMessage[]): Promise<Upstream | null> {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) return null;
+  const res = await fetch(GROQ_URL, {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
+    body: JSON.stringify({
+      model: process.env.GROQ_MODEL || GROQ_DEFAULT_MODEL,
+      stream: true,
+      max_tokens: MAX_OUTPUT_TOKENS,
+      temperature: 0.4,
+      messages: [{ role: "system", content: SYSTEM_INSTRUCTION }, ...messages],
+    }),
+  }).catch(() => null);
+  if (!res || !res.ok || !res.body) {
+    console.error("groq_error", res?.status ?? "network");
+    return null;
+  }
+  return {
+    source: "groq",
+    body: res.body,
+    extract: (chunk) => chunk?.choices?.[0]?.delta?.content ?? "",
+  };
+}
+
+/** Convierte un SSE (líneas "data: {json}") en texto plano en streaming. */
+function sseToText(body: ReadableStream<Uint8Array>, extract: Upstream["extract"]) {
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
-  const reader = upstream.body.getReader();
+  const reader = body.getReader();
   let buffer = "";
-
-  const stream = new ReadableStream<Uint8Array>({
+  return new ReadableStream<Uint8Array>({
     async pull(controller) {
       const { done, value } = await reader.read();
       if (done) {
@@ -162,12 +223,7 @@ export default async (req: Request) => {
         const data = line.slice(5).trim();
         if (!data || data === "[DONE]") continue;
         try {
-          const chunk = JSON.parse(data);
-          const parts: { text?: string; thought?: boolean }[] = chunk?.candidates?.[0]?.content?.parts ?? [];
-          const text = parts
-            .filter((p) => !p.thought)
-            .map((p) => p.text ?? "")
-            .join("");
+          const text = extract(JSON.parse(data));
           if (text) controller.enqueue(encoder.encode(text));
         } catch {
           /* fragmento incompleto o no JSON: se ignora */
@@ -178,13 +234,4 @@ export default async (req: Request) => {
       reader.cancel().catch(() => undefined);
     },
   });
-
-  return new Response(stream, {
-    headers: {
-      "content-type": "text/plain; charset=utf-8",
-      "cache-control": "no-store",
-      "x-content-type-options": "nosniff",
-      "x-chat-source": "gemini",
-    },
-  });
-};
+}

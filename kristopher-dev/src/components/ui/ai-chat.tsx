@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { IconArrowUp, IconPlayerStopFilled, IconSparkles, IconX } from "@tabler/icons-react";
+import { IconArrowUp, IconCode, IconPlayerStopFilled, IconSparkles, IconX } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string; local?: boolean };
@@ -11,6 +11,8 @@ export type AiChatStrings = {
   triggerLabel: string;
   title: string;
   subtitle: string;
+  /** Quién y cómo se construyó el asistente (se muestra al abrirlo). */
+  credit?: string;
   disclaimer: string;
   placeholder: string;
   inputLabel: string;
@@ -32,6 +34,24 @@ export type AiChatStrings = {
 
 const ENDPOINT = "/.netlify/functions/chat";
 const MAX_CHARS = 1000;
+/** Tope por pestaña, además del límite por IP del servidor: protege la cuota. */
+const SESSION_MAX = 20;
+const SESSION_KEY = "kd-chat-count";
+
+function sessionCount() {
+  try {
+    return Number(sessionStorage.getItem(SESSION_KEY) ?? 0) || 0;
+  } catch {
+    return 0;
+  }
+}
+function bumpSessionCount() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, String(sessionCount() + 1));
+  } catch {
+    /* modo privado sin storage: solo queda el límite del servidor */
+  }
+}
 
 /** Chat flotante con IA. Habla con la función del servidor, nunca con Gemini directo. */
 export function AiChat({ strings: s }: { strings: AiChatStrings }) {
@@ -71,6 +91,11 @@ export function AiChat({ strings: s }: { strings: AiChatStrings }) {
   const send = async (text: string) => {
     const content = text.trim().slice(0, MAX_CHARS);
     if (!content || streaming) return;
+    if (sessionCount() >= SESSION_MAX) {
+      setError(s.errors.rate_limited);
+      return;
+    }
+    bumpSessionCount();
     setError(null);
     const history: ChatMessage[] = [...messages, { role: "user", content }];
     setMessages([...history, { role: "assistant", content: "" }]);
@@ -198,6 +223,12 @@ export function AiChat({ strings: s }: { strings: AiChatStrings }) {
 
             <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite" aria-busy={streaming}>
               <Bubble role="assistant">{s.greeting}</Bubble>
+              {s.credit && (
+                <p className="flex items-start gap-1.5 pl-1 text-[0.68rem] leading-snug text-neutral-500">
+                  <IconCode className="mt-px h-3.5 w-3.5 shrink-0 text-sky-400/80" aria-hidden="true" />
+                  {s.credit}
+                </p>
+              )}
 
               {messages.length === 0 && (
                 <div>
