@@ -1,17 +1,16 @@
-import { Mail, Download, ArrowUpRight } from "lucide-react";
+import { Mail, Download } from "lucide-react";
 import { IconBrandLinkedin } from "@tabler/icons-react";
 import { useContent } from "@/data/useContent";
 import { useUiStrings } from "@/data/ui-strings";
-import { useLanguage } from "@/hooks/useLanguage";
 
 /**
- * Bloque de contacto compacto: disponibilidad, un canal principal (correo) y
- * dos secundarios (LinkedIn y CV). WhatsApp vive en el botón flotante.
+ * Bloque de contacto compacto junto al formulario (que ya es el canal de
+ * correo): disponibilidad, LinkedIn, CV y el correo como enlace de texto.
+ * WhatsApp vive en el botón flotante.
  */
 export function CardDemo() {
   const { profile, mailtoUrl } = useContent();
   const t = useUiStrings();
-  const en = useLanguage().language === "en";
 
   return (
     <div className="w-full max-w-md rounded-2xl border border-white/10 bg-neutral-950 p-6 sm:p-7">
@@ -24,19 +23,7 @@ export function CardDemo() {
       </div>
       <p className="mt-3 text-sm leading-relaxed text-neutral-400">{t.contacto.card.incorporacion}</p>
 
-      <a
-        href={mailtoUrl}
-        className="group mt-6 flex items-center gap-3 rounded-xl bg-white px-4 py-3.5 text-neutral-950 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
-      >
-        <Mail className="h-5 w-5 shrink-0" aria-hidden="true" />
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold">{en ? "Send an email" : "Escribir un correo"}</span>
-          <span className="block truncate text-xs text-neutral-600">{profile.email}</span>
-        </span>
-        <ArrowUpRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-      </a>
-
-      <div className="mt-3 grid grid-cols-2 gap-3">
+      <div className="mt-6 grid grid-cols-2 gap-3">
         <a
           href={profile.linkedin}
           target="_blank"
@@ -54,7 +41,16 @@ export function CardDemo() {
         </a>
       </div>
 
-      <p className="mt-5 border-t border-white/10 pt-4 text-xs text-neutral-500">{profile.location}</p>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-white/10 pt-4 text-xs text-neutral-500">
+        <span>{profile.location}</span>
+        <a
+          href={mailtoUrl}
+          className="inline-flex items-center gap-1.5 text-neutral-400 underline-offset-4 transition hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+        >
+          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+          {profile.email}
+        </a>
+      </div>
     </div>
   );
 }
