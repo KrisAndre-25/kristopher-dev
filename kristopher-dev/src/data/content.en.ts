@@ -15,7 +15,7 @@ import type {
 export const profile = {
   name: "Kristopher Astudillo",
   fullName: "Kristopher André Astudillo Durán",
-  role: "Full Stack Developer",
+  role: "Full Stack Developer · AI Engineer",
   altRole: "Systems Analyst",
   location: "Santiago, Chile",
   email: "kristopherastudillo@gmail.com",
@@ -31,8 +31,8 @@ export const profile = {
   cvName: "CV-Kristopher-Astudillo.pdf",
   whatsapp: "56950902425",
   intro:
-    "My focus is the frontend: I build fast, accessible interfaces with a polished user experience, in React and TypeScript. I have a QA mindset, formed during my internship at Speaknosis: I think about edge cases and how to test before writing the first line. I build with AI like an AI Engineer: Claude Code, Codex, agents, skills and plugins. I organize my work with agile methodology on Kanban boards.",
-  availability: "Available for new projects",
+    "Full Stack Developer focused on AI Engineering. I build complete products with React, TypeScript, Java and Spring Boot, and apply spec-driven development with AI agents (Claude Code, Codex) to ship them fast and with quality. I have experience in automated testing with Playwright, AWS deployment with Terraform and UI design in Figma. I work with agile methodologies and I'm looking to join a team in a stable role.",
+  availability: "Available to join a team",
 };
 
 /* ── Pre-filled messages ───────────────────────────────── */
@@ -40,7 +40,7 @@ export const profile = {
 export const whatsappMessage =
   "Hi Kristopher, I saw your portfolio and I'd like to talk about a job opportunity.";
 
-export const mailSubject = "Job opportunity — Full Stack Developer";
+export const mailSubject = "Job opportunity — AI Engineer / Software Developer";
 
 export const mailBody =
   "Hi Kristopher,\n\nI saw your portfolio and I'd like to talk about an opportunity.\n\nBest,";
@@ -84,8 +84,8 @@ export const bento: BentoCard[] = [
     span: "wide",
     kind: "text",
     eyebrow: "Who I am",
-    title: "Full Stack with a QA mindset",
-    body: "I combine Full Stack development with a rigorous Quality Assurance (QA) mindset. My approach doesn't just aim to write functional code with React, Java, and Spring Boot — it also anticipates failure scenarios, ensures solid test coverage, and optimizes performance before every deploy.",
+    title: "Full Stack, focused on AI",
+    body: "I build complete products with React, Java and Spring Boot and take them further with AI: I write clear specifications (spec-driven development) and work with agents like Claude Code and Codex to implement them fast and with proven quality.",
   },
   {
     id: "cobertura",
@@ -301,6 +301,8 @@ export const stackGroups: { group: string; items: Tech[] }[] = [
       { name: "TypeScript", level: "solido", note: "Strict typing across every project, including this portfolio." },
       { name: "JavaScript", level: "solido", note: "ES6+. The base of the test suite I wrote at Speaknosis." },
       { name: "CSS", level: "solido", note: "Grid, Flexbox, and responsive design without frameworks." },
+      { name: "Tailwind CSS", level: "solido", note: "Styling system for this portfolio and Lagartopiedra." },
+      { name: "GSAP + Lenis", level: "practico", note: "Scroll animations in Lagartopiedra, honoring reduced-motion." },
       { name: "Angular", level: "aprendiendo", note: "Certified in the fundamentals, building a project of my own." },
     ],
   },
@@ -340,6 +342,15 @@ export const stackGroups: { group: string; items: Tech[] }[] = [
       { name: "AI agents", level: "practico", note: "I design agents and subagents that run tasks end to end." },
       { name: "Skills & plugins", level: "practico", note: "I build skills, plugins and MCP connections to extend agents." },
       { name: "Gemini API", level: "practico", note: "Real-time analytics and reports inside DMAIX." },
+      { name: "Groq API", level: "practico", note: "LLM (Llama) behind this portfolio's chat, with a no-AI fallback." },
+      { name: "AI automation", level: "practico", note: "Scripts and agents that build Figma screens, capture states with Playwright and update Trello (O.inc)." },
+    ],
+  },
+  {
+    group: "Design & management",
+    items: [
+      { name: "Figma", level: "practico", note: "Design-system screens, states, clickable prototypes and FigJam (O.inc)." },
+      { name: "Trello", level: "solido", note: "Boards, cards, checklists and automations for sprint tracking and dailies with the client team." },
     ],
   },
 ];
@@ -527,10 +538,10 @@ export const intents: Intent[] = [
   },
   {
     id: "experiencia",
-    keys: ["experience", "work experience", "internship", "speaknosis", "job", "employment", "resume", "cv", "background"],
+    keys: ["experience", "work experience", "internship", "speaknosis", "job", "employment", "resume", "cv", "background", "pya", "o.inc", "lagartopiedra", "ai engineer", "figma"],
     question: "What experience does he have?",
     answer:
-      "He did his professional internship at Speaknosis Chile, an AI-powered digital health platform, between March and May 2026. There he implemented 100% of the E2E suite with Playwright, 30+ test cases, and removed 15+ flaky tests. You can download his full CV from the button at the top.",
+      "He worked as an AI Engineer on a project contract at O.inc (client: Parés & Álvarez, November 2026), automating Figma screen building and Playwright state capture with AI, working with dailies and Trello. In December 2026, as a Software Developer on a project contract, he migrated the Lagartopiedra website from HTML to React and TypeScript. Before that he interned at Speaknosis Chile (March–May 2026), building 100% of the E2E suite with Playwright. You can download his CV from the top of the page.",
     suggested: true,
   },
   {
@@ -591,6 +602,34 @@ export const assistantFallback =
 
 /* ── Certifications ───────────────────────────────────── */
 export const certifications: Cert[] = [
+  {
+    id: "duoc-titulo",
+    name: "Degree: Analista Programador (Programmer Analyst)",
+    org: "DuocUC · Higher-level technical degree",
+    date: "July 23, 2026",
+    summary:
+      "Higher-level technical degree awarded by Instituto Profesional DuocUC (Degree Registry No. 283402). Formal grounding in software development, databases, architecture and project management.",
+    skills: ["Software development", "Databases", "Architecture"],
+    image: "certificados/cert-duoc-titulo.webp",
+    thumb: "certificados/cert-duoc-titulo-thumb.webp",
+    code: "1528682108",
+    verifyUrl: "https://certificadovalida.duoc.cl/ValidacionCertificados",
+    verifyLabel: "Verify at DuocUC",
+  },
+  {
+    id: "duoc-fullstack",
+    name: "Full Stack Programming Certification",
+    org: "DuocUC · Programmer Analyst",
+    date: "2026",
+    summary:
+      "Module certification within the degree: end-to-end web application development, from frontend to backend and database, following industry practices.",
+    skills: ["Full Stack", "Frontend", "Backend"],
+    image: "certificados/cert-duoc-fullstack.webp",
+    thumb: "certificados/cert-duoc-fullstack-thumb.webp",
+    code: "4110455887",
+    verifyUrl: "https://certificadovalida.duoc.cl/ValidacionCertificados",
+    verifyLabel: "Verify at DuocUC",
+  },
   {
     id: "desafiolatam-ia",
     name: "AI Solutions Development",

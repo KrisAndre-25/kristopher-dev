@@ -6,7 +6,7 @@
 export const profile = {
   name: "Kristopher Astudillo",
   fullName: "Kristopher André Astudillo Durán",
-  role: "Desarrollador Full Stack",
+  role: "Desarrollador Full Stack · AI Engineer",
   altRole: "Analista Programador",
   location: "Santiago, Chile",
   email: "kristopherastudillo@gmail.com",
@@ -23,8 +23,8 @@ export const profile = {
   /** Número en formato internacional sin signos, para el enlace de WhatsApp. */
   whatsapp: "56950902425",
   intro:
-    "Mi foco es el Frontend: construyo interfaces rápidas, accesibles y con una experiencia de usuario cuidada, en React y TypeScript. Tengo pensamiento QA, que se formó en mi práctica en Speaknosis: pienso en casos límite y en cómo probar antes de escribir la primera línea. Construyo con IA como un AI Engineer: Claude Code, Codex, agentes, skills y plugins. Me organizo con metodología ágil en tableros Kanban.",
-  availability: "Disponible para nuevos proyectos",
+    "Desarrollador Full Stack enfocado en AI Engineering. Construyo productos completos con React, TypeScript, Java y Spring Boot, y aplico spec-driven development con agentes de IA (Claude Code, Codex) para implementarlos rápido y con calidad. Tengo experiencia en testing automatizado con Playwright, despliegue en AWS con Terraform y diseño de interfaces en Figma. Me organizo con metodologías ágiles y busco sumarme de forma estable a un equipo.",
+  availability: "Disponible para sumarme a un equipo",
 };
 
 /* ── Mensajes prellenados ─────────────────────────────── */
@@ -33,7 +33,7 @@ export const profile = {
 export const whatsappMessage =
   "Hola Kristopher, vi tu portafolio y me gustaría conversar contigo sobre una oportunidad laboral.";
 
-export const mailSubject = "Oportunidad laboral — Desarrollador Full Stack";
+export const mailSubject = "Oportunidad laboral — AI Engineer / Software Developer";
 
 export const mailBody =
   "Hola Kristopher,\n\nVi tu portafolio y me gustaría conversar contigo sobre una oportunidad.\n\nSaludos,";
@@ -92,8 +92,8 @@ export const bento: BentoCard[] = [
     span: "wide",
     kind: "text",
     eyebrow: "Quién soy",
-    title: "Full Stack con cabeza de QA",
-    body: "Combino el desarrollo Full Stack con una rigurosa mentalidad orientada al Aseguramiento de Calidad (QA). Mi enfoque no solo busca escribir código funcional con React, Java y Spring Boot, sino también anticipar escenarios de fallo, garantizar pruebas sólidas y optimizar el rendimiento antes de cada despliegue.",
+    title: "Full Stack enfocado en IA",
+    body: "Desarrollo productos completos con React, Java y Spring Boot y los llevo más lejos con IA: defino especificaciones claras (spec-driven development) y trabajo con agentes como Claude Code y Codex para implementarlas con rapidez y calidad comprobada.",
   },
   {
     id: "cobertura",
@@ -335,6 +335,8 @@ export const stackGroups: { group: string; items: Tech[] }[] = [
       { name: "TypeScript", level: "solido", note: "Tipado estricto en todos mis proyectos, incluido este portafolio." },
       { name: "JavaScript", level: "solido", note: "ES6+. Base de la suite de pruebas que escribí en Speaknosis." },
       { name: "CSS", level: "solido", note: "Grid, Flexbox y diseño responsive sin frameworks." },
+      { name: "Tailwind CSS", level: "solido", note: "Sistema de estilos de este portafolio y de Lagartopiedra." },
+      { name: "GSAP + Lenis", level: "practico", note: "Animaciones con scroll en Lagartopiedra, respetando reduced-motion." },
       { name: "Angular", level: "aprendiendo", note: "Certificado en fundamentos y un proyecto propio en construcción." },
     ],
   },
@@ -374,6 +376,15 @@ export const stackGroups: { group: string; items: Tech[] }[] = [
       { name: "Agentes de IA", level: "practico", note: "Diseño agentes y subagentes que ejecutan tareas de punta a punta." },
       { name: "Skills y plugins", level: "practico", note: "Creo skills, plugins y conexiones MCP para extender los agentes." },
       { name: "Gemini API", level: "practico", note: "Analítica y reportes en tiempo real dentro de DMAIX." },
+      { name: "Groq API", level: "practico", note: "LLM (Llama) del chat de este portafolio, con respaldo sin IA." },
+      { name: "Automatización con IA", level: "practico", note: "Scripts y agentes que construyen pantallas en Figma, capturan estados con Playwright y actualizan Trello (O.inc)." },
+    ],
+  },
+  {
+    group: "Diseño y gestión",
+    items: [
+      { name: "Figma", level: "practico", note: "Pantallas con design system, estados, prototipos navegables y FigJam (O.inc)." },
+      { name: "Trello", level: "solido", note: "Tableros, tarjetas, checklists y automatizaciones para el seguimiento por sprint y dailies con el equipo del cliente." },
     ],
   },
 ];
@@ -561,7 +572,7 @@ export const intents: Intent[] = [
     keys: ["como escribes", "cómo escribes", "codigo limpio", "código limpio", "clean code", "buenas practicas", "buenas prácticas", "arquitectura", "mantenible", "escalable", "como desarrollas", "cómo desarrollas"],
     question: "¿Cómo escribe código?",
     answer:
-      "Con foco en mantenibilidad: componentes reutilizables, tipado estricto y separación clara de responsabilidades. Su pensamiento QA lo lleva a pensar primero en qué puede fallar. En este portafolio, por ejemplo, todo el contenido vive en un solo archivo de datos, separado de los componentes.",
+      "Con foco en mantenibilidad: componentes reutilizables, tipado estricto y separación clara de responsabilidades. Trabaja con spec-driven development: primero define qué debe hacer el código y cómo validarlo. En este portafolio, por ejemplo, todo el contenido vive en un solo archivo de datos, separado de los componentes.",
   },
   {
     id: "git",
@@ -582,10 +593,10 @@ export const intents: Intent[] = [
   },
   {
     id: "experiencia",
-    keys: ["experiencia", "experiencia laboral", "practica", "práctica", "speaknosis", "laboral", "empleo", "curriculum", "cv", "trayectoria"],
+    keys: ["experiencia", "experiencia laboral", "practica", "práctica", "speaknosis", "laboral", "empleo", "curriculum", "cv", "trayectoria", "pya", "o.inc", "lagartopiedra", "lagarto rock", "ai engineer", "figma"],
     question: "¿Qué experiencia tiene?",
     answer:
-      "Hizo su práctica profesional en Speaknosis Chile, una plataforma de salud digital con IA, entre marzo y mayo de 2026. Ahí implementó el 100% de la suite E2E con Playwright, más de 30 casos de prueba, y eliminó más de 15 pruebas inestables. Puedes descargar su CV completo desde el botón del inicio.",
+      "Trabajó como AI Engineer con contrato por proyecto en O.inc (cliente Parés & Álvarez, noviembre de 2026): automatiza con IA la construcción de pantallas en Figma y la captura de estados con Playwright, y trabaja con dailies y Trello. En diciembre de 2026, como Software Developer con contrato por proyecto, migró el sitio de Lagartopiedra de HTML a React y TypeScript. Antes hizo su práctica en Speaknosis Chile (marzo a mayo de 2026), donde implementó el 100% de la suite E2E con Playwright. Puedes descargar su CV desde el inicio.",
     suggested: true,
   },
   {
@@ -671,6 +682,34 @@ export type Cert = {
 };
 
 export const certifications: Cert[] = [
+  {
+    id: "duoc-titulo",
+    name: "Título: Analista Programador",
+    org: "DuocUC · Técnico de Nivel Superior",
+    date: "23 de julio de 2026",
+    summary:
+      "Título técnico de nivel superior otorgado por el Instituto Profesional DuocUC (Registro de Título N° 283402). Base formal en desarrollo de software, bases de datos, arquitectura y gestión de proyectos.",
+    skills: ["Desarrollo de software", "Bases de datos", "Arquitectura"],
+    image: "certificados/cert-duoc-titulo.webp",
+    thumb: "certificados/cert-duoc-titulo-thumb.webp",
+    code: "1528682108",
+    verifyUrl: "https://certificadovalida.duoc.cl/ValidacionCertificados",
+    verifyLabel: "Validar en DuocUC",
+  },
+  {
+    id: "duoc-fullstack",
+    name: "Certificación en Programación Fullstack",
+    org: "DuocUC · Analista Programador",
+    date: "2026",
+    summary:
+      "Certificación de módulo de la carrera: desarrollo de aplicaciones web de punta a punta, del frontend al backend y la base de datos, con las prácticas de la industria.",
+    skills: ["Full Stack", "Frontend", "Backend"],
+    image: "certificados/cert-duoc-fullstack.webp",
+    thumb: "certificados/cert-duoc-fullstack-thumb.webp",
+    code: "4110455887",
+    verifyUrl: "https://certificadovalida.duoc.cl/ValidacionCertificados",
+    verifyLabel: "Validar en DuocUC",
+  },
   {
     id: "desafiolatam-ia",
     name: "Desarrollo de Soluciones con IA",

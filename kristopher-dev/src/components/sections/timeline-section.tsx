@@ -279,6 +279,20 @@ export function TimelineDemo() {
         {"gallery" in item && item.gallery === "aps2026" && <EventGallery images={apsImages} />}
         {"gallery" in item && item.gallery === "speaknosis" && <ImageGrid images={speaknosisImages} />}
         {"bullets" in item && item.bullets && <Bullets items={item.bullets} />}
+        {"link" in item && item.link && (
+          <a
+            href={item.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-neutral-950 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          >
+            {item.link.label}
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {"note" in item && item.note && (
+          <p className="mt-4 text-xs italic text-neutral-500 dark:text-neutral-400 md:text-sm">{item.note}</p>
+        )}
         {"subBlock" in item && item.subBlock && (
           <div className="mt-4 rounded-xl border border-neutral-200 bg-white p-3 dark:border-white/10 dark:bg-neutral-950 sm:p-4">
             <p className="mb-3 text-xs font-semibold text-neutral-800 dark:text-neutral-200 md:text-sm">

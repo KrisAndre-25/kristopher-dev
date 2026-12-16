@@ -25,12 +25,12 @@ export const uiStrings = {
       placeholder: "Buscar...",
     },
     stickyBanner: {
-      message: "Disponible para nuevos proyectos ahora mismo — contrátame, por favor jaja.",
+      message: "Disponible para incorporarme a un equipo de desarrollo — incorporación inmediata.",
       cta: "Hablemos",
     },
     hero: {
       welcomeTitle: "Bienvenido/a al Portafolio de Kristopher Astudillo",
-      subtitle: "Desarrollador Full Stack · Pensamiento QA · Soluciones con IA",
+      subtitle: "Desarrollador Full Stack · AI Engineering · Spec-Driven Development",
     },
     stackSection: {
       eyebrow: "Stack técnico",
@@ -41,10 +41,10 @@ export const uiStrings = {
       disponibilidad: "Disponibilidad",
       metodologia: "Metodología",
       metodologiaValue: "Ágil · tableros Kanban",
-      heading: "Full Stack con pensamiento QA que construye con IA",
-      techLine: "React & TypeScript • Java & Spring Boot • Claude Code, Codex y agentes",
+      heading: "Desarrollador Full Stack enfocado en AI Engineering",
+      techLine: "React & TypeScript • Java & Spring Boot • Agentes de IA • Spec-driven development",
       paragraph:
-        "Construyo productos de punta a punta: interfaces en React y TypeScript, backend en Java con Spring Boot e IA integrada donde aporta valor real (modelos vía API, agentes y automatizaciones), que es el trabajo de un AI Engineer. Uso Claude Code y Codex a diario y creo agentes, skills y plugins para desarrollar más rápido sin perder calidad. Mi pensamiento QA, que se formó en mi práctica en Speaknosis, me hace diseñar pensando en casos límite y en cómo probarlo desde el inicio. Me organizo con metodología ágil en tableros Kanban.",
+        "Desarrollador Full Stack con base sólida en React, TypeScript, Java y Spring Boot, enfocado en crecer como AI Engineer. He construido productos completos: una plataforma de match académico desplegada en AWS con Terraform, un sistema de trazabilidad industrial con IA probado en planta y la migración de un sitio estático a React. Trabajo con spec-driven development: defino primero qué debe hacer el software y cómo validarlo, y uso agentes de IA (Claude Code, Codex) para implementarlo más rápido y con calidad, respaldado por mi experiencia en testing automatizado con Playwright. Me organizo con metodologías ágiles y busco sumarme de forma estable a un equipo de desarrollo.",
       disponibilidadValue: "Inmediata (Remoto / Presencial)",
     },
     habilidades: {
@@ -58,6 +58,8 @@ export const uiStrings = {
         "React & TypeScript",
         "Java & Spring Boot",
         "Claude Code, Codex y agentes IA",
+        "Automatización con IA",
+        "Figma (UI y prototipos)",
         "Playwright (E2E)",
         "PostgreSQL / MySQL",
         "Docker",
@@ -90,7 +92,7 @@ export const uiStrings = {
         {
           title: "Metodología ágil · Kanban",
           description:
-            "Organizo mi trabajo con metodología ágil en tableros Kanban: tareas visibles, prioridades claras, poco trabajo en curso y entregas continuas. En DMAIX, mi dupla (Ing. Civil Industrial) propuso Lean Six Sigma para la operación de la planta; yo traduje esos procesos a software y gestioné el desarrollo con Kanban.",
+            "Organizo mi trabajo con metodología ágil en tableros Kanban: tareas visibles, prioridades claras, poco trabajo en curso y entregas continuas. En DMAIX, mi dupla (Ing. Civil Industrial) propuso Lean Six Sigma para la operación de la planta; yo traduje esos procesos a software y gestioné el desarrollo con Kanban. Hoy, en O.inc, trabajo con dailies y Trello junto al equipo del cliente.",
         },
         {
           title: "Calma bajo presión",
@@ -109,7 +111,7 @@ export const uiStrings = {
         },
       ],
       portrait: {
-        role: "Desarrollador Full Stack · pensamiento QA",
+        role: "Desarrollador Full Stack · AI Engineering",
         quote:
           "Me apasiona transformar ideas en software funcional, cuidando cada detalle: desde una interfaz limpia hasta la lógica que la sostiene.",
         location: "Santiago, Chile",
@@ -121,6 +123,8 @@ export const uiStrings = {
         ],
       },
       stackTitle: "Stack técnico",
+      pauseLabel: "Pausar el cambio automático",
+      playLabel: "Reanudar el cambio automático",
     },
     panorama: {
       title: "Un vistazo rápido",
@@ -275,6 +279,31 @@ export const uiStrings = {
     trayectoriaTimeline: {
       items: [
         {
+          period: "Nov 2026",
+          heading: "AI Engineer — O.inc · cliente Parés & Álvarez",
+          badge: "Contrato por proyecto",
+          subtitle: "Automatización con IA · Figma · Dailies y Trello",
+          bullets: [
+            "Automaticé con IA la construcción de pantallas en Figma desde el design system del cliente (75 componentes, 65 íconos) y la captura de 122 estados de la plataforma con Playwright.",
+            "Rediseñé el Sistema Integral de Proyectos: 63 pantallas en 7 módulos, más de 140 vistas y estados, y una demo navegable en Figma.",
+            "Optimicé el flujo de diseño con un benchmark UX de 11 plataformas y guías de uso generadas automáticamente.",
+            "Dailies con el cliente y seguimiento en Trello (backlog → revisión → validación), con actualizaciones por API.",
+          ],
+          note: "Diseños bajo confidencialidad del cliente; los muestro en entrevista.",
+        },
+        {
+          period: "Dic 2026",
+          heading: "Software Developer — Lagartopiedra / Lagarto Rock",
+          badge: "Contrato por proyecto",
+          subtitle: "Migración HTML → React + TypeScript · Desarrollo asistido por IA",
+          bullets: [
+            "Migré un sitio en HTML estático a React 19, TypeScript y Vite, con 46 componentes reutilizables y el contenido separado del código.",
+            "Integré animaciones con scroll en GSAP y Lenis que respetan prefers-reduced-motion, revisadas de 360 a 1920 px.",
+            "Aceleré arquitectura, desarrollo y QA con IA (Claude Code): 45 commits y 10 pull requests revisados.",
+          ],
+          link: { href: "https://lagartopiedra.cl", label: "Ver lagartopiedra.cl" },
+        },
+        {
           period: "2026 · EXPO APS",
           heading: "EXPO APS 2026 junto a Speaknosis",
           badge: "177.000+ palabras",
@@ -374,11 +403,15 @@ export const uiStrings = {
         groups: [
           {
             label: "Gestión de proyectos y Agile",
-            items: ["Metodología ágil", "Tableros Kanban", "Trello", "Jira", "Notion"],
+            items: ["Metodología ágil", "Dailies", "Tableros Kanban", "Trello", "Jira", "Notion"],
           },
           {
             label: "Documentación y arquitectura",
             items: ["Draw.io", "Mermaid", "Postman", "Git", "GitHub"],
+          },
+          {
+            label: "Diseño UI y prototipado",
+            items: ["Figma", "FigJam", "Design System", "Prototipos navegables"],
           },
         ],
       },
@@ -391,8 +424,8 @@ export const uiStrings = {
     },
     contacto: {
       eyebrow: "Contacto",
-      titlePrefix: "Hablemos de tu ",
-      highlight: "próximo proyecto",
+      titlePrefix: "Conversemos sobre ",
+      highlight: "una oportunidad en tu equipo",
       card: {
         incorporacion: "Incorporación inmediata en Santiago de Chile, remoto o híbrido.",
         descargarCv: "Descargar CV",
@@ -411,7 +444,7 @@ export const uiStrings = {
       },
       form: {
         heading: "Escríbeme directo",
-        subheading: "Se abrirá tu cliente de correo con el mensaje ya redactado.",
+        subheading: "Se abrirá Gmail (en computador) o tu app de correo con el mensaje ya redactado.",
         name: "Nombre",
         email: "Correo",
         message: "Mensaje",
@@ -422,7 +455,7 @@ export const uiStrings = {
         errorRequired: "Completa nombre, correo y mensaje.",
         errorCaptcha: "La respuesta de verificación no es correcta.",
         errorHoneypot: "No se pudo enviar el mensaje.",
-        success: "Listo, revisa tu cliente de correo para enviarlo.",
+        success: "Listo: revisa la pestaña de Gmail o tu app de correo para enviarlo.",
       },
     },
     footer: {
@@ -431,7 +464,7 @@ export const uiStrings = {
       madeWith: "Hecho con",
       backToTop: "Volver arriba",
       blurb:
-        "Desarrollador Full Stack con pensamiento QA que construye con IA. Santiago de Chile · remoto, híbrido o presencial.",
+        "Desarrollador Full Stack enfocado en AI Engineering y spec-driven development. Santiago de Chile · remoto, híbrido o presencial.",
       navTitle: "Navegación",
       projectsTitle: "Proyectos",
       contactTitle: "Contacto",
@@ -445,7 +478,8 @@ export const uiStrings = {
       triggerLabel: "Pregúntale a la IA",
       title: "Asistente de Kristopher",
       subtitle: "Respuestas sobre su perfil, proyectos y disponibilidad",
-      disclaimer: "Respuestas generadas por IA (Gemini) con la información de este portafolio. Pueden contener errores; para algo importante, escríbele directo.",
+      credit: "Construido por Kristopher: React + Netlify Functions + LLM (Gemini o Llama vía Groq), con respaldo sin IA y límite de uso.",
+      disclaimer: "Respuestas generadas por IA con la información de este portafolio. Pueden contener errores; para algo importante, escríbele directo.",
       placeholder: "Escribe tu pregunta…",
       inputLabel: "Tu pregunta",
       send: "Enviar pregunta",
@@ -455,6 +489,7 @@ export const uiStrings = {
       suggestionsLabel: "Prueba con",
       suggestions: [
         "¿Qué experiencia tiene Kristopher?",
+        "¿Qué stack maneja?",
         "Cuéntame sobre DMAIX",
         "¿Cómo usa la IA en su trabajo?",
         "¿Está disponible para trabajar?",
@@ -531,12 +566,12 @@ export const uiStrings = {
       placeholder: "Search...",
     },
     stickyBanner: {
-      message: "Available for new projects right now — hire me, please, haha.",
+      message: "Available to join a development team — immediate start.",
       cta: "Let's talk",
     },
     hero: {
       welcomeTitle: "Welcome to Kristopher Astudillo's Portfolio",
-      subtitle: "Full Stack Developer · QA mindset · AI-powered solutions",
+      subtitle: "Full Stack Developer · AI Engineering · Spec-Driven Development",
     },
     stackSection: {
       eyebrow: "Tech stack",
@@ -547,10 +582,10 @@ export const uiStrings = {
       disponibilidad: "Availability",
       metodologia: "Methodology",
       metodologiaValue: "Agile · Kanban boards",
-      heading: "Full Stack with a QA mindset, building with AI",
-      techLine: "React & TypeScript • Java & Spring Boot • Claude Code, Codex & agents",
+      heading: "Full Stack Developer focused on AI Engineering",
+      techLine: "React & TypeScript • Java & Spring Boot • AI agents • Spec-driven development",
       paragraph:
-        "I build products end to end: React and TypeScript interfaces, a Java and Spring Boot backend, and AI integrated where it adds real value (models via API, agents and automations), which is the work of an AI Engineer. I use Claude Code and Codex every day and build agents, skills and plugins to ship faster without losing quality. My QA mindset, formed during my internship at Speaknosis, makes me design around edge cases and how to test from day one. I organize my work with agile methodology on Kanban boards.",
+        "Full Stack Developer with a solid foundation in React, TypeScript, Java and Spring Boot, focused on growing as an AI Engineer. I have built complete products: an academic matching platform deployed on AWS with Terraform, an AI-powered industrial traceability system tested on the plant floor, and the migration of a static site to React. I work with spec-driven development: I define first what the software must do and how to validate it, then use AI agents (Claude Code, Codex) to implement it faster and with quality, backed by my experience in automated testing with Playwright. I work with agile methodologies and I'm looking to join a development team in a stable, long-term role.",
       disponibilidadValue: "Immediate (Remote / On-site)",
     },
     habilidades: {
@@ -564,6 +599,8 @@ export const uiStrings = {
         "React & TypeScript",
         "Java & Spring Boot",
         "Claude Code, Codex & AI agents",
+        "AI automation",
+        "Figma (UI & prototypes)",
         "Playwright (E2E)",
         "PostgreSQL / MySQL",
         "Docker",
@@ -596,7 +633,7 @@ export const uiStrings = {
         {
           title: "Agile methodology · Kanban",
           description:
-            "I organize my work with agile methodology on Kanban boards: visible tasks, clear priorities, limited work in progress and continuous delivery. In DMAIX, my teammate (an Industrial Civil Engineer) proposed Lean Six Sigma for plant operations; I translated those processes into software and managed development with Kanban.",
+            "I organize my work with agile methodology on Kanban boards: visible tasks, clear priorities, limited work in progress and continuous delivery. In DMAIX, my teammate (an Industrial Civil Engineer) proposed Lean Six Sigma for plant operations; I translated those processes into software and managed development with Kanban. Today at O.inc I work with dailies and Trello alongside the client team.",
         },
         {
           title: "Calm under pressure",
@@ -615,7 +652,7 @@ export const uiStrings = {
         },
       ],
       portrait: {
-        role: "Full Stack Developer · QA mindset",
+        role: "Full Stack Developer · AI Engineering",
         quote:
           "I love turning ideas into working software, caring about every detail: from a clean interface to the logic that powers it.",
         location: "Santiago, Chile",
@@ -627,6 +664,8 @@ export const uiStrings = {
         ],
       },
       stackTitle: "Tech stack",
+      pauseLabel: "Pause auto-advance",
+      playLabel: "Resume auto-advance",
     },
     panorama: {
       title: "A quick look",
@@ -781,6 +820,31 @@ export const uiStrings = {
     trayectoriaTimeline: {
       items: [
         {
+          period: "Nov 2026",
+          heading: "AI Engineer — O.inc · client Parés & Álvarez",
+          badge: "Project contract",
+          subtitle: "AI automation · Figma · Dailies and Trello",
+          bullets: [
+            "Automated with AI the building of Figma screens from the client's design system (75 components, 65 icons) and the capture of 122 platform states with Playwright.",
+            "Redesigned the Integrated Project System: 63 screens across 7 modules, 140+ views and states, plus a clickable Figma demo.",
+            "Streamlined the design workflow with a UX benchmark of 11 platforms and auto-generated user guides.",
+            "Client dailies and Trello tracking (backlog → review → validation), with API-driven updates.",
+          ],
+          note: "Designs are under client confidentiality; happy to walk through them in an interview.",
+        },
+        {
+          period: "Dec 2026",
+          heading: "Software Developer — Lagartopiedra / Lagarto Rock",
+          badge: "Project contract",
+          subtitle: "HTML → React + TypeScript migration · AI-assisted development",
+          bullets: [
+            "Migrated a static HTML site to React 19, TypeScript and Vite, with 46 reusable components and content separated from code.",
+            "Built scroll animations with GSAP and Lenis that honor prefers-reduced-motion, reviewed from 360 to 1920 px.",
+            "Sped up architecture, development and QA with AI (Claude Code): 45 commits and 10 reviewed pull requests.",
+          ],
+          link: { href: "https://lagartopiedra.cl", label: "Visit lagartopiedra.cl" },
+        },
+        {
           period: "2026 · APS EXPO",
           heading: "APS EXPO 2026 with Speaknosis",
           badge: "177,000+ words",
@@ -880,11 +944,15 @@ export const uiStrings = {
         groups: [
           {
             label: "Project management & Agile",
-            items: ["Agile methodology", "Kanban boards", "Trello", "Jira", "Notion"],
+            items: ["Agile methodology", "Dailies", "Kanban boards", "Trello", "Jira", "Notion"],
           },
           {
             label: "Documentation & architecture",
             items: ["Draw.io", "Mermaid", "Postman", "Git", "GitHub"],
+          },
+          {
+            label: "UI design & prototyping",
+            items: ["Figma", "FigJam", "Design System", "Clickable prototypes"],
           },
         ],
       },
@@ -897,7 +965,7 @@ export const uiStrings = {
     contacto: {
       eyebrow: "Contact",
       titlePrefix: "Let's talk about your ",
-      highlight: "next project",
+      highlight: "an opportunity on your team",
       card: {
         incorporacion: "Immediate start in Santiago, Chile, remote or hybrid.",
         descargarCv: "Download CV",
@@ -916,7 +984,7 @@ export const uiStrings = {
       },
       form: {
         heading: "Write to me directly",
-        subheading: "This will open your email client with the message ready to send.",
+        subheading: "This will open Gmail (on desktop) or your email app with the message ready to send.",
         name: "Name",
         email: "Email",
         message: "Message",
@@ -927,7 +995,7 @@ export const uiStrings = {
         errorRequired: "Fill in your name, email, and message.",
         errorCaptcha: "The verification answer isn't correct.",
         errorHoneypot: "The message couldn't be sent.",
-        success: "Done — check your email client to send it.",
+        success: "Done — check the Gmail tab or your email app to send it.",
       },
     },
     footer: {
@@ -936,7 +1004,7 @@ export const uiStrings = {
       madeWith: "Made with",
       backToTop: "Back to top",
       blurb:
-        "Full Stack Developer with a QA mindset, building with AI. Santiago, Chile · remote, hybrid or on-site.",
+        "Full Stack Developer focused on AI Engineering and spec-driven development. Santiago, Chile · remote, hybrid or on-site.",
       navTitle: "Navigation",
       projectsTitle: "Projects",
       contactTitle: "Contact",
@@ -950,7 +1018,8 @@ export const uiStrings = {
       triggerLabel: "Ask the AI",
       title: "Kristopher's assistant",
       subtitle: "Answers about his profile, projects and availability",
-      disclaimer: "AI-generated answers (Gemini) based on this portfolio. They may contain mistakes; for anything important, contact him directly.",
+      credit: "Built by Kristopher: React + Netlify Functions + LLM (Gemini or Llama via Groq), with a no-AI fallback and usage limits.",
+      disclaimer: "AI-generated answers based on this portfolio. They may contain mistakes; for anything important, contact him directly.",
       placeholder: "Type your question…",
       inputLabel: "Your question",
       send: "Send question",
@@ -960,6 +1029,7 @@ export const uiStrings = {
       suggestionsLabel: "Try asking",
       suggestions: [
         "What experience does Kristopher have?",
+        "What's his tech stack?",
         "Tell me about DMAIX",
         "How does he use AI in his work?",
         "Is he available to work?",
