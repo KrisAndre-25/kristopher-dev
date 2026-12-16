@@ -342,7 +342,7 @@ export const stackGroups: { group: string; items: Tech[] }[] = [
       { name: "AI agents", level: "practico", note: "I design agents and subagents that run tasks end to end." },
       { name: "Skills & plugins", level: "practico", note: "I build skills, plugins and MCP connections to extend agents." },
       { name: "Gemini API", level: "practico", note: "Real-time analytics and reports inside DMAIX." },
-      { name: "Groq API", level: "practico", note: "LLM (Llama) behind this portfolio's chat, with a no-AI fallback." },
+      { name: "Groq API", level: "practico", note: "Open-source LLM (GPT-OSS) behind this portfolio's chat, with a no-AI fallback." },
       { name: "AI automation", level: "practico", note: "Scripts and agents that build Figma screens, capture states with Playwright and update Trello (O.inc)." },
     ],
   },

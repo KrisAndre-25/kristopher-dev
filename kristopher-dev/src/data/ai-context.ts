@@ -41,7 +41,7 @@ ${stack}
 
 # Proyectos
 - ${project.name} (${project.kind}): ${project.summary} Stack: ${project.stack.join(", ")}.
-- Este portafolio tiene un chat con IA construido por Kristopher: React + Netlify Functions, con Gemini o Llama vía Groq API y respaldo de respuestas preparadas sin IA.
+- Este portafolio tiene un chat con IA construido por Kristopher: React + Netlify Functions, con Gemini o modelos abiertos (GPT-OSS) vía Groq API y respaldo de respuestas preparadas sin IA.
 - DMAIX (programa Duplas Intergeneracionales de Entel y Desafío Latam): plataforma de órdenes de trabajo digitales para plantas metalúrgicas, con trazabilidad en tiempo real impulsada por IA (API de Gemini Flash), accesos por rol, alertas a Slack y correos con Resend. Construida en dupla con un Ingeniero Civil Industrial: él propuso Lean Six Sigma (DMAIC, OEE/OTD) para la operación de la planta; Kristopher tradujo esos procesos a software y gestionó el desarrollo con Kanban. Probado en planta, cerrado con nota 7.0. App: https://dmaix.netlify.app
 - Este portafolio: React, TypeScript, Vite, Tailwind CSS y Framer Motion; con modo claro/oscuro; bilingüe (ES/EN) y accesible; incluye este chat con IA.
 

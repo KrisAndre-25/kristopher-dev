@@ -27,9 +27,9 @@ import { localAnswer } from "../../src/data/local-answers";
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const GROQ_DEFAULT_MODEL = "llama-3.3-70b-versatile";
+const GROQ_DEFAULT_MODEL = "openai/gpt-oss-20b";
 /** Si Groq retira un modelo (400/404), se prueban estos en orden. */
-const GROQ_FALLBACK_MODELS = ["llama-3.1-8b-instant", "openai/gpt-oss-20b"];
+const GROQ_FALLBACK_MODELS = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"];
 
 const MAX_MESSAGE_CHARS = 1000;
 const MAX_TURNS = 16;

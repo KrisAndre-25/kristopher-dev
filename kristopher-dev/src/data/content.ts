@@ -376,7 +376,7 @@ export const stackGroups: { group: string; items: Tech[] }[] = [
       { name: "Agentes de IA", level: "practico", note: "Diseño agentes y subagentes que ejecutan tareas de punta a punta." },
       { name: "Skills y plugins", level: "practico", note: "Creo skills, plugins y conexiones MCP para extender los agentes." },
       { name: "Gemini API", level: "practico", note: "Analítica y reportes en tiempo real dentro de DMAIX." },
-      { name: "Groq API", level: "practico", note: "LLM (Llama) del chat de este portafolio, con respaldo sin IA." },
+      { name: "Groq API", level: "practico", note: "LLM de código abierto (GPT-OSS) del chat de este portafolio, con respaldo sin IA." },
       { name: "Automatización con IA", level: "practico", note: "Scripts y agentes que construyen pantallas en Figma, capturan estados con Playwright y actualizan Trello (O.inc)." },
     ],
   },

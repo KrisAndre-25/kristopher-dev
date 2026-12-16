@@ -50,7 +50,7 @@ Este sitio no es solo una vitrina — es una muestra en vivo de cómo trabajo.
   optimizados desde `/public/`, sin llamadas a un backend.
 
 - **Chat con IA:** asistente propio sobre Netlify Functions. La API key nunca llega al navegador; el
-  servidor prueba **Gemini → Groq (Llama) → respuestas preparadas sin IA**, con límite por IP y por
+  servidor prueba **Gemini → Groq (GPT-OSS) → respuestas preparadas sin IA**, con límite por IP y por
   sesión, así que el chat nunca queda sin responder.
 
 ## 🤖 Hecho con agentes de IA
