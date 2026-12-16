@@ -34,11 +34,8 @@ const TimelineDemo = lazy(() =>
 const AvailabilityDemo = lazy(() =>
   import("./components/demos/availability-demo").then((m) => ({ default: m.AvailabilityDemo })),
 );
-const CardDemo = lazy(() =>
-  import("./components/demos/card-demo").then((m) => ({ default: m.CardDemo })),
-);
-const ContactFormDemo = lazy(() =>
-  import("./components/demos/contact-form-demo").then((m) => ({ default: m.ContactFormDemo })),
+const ContactDemo = lazy(() =>
+  import("./components/demos/contact-demo").then((m) => ({ default: m.ContactDemo })),
 );
 const AiChatDemo = lazy(() =>
   import("./components/demos/ai-chat-demo").then((m) => ({ default: m.AiChatDemo })),
@@ -159,18 +156,9 @@ export default function App() {
                 </>
               }
             />
-            <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-              <div className="flex justify-center lg:justify-start">
-                <Suspense fallback={null}>
-                  <CardDemo />
-                </Suspense>
-              </div>
-              <div className="flex justify-center">
-                <Suspense fallback={null}>
-                  <ContactFormDemo />
-                </Suspense>
-              </div>
-            </div>            </SectionReveal>
+            <Suspense fallback={null}>
+              <ContactDemo />
+            </Suspense>            </SectionReveal>
           </section>
         </main>
 

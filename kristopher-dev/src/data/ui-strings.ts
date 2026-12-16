@@ -436,6 +436,7 @@ export const uiStrings = {
       eyebrow: "Contacto",
       titlePrefix: "Conversemos sobre ",
       highlight: "una oportunidad en tu equipo",
+      channelsTitle: "Canales directos",
       card: {
         incorporacion: "Incorporación inmediata en Santiago de Chile, remoto o híbrido.",
         descargarCv: "Descargar CV",
@@ -454,7 +455,7 @@ export const uiStrings = {
       },
       form: {
         heading: "Escríbeme directo",
-        subheading: "Se abrirá Gmail (en computador) o tu app de correo con el mensaje ya redactado.",
+        subheading: "Se abre tu correo con el mensaje ya redactado.",
         name: "Nombre",
         email: "Correo",
         message: "Mensaje",
@@ -987,6 +988,7 @@ export const uiStrings = {
       eyebrow: "Contact",
       titlePrefix: "Let's talk about your ",
       highlight: "an opportunity on your team",
+      channelsTitle: "Direct channels",
       card: {
         incorporacion: "Immediate start in Santiago, Chile, remote or hybrid.",
         descargarCv: "Download CV",
@@ -1005,7 +1007,7 @@ export const uiStrings = {
       },
       form: {
         heading: "Write to me directly",
-        subheading: "This will open Gmail (on desktop) or your email app with the message ready to send.",
+        subheading: "Your email app opens with the message ready to send.",
         name: "Name",
         email: "Email",
         message: "Message",
