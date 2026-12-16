@@ -24,13 +24,13 @@ import { localAnswer } from "../../src/data/local-answers";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_DEFAULT_MODEL = "openai/gpt-oss-20b";
 /** Si Groq retira un modelo (400/404), se prueban estos en orden. */
-const GROQ_FALLBACK_MODELS = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"];
+const GROQ_FALLBACK_MODELS = ["openai/gpt-oss-120b"];
 
 const MAX_MESSAGE_CHARS = 1000;
 const MAX_TURNS = 16;
 const MAX_TOTAL_CHARS = 8000;
 const MAX_OUTPUT_TOKENS = 600;
-const RATE_MAX = 15;
+const RATE_MAX = 20;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -177,8 +177,9 @@ async function askGroq(messages: ChatMessage[], diag: Diag): Promise<Answer | nu
       continue;
     }
     tried.push(status);
-    // Solo un modelo retirado o inválido justifica probar el siguiente.
-    if (status !== "400" && status !== "404") break;
+    // Modelo retirado (400/404) o cupo por minuto agotado (429): cada modelo
+    // de Groq tiene su propio límite, así que se prueba el siguiente.
+    if (status !== "400" && status !== "404" && status !== "429") break;
   }
   diag.groq = tried.join(",");
   console.error("groq_error", diag.groq);

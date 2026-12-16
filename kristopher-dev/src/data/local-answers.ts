@@ -1,7 +1,7 @@
 /**
  * Respuestas locales (sin IA) para el chat: busca la pregunta entre las
  * respuestas preescritas de content.ts / content.en.ts, tolerando erratas.
- * Se usa en el servidor cuando Gemini no está disponible (sin key, sin
+ * Se usa en el servidor cuando la IA (Groq) no está disponible (sin key, sin
  * cuota o con error), así el chat siempre responde algo útil y gratis.
  *
  * Solo datos y lógica: no importa React ni nada del navegador.
@@ -84,6 +84,26 @@ function mejorRespuesta(q: string, intents: readonly Intent[]) {
   return mejor;
 }
 
+/** Saludos y charla casual: respuesta cálida en vez de "no tengo respuesta". */
+function charlaCasual(q: string): string | null {
+  const corta = q.split(" ").length <= 6;
+  if (!corta) return null;
+  if (/\b(how are you|how s it going)\b/.test(q))
+    return "I'm doing great, thanks for asking! I'm Kristopher's assistant: ask me about his experience, his stack, his projects or his availability.";
+  if (/\b(hello|hi|hey|good (morning|afternoon|evening))\b/.test(q))
+    return "Hi! I'm Kristopher's assistant. Want to know about his experience, stack, projects or availability?";
+  if (/\b(thanks|thank you)\b/.test(q)) return "You're welcome! If you want to talk to Kristopher directly, write to kristopherastudillo@gmail.com.";
+  if (/\b(como estas|como esta|que tal|como va|como andas)\b/.test(q))
+    return "¡Muy bien, gracias por preguntar! Soy el asistente de Kristopher: pregúntame por su experiencia, su stack, sus proyectos o su disponibilidad.";
+  if (/\b(hola|buenas|buenos dias|buenas tardes|buenas noches|holi|wena|wenas)\b/.test(q))
+    return "¡Hola! Soy el asistente de Kristopher. ¿Quieres saber de su experiencia, su stack, sus proyectos o su disponibilidad?";
+  if (/\b(gracias|muchas gracias|vale|perfecto|genial|bacan)\b/.test(q))
+    return "¡De nada! Si quieres conversar directo con Kristopher, escríbele a kristopherastudillo@gmail.com.";
+  if (/\b(quien eres|que eres|who are you)\b/.test(q))
+    return "Soy el asistente del portafolio de Kristopher Astudillo, construido por él con React, Netlify Functions y Groq. Te cuento sobre su perfil, proyectos y disponibilidad.";
+  return null;
+}
+
 const PALABRAS_EN = /\b(what|who|how|does|do|is|are|his|he|tell|about|experience|available|skills|projects|hello|hi|thanks|where|which|can)\b/;
 
 /** Respuesta local para la última pregunta del visitante (ES o EN según la pregunta). */
@@ -91,6 +111,8 @@ export function localAnswer(pregunta: string): string {
   const q = norm(pregunta);
   const pareceIngles = PALABRAS_EN.test(q);
   if (!q) return pareceIngles ? fallbackEn : fallbackEs;
+  const charla = charlaCasual(q);
+  if (charla) return charla;
   const es = mejorRespuesta(q, intentsEs);
   const en = mejorRespuesta(q, intentsEn);
   if (es && en) return pareceIngles ? en.answer : es.answer;
