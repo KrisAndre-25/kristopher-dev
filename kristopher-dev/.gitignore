@@ -7,3 +7,5 @@ dist
 # Archivos locales que no van al repo
 debug.log
 public/referencia_switch/
+
+.playwright-mcp/

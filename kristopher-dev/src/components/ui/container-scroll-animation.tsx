@@ -73,7 +73,7 @@ const Card = ({
       boxShadow:
         "0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000024, 0 149px 60px #0000000a",
     }}
-    className="mx-auto mt-8 h-[24rem] w-full max-w-4xl rounded-[30px] border-4 border-neutral-800 bg-neutral-900 p-2 shadow-2xl sm:h-[30rem] md:h-[38rem] md:p-4"
+    className="mx-auto mt-8 h-auto w-full max-w-5xl rounded-[30px] border border-white/10 bg-neutral-900/80 p-2 shadow-2xl ring-1 ring-blue-500/10 md:p-3"
   >
     <div className="h-full w-full overflow-hidden rounded-2xl bg-neutral-950">
       {children}

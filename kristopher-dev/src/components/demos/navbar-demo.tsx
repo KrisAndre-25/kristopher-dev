@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   IconHome,
   IconTerminal2,
@@ -10,6 +10,7 @@ import {
   IconRoute,
   IconWorld,
   IconMail,
+  IconChevronDown,
 } from "@tabler/icons-react";
 import {
   Navbar,
@@ -20,11 +21,15 @@ import {
   MobileNavToggle,
   NavbarLogo,
 } from "@/components/ui/resizable-navbar";
-import { FloatingDock, type FloatingDockItem } from "@/components/ui/floating-dock";
-import { ContrastToggle } from "@/components/ui/contrast-toggle";
+import { motion } from "framer-motion";
+import type { FloatingDockItem } from "@/components/ui/floating-dock";
+import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { scrollToId } from "@/lib/smooth-scroll";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { useContent } from "@/data/useContent";
 import { useUiStrings } from "@/data/ui-strings";
+import { useLanguage } from "@/hooks/useLanguage";
 import { useActiveSection } from "@/hooks/useEnvironment";
 
 // Sin color propio: hereda `currentColor` del enlace que lo envuelve, así el
@@ -33,7 +38,7 @@ import { useActiveSection } from "@/hooks/useEnvironment";
 const iconClass = "h-full w-full";
 
 function scrollToContact() {
-  document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  scrollToId("contacto");
 }
 
 export function NavbarDemo() {
@@ -70,14 +75,10 @@ export function NavbarDemo() {
           {profile.name}
         </NavbarLogo>
 
-        <FloatingDock
-          items={items}
-          activeHref={activeHref}
-          className="border-none bg-transparent px-0 py-0 backdrop-blur-none"
-        />
+        <NavLinks items={items} activeHref={activeHref} />
 
-        <div className="relative z-20 hidden items-center gap-2 lg:flex">
-          <ContrastToggle />
+        <div className="relative z-20 hidden shrink-0 items-center gap-2 lg:flex">
+          <ThemeToggle />
           <LanguageToggle />
 
           <button
@@ -104,7 +105,10 @@ export function NavbarDemo() {
           />
           {profile.name}
         </NavbarLogo>
-          <MobileNavToggle isOpen={isOpen} onClick={() => setIsOpen((v) => !v)} />
+          <div className="relative z-20 flex items-center gap-1">
+            <ThemeToggle />
+            <MobileNavToggle isOpen={isOpen} onClick={() => setIsOpen((v) => !v)} />
+          </div>
         </MobileNavHeader>
         <MobileNavMenu isOpen={isOpen} onClose={() => setIsOpen(false)}>
           {items.map((item) => {
@@ -126,11 +130,6 @@ export function NavbarDemo() {
           })}
 
           <div className="flex w-full items-center justify-between border-t border-white/10 pt-3">
-            <span className="text-xs font-medium text-neutral-400">{t.navbar.contrastLabel}</span>
-            <ContrastToggle />
-          </div>
-
-          <div className="flex w-full items-center justify-between">
             <span className="text-xs font-medium text-neutral-400">{t.navbar.languageAria}</span>
             <LanguageToggle />
           </div>
@@ -149,5 +148,115 @@ export function NavbarDemo() {
         </MobileNavMenu>
       </MobileNav>
     </Navbar>
+  );
+}
+
+/** Secciones que van en la barra; el resto entra en "Más". Inicio lo cubre
+ *  el logo y Contacto el botón "Hablemos", así la barra respira. */
+const PRIMARY = ["#tecnologias", "#habilidades", "#proyectos", "#trayectoria"];
+const SECONDARY = ["#certificaciones", "#disponibilidad"];
+
+function NavLinks({ items, activeHref }: { items: FloatingDockItem[]; activeHref: string }) {
+  const { language } = useLanguage();
+  const primary = items.filter((i) => PRIMARY.includes(i.href));
+  const secondary = items.filter((i) => SECONDARY.includes(i.href));
+  const moreActive = SECONDARY.includes(activeHref);
+  const [open, setOpen] = useState(false);
+  const moreRef = useRef<HTMLLIElement>(null);
+
+  // Cierra "Más" al hacer clic fuera o con Escape
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!moreRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const linkClass = (active: boolean) =>
+    cn(
+      "relative flex h-10 items-center whitespace-nowrap px-3.5 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 xl:px-4",
+      active ? "text-white" : "text-neutral-400 hover:text-white",
+    );
+
+  const underline = (
+    <motion.span
+      layoutId="nav-underline"
+      aria-hidden="true"
+      className="absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-blue-400 xl:inset-x-4"
+      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+    />
+  );
+
+  return (
+    <nav aria-label={language === "en" ? "Sections" : "Secciones"} className="relative z-20 flex min-w-0 flex-1 justify-center">
+      <ul className="flex items-center gap-1 xl:gap-2">
+        {primary.map((item) => {
+          const isActive = item.href === activeHref;
+          return (
+            <li key={item.href} className="relative">
+              <a href={item.href} aria-current={isActive ? "true" : undefined} className={linkClass(isActive)}>
+                {item.title}
+                {isActive && underline}
+              </a>
+            </li>
+          );
+        })}
+
+        <li ref={moreRef} className="relative">
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-haspopup="true"
+            onClick={() => setOpen((v) => !v)}
+            className={cn(linkClass(moreActive), "gap-1.5")}
+          >
+            {language === "en" ? "More" : "Más"}
+            <IconChevronDown
+              className={cn("h-3.5 w-3.5 transition-transform duration-200", open && "rotate-180")}
+              aria-hidden="true"
+            />
+            {moreActive && underline}
+          </button>
+
+          {open && (
+            <motion.ul
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18 }}
+              className="absolute left-0 top-full mt-3 w-56 rounded-2xl border border-white/10 bg-neutral-950/95 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl"
+            >
+              {secondary.map((item) => {
+                const isActive = item.href === activeHref;
+                return (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={isActive ? "true" : undefined}
+                      className={cn(
+                        "flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm transition-colors",
+                        isActive ? "bg-blue-500/10 text-white" : "text-neutral-300 hover:bg-white/5 hover:text-white",
+                      )}
+                    >
+                      <span className="h-4 w-4 text-blue-400" aria-hidden="true">
+                        {item.icon}
+                      </span>
+                      {item.title}
+                    </a>
+                  </li>
+                );
+              })}
+            </motion.ul>
+          )}
+        </li>
+      </ul>
+    </nav>
   );
 }

@@ -78,11 +78,11 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
         boxShadow: visible
           ? "0 0 0 1px rgba(255,255,255,0.08), 0 8px 30px rgba(0,0,0,0.5)"
           : "none",
-        width: visible ? "60%" : "100%",
+        width: visible ? "88%" : "100%",
         y: visible ? 12 : 0,
       }}
       transition={{ type: "spring", stiffness: 200, damping: 50 }}
-      style={{ minWidth: "800px" }}
+      style={{ minWidth: "900px" }}
       className={cn(
         // bg-transparent puro al tope de página dejaba los íconos del dock
         // compitiendo directamente contra el fondo del hero — un tinte sutil
@@ -196,7 +196,7 @@ export const MobileNavToggle = ({
     <button
       onClick={onClick}
       aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
-      className="relative flex h-8 w-8 flex-col items-center justify-center gap-1.5"
+      className="relative flex h-11 w-11 touch-manipulation flex-col items-center justify-center gap-1.5 rounded-full focus-visible:outline-2 focus-visible:outline-sky-400"
     >
       <motion.span
         animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 6 : 0 }}
@@ -218,7 +218,7 @@ export const NavbarLogo = ({ children }: { children?: ReactNode }) => {
   return (
     <a
       href="#top"
-      className="relative z-20 flex items-center gap-2 px-2 py-1 text-sm font-semibold text-white"
+      className="relative z-20 flex shrink-0 items-center gap-2 px-2 py-1 text-sm font-semibold text-white"
     >
       {children}
     </a>

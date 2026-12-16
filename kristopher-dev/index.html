@@ -4,15 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Kristopher Astudillo — Desarrollador Full Stack</title>
+    <title>Kristopher Astudillo — Desarrollador Full Stack · AI Engineer</title>
     <meta
       name="description"
-      content="Desarrollador Full Stack en Santiago, Chile. Interfaces en React y TypeScript, backend en Java y Spring Boot, y testing automatizado con Playwright. Disponible para nuevos proyectos."
+      content="Desarrollador Full Stack enfocado en AI Engineering y spec-driven development, en Santiago, Chile. React, TypeScript, Java, Spring Boot, agentes de IA y Playwright."
     />
     <meta name="author" content="Kristopher André Astudillo Durán" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#080b13" />
-    <link rel="canonical" href="https://kristopher-dev.vercel.app/" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <!-- Aplica el tema guardado antes del primer pintado: sin parpadeo -->
+    <script>
+      try {
+        if (localStorage.getItem("kd-theme") === "light") {
+          document.documentElement.classList.add("theme-light");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#fafafb");
+        }
+        localStorage.removeItem("high-contrast");
+      } catch (e) {}
+    </script>
+    <link rel="canonical" href="https://kristopher-astudillo-portfolio.netlify.app/" />
 
     <!-- Iconos.
          Rutas relativas (sin barra inicial) para que funcionen igual en
@@ -31,24 +41,24 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kristopher Astudillo" />
     <meta property="og:locale" content="es_CL" />
-    <meta property="og:title" content="Kristopher Astudillo — Desarrollador Full Stack" />
+    <meta property="og:title" content="Kristopher Astudillo — Desarrollador Full Stack · AI Engineer" />
     <meta
       property="og:description"
-      content="React, TypeScript, Java y Spring Boot. Especializado en testing automatizado con Playwright. Santiago, Chile."
+      content="Automatización con IA, React, TypeScript, Java, Spring Boot, Figma y Playwright. Santiago, Chile."
     />
-    <meta property="og:url" content="https://kristopher-dev.vercel.app/" />
-    <meta property="og:image" content="https://kristopher-dev.vercel.app/og-image.jpg" />
+    <meta property="og:url" content="https://kristopher-astudillo-portfolio.netlify.app/" />
+    <meta property="og:image" content="https://kristopher-astudillo-portfolio.netlify.app/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kristopher Astudillo, Desarrollador Full Stack" />
+    <meta property="og:image:alt" content="Kristopher Astudillo, Desarrollador Full Stack y AI Engineer" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kristopher Astudillo — Desarrollador Full Stack" />
+    <meta name="twitter:title" content="Kristopher Astudillo — Desarrollador Full Stack · AI Engineer" />
     <meta
       name="twitter:description"
       content="React, TypeScript, Java y Spring Boot. Testing automatizado con Playwright."
     />
-    <meta name="twitter:image" content="https://kristopher-dev.vercel.app/og-image.jpg" />
+    <meta name="twitter:image" content="https://kristopher-astudillo-portfolio.netlify.app/og-image.jpg" />
 
     <!-- Datos estructurados: ayuda a que Google entienda el perfil -->
     <script type="application/ld+json">
@@ -57,11 +67,11 @@
         "@type": "Person",
         "name": "Kristopher André Astudillo Durán",
         "alternateName": "Kristopher Astudillo",
-        "jobTitle": "Desarrollador Full Stack",
+        "jobTitle": "Desarrollador Full Stack · AI Engineer",
         "email": "mailto:kristopherastudillo@gmail.com",
         "telephone": "+56950902425",
-        "url": "https://kristopher-dev.vercel.app/",
-        "image": "https://kristopher-dev.vercel.app/og-image.jpg",
+        "url": "https://kristopher-astudillo-portfolio.netlify.app/",
+        "image": "https://kristopher-astudillo-portfolio.netlify.app/og-image.jpg",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Santiago",
@@ -73,7 +83,8 @@
         },
         "knowsAbout": [
           "React", "TypeScript", "JavaScript", "Java", "Spring Boot",
-          "Playwright", "Testing automatizado", "PostgreSQL", "Docker", "Terraform"
+          "Playwright", "Testing automatizado", "PostgreSQL", "Docker", "Terraform",
+          "Automatización con IA", "Figma", "GSAP"
         ],
         "sameAs": [
           "https://github.com/KrisAndre-25",

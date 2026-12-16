@@ -26,6 +26,7 @@ export function SiteFooter() {
         { label: "StudyMatch", href: "#proyectos" },
         { label: "DMAIX", href: t.proyectos.dmaix.link, external: true },
         { label: "Speaknosis", href: "#trayectoria" },
+        { label: "Lagartopiedra", href: "https://lagartopiedra.cl", external: true },
         { label: f.repoLabel, href: profile.githubRepo, external: true },
       ],
     },

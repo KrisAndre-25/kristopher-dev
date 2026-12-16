@@ -5,7 +5,7 @@ import { motion, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const BEAM_COUNT = 12;
-const BEAM_COLORS = ["#38bdf8", "#8b5cf6", "#22d3ee"];
+const BEAM_COLORS = ["#60a5fa", "#3b82f6", "#93c5fd"];
 
 function seededRandom(seed: number) {
   const x = Math.sin(seed) * 10000;

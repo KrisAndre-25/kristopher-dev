@@ -18,6 +18,11 @@ import {
   Bot,
   Puzzle,
   Sparkles,
+  Zap,
+  PenTool,
+  SquareKanban,
+  Workflow,
+  Wind,
   type LucideIcon,
 } from "lucide-react";
 
@@ -47,6 +52,13 @@ export const TECH_ICON: Record<string, { icon: LucideIcon; color: string }> = {
   "Skills y plugins": { icon: Puzzle, color: "#A78BFA" },
   "Skills & plugins": { icon: Puzzle, color: "#A78BFA" },
   "Gemini API": { icon: Sparkles, color: "#4E86F7" },
+  "Groq API": { icon: Zap, color: "#F55036" },
+  Figma: { icon: PenTool, color: "#F24E1E" },
+  Trello: { icon: SquareKanban, color: "#0079BF" },
+  "GSAP + Lenis": { icon: Wind, color: "#88CE02" },
+  "Tailwind CSS": { icon: Wind, color: "#38BDF8" },
+  "Automatización con IA": { icon: Workflow, color: "#F472B6" },
+  "AI automation": { icon: Workflow, color: "#F472B6" },
 };
 
 export function techIcon(name: string) {

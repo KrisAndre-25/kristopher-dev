@@ -10,7 +10,7 @@ const skillImages = [
   "skills/kanban.svg", // Metodología ágil: tablero Kanban
   "APS2026/speaknosis3.jpeg", // Calma bajo presión: transcripción en vivo
   "certificados/CertificadoDesafiolatam.jpeg", // Enseñar: Duplas Intergeneracionales
-  "capturas/speaknosis_img1.jpg", // Mejora continua: suite Playwright en verde
+  "skills/mejora-continua-dmaix.webp", // Mejora continua: DMAIX iterado de V1 a V2 con feedback del taller
 ];
 
 export function SkillsDemo() {
@@ -37,24 +37,14 @@ export function SkillsDemo() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="mt-14"
       >
-        <TabSwitcher items={items} label={h.transferTitle} />
+        <TabSwitcher
+          items={items}
+          label={h.transferTitle}
+          pauseLabel={h.pauseLabel}
+          playLabel={h.playLabel}
+        />
       </motion.div>
 
-      <div className="mt-16 flex flex-col items-center gap-4 border-t border-white/10 pt-10 sm:flex-row sm:justify-between">
-        <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-neutral-500">
-          {h.stackTitle}
-        </p>
-        <ul className="flex flex-wrap justify-center gap-2 sm:justify-end">
-          {h.hard.map((item) => (
-            <li
-              key={item}
-              className="rounded-full border border-white/10 px-3.5 py-1.5 font-mono text-xs text-neutral-300"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   );
 }

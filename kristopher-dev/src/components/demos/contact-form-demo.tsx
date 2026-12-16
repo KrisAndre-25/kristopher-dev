@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from "react";
+import { openMail } from "@/lib/mail";
 import { motion } from "framer-motion";
 import { Lock, Send } from "lucide-react";
 import { WordLoader } from "@/components/ui/word-loader";
@@ -76,12 +77,12 @@ export function ContactFormDemo() {
         mailSubject,
       )}&body=${encodeURIComponent(body)}`;
 
-      window.location.href = mailto;
+      openMail(mailto);
       setStatus("sent");
       resetCaptcha();
       if (messageRef.current) messageRef.current.value = "";
       if (captchaRef.current) captchaRef.current.value = "";
-    }, 900);
+    }, 450); // corto: el navegador solo permite abrir otra pestaña poco después del clic
   };
 
   const captchaLabelText = `${t.contacto.form.captchaLabel} ${a} + ${b}?`;

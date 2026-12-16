@@ -4,9 +4,10 @@ import { A11yProvider, useA11y } from "./hooks/useA11y";
 import { NavbarDemo } from "./components/demos/navbar-demo";
 import { HeroDemo } from "./components/demos/hero-demo";
 import { ScrollVelocityDemo } from "./components/demos/scroll-velocity-demo";
-import { ColourfulText } from "./components/ui/colourful-text";
 import { SectionHeading } from "./components/SectionHeading";
 import { LoaderComponent } from "./components/ui/loader";
+import { ScrollProgress } from "./components/scroll/ScrollProgress";
+import { SectionReveal } from "./components/scroll/SectionReveal";
 import { useUiStrings } from "./data/ui-strings";
 import { useLanguage } from "./hooks/useLanguage";
 
@@ -91,6 +92,7 @@ export default function App() {
       </a>
 
       <div className="min-h-screen bg-neutral-950 text-neutral-100 antialiased">
+        <ScrollProgress />
         <NavbarDemo />
 
         <main id="contenido">
@@ -107,51 +109,58 @@ export default function App() {
           </section>
 
           <section id="perfil" className="px-4 py-20 sm:py-24">
+            <SectionReveal>
             <Suspense fallback={null}>
               <AboutDemo />
-            </Suspense>
+            </Suspense>            </SectionReveal>
           </section>
 
           <section id="habilidades" className="py-20 sm:py-24">
+            <SectionReveal>
             <Suspense fallback={null}>
               <SkillsDemo />
-            </Suspense>
+            </Suspense>            </SectionReveal>
           </section>
 
           <section id="proyectos" className="px-4 py-20 sm:py-24">
+            <SectionReveal>
             <SectionHeading number="03" eyebrow={t.proyectos.eyebrow} title={t.proyectos.title} />
             <Suspense fallback={null}>
               <ProjectCardsDemo />
-            </Suspense>
+            </Suspense>            </SectionReveal>
           </section>
 
           <section id="certificaciones" className="px-4 py-20 sm:py-24">
+            <SectionReveal>
             <Suspense fallback={null}>
               <CertificationsDemo />
-            </Suspense>
+            </Suspense>            </SectionReveal>
           </section>
 
           <section id="trayectoria" className="px-4 py-20 sm:py-24">
+            <SectionReveal>
             <SectionHeading number="05" eyebrow={t.trayectoria.eyebrow} title={t.trayectoria.title} />
             <Suspense fallback={null}>
               <TimelineDemo />
-            </Suspense>
+            </Suspense>            </SectionReveal>
           </section>
 
           <section id="disponibilidad" className="py-20 sm:py-24">
+            <SectionReveal>
             <Suspense fallback={null}>
               <GlobeDemo />
-            </Suspense>
+            </Suspense>            </SectionReveal>
           </section>
 
           <section id="contacto" className="px-4 py-20 sm:py-24">
+            <SectionReveal>
             <SectionHeading
               number="07"
               eyebrow={t.contacto.eyebrow}
               title={
                 <>
                   {t.contacto.titlePrefix}
-                  <ColourfulText text={t.contacto.highlight} />
+                  <span className="text-white">{t.contacto.highlight}</span>
                 </>
               }
             />
@@ -167,7 +176,7 @@ export default function App() {
                   <ContactFormDemo />
                 </Suspense>
               </div>
-            </div>
+            </div>            </SectionReveal>
           </section>
         </main>
 

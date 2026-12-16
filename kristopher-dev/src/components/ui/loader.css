@@ -54,7 +54,7 @@
   width: 6px;
   height: 18px;
   border-radius: 9999px;
-  background: linear-gradient(180deg, #38bdf8, #2f7bff);
+  background: linear-gradient(180deg, #60a5fa, #2563eb);
   box-shadow: 0 0 8px rgba(47, 123, 255, 0.55);
   transform: rotate(calc(var(--rotation) * 1deg)) translate(0, calc(var(--translation) * 1%));
   animation: ka-spinner 1s calc(var(--delay) * 1s) infinite ease;

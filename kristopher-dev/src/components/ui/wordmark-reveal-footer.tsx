@@ -63,7 +63,7 @@ const BASE_FONT = "clamp(72px, 15vw, 220px)";
 const TONE = { ok: "bg-emerald-400", warn: "bg-amber-400", down: "bg-red-500" } as const;
 // Color de las letras y del destello al pasar el cursor.
 const WM = "rgba(245, 245, 245, 0.9)";
-const GLINT = "#7dd3fc";
+const GLINT = "#93c5fd";
 
 function useReducedMotion() {
   const [reduced, setReduced] = React.useState(true);

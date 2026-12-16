@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useId, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type TabSwitcherItem = {
@@ -13,6 +14,11 @@ export type TabSwitcherItem = {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/** Tiempo que se muestra cada habilidad en el modo automático. */
+const AUTO_MS = 6000;
+/** Tras una interacción manual, el modo automático espera esto antes de seguir. */
+const RESUME_MS = 12000;
+
 /**
  * Acordeón numerado a la izquierda + imagen a la derecha que cambia con un
  * fundido desenfocado. Al hacer clic en el ítem abierto se cierra, pero la
@@ -23,17 +29,53 @@ export function TabSwitcher({
   label,
   defaultIndex = 0,
   className,
+  autoPlay = true,
+  pauseLabel = "Pausar",
+  playLabel = "Reproducir",
 }: {
   items: readonly TabSwitcherItem[];
   label?: string;
   defaultIndex?: number;
   className?: string;
+  /** Avanza solo entre los ítems; el usuario puede tomar el control. */
+  autoPlay?: boolean;
+  pauseLabel?: string;
+  playLabel?: string;
 }) {
   const baseId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<number | null>(defaultIndex);
   const [shown, setShown] = useState(defaultIndex);
+  const [playing, setPlaying] = useState(autoPlay);
+  const [hovered, setHovered] = useState(false);
+  const [heldUntil, setHeldUntil] = useState(0);
+  const reduced = useReducedMotion();
+  const inView = useInView(rootRef, { amount: 0.4 });
+  // Corre solo si: está activado, se ve en pantalla, el cursor no está encima,
+  // no hubo un clic reciente y el usuario no pidió reducir el movimiento.
+  const running = playing && inView && !hovered && !reduced && Date.now() >= heldUntil;
+
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setTimeout(() => {
+      setShown((prev) => {
+        const next = (prev + 1) % items.length;
+        setOpen(next);
+        return next;
+      });
+    }, AUTO_MS);
+    return () => window.clearTimeout(id);
+  }, [running, shown, items.length]);
+
+  // Reanuda el modo automático cuando vence la pausa por interacción manual.
+  useEffect(() => {
+    if (!heldUntil) return;
+    const id = window.setTimeout(() => setHeldUntil(0), Math.max(0, heldUntil - Date.now()));
+    return () => window.clearTimeout(id);
+  }, [heldUntil]);
 
   const toggle = (i: number) => {
+    setHeldUntil(Date.now() + RESUME_MS);
     if (open === i) {
       setOpen(null);
       return;
@@ -45,14 +87,33 @@ export function TabSwitcher({
   const current = items[shown];
 
   return (
-    <div className={cn("grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16", className)}>
+    <div
+      ref={rootRef}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className={cn("grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16", className)}
+    >
       {/* Lista */}
       <div>
-        {label && (
-          <p className="mb-8 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-white">
-            {label}
-          </p>
-        )}
+        <div className="mb-8 flex items-center justify-between gap-4">
+          {label && (
+            <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-white">{label}</p>
+          )}
+          {autoPlay && !reduced && (
+            <button
+              type="button"
+              onClick={() => {
+                setPlaying((v) => !v);
+                setHeldUntil(0);
+              }}
+              aria-label={playing ? pauseLabel : playLabel}
+              title={playing ? pauseLabel : playLabel}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-blue-400/50 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
+            >
+              {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
+            </button>
+          )}
+        </div>
         <ul className="border-t border-white/10">
           {items.map((item, i) => {
             const isOpen = open === i;
@@ -88,6 +149,17 @@ export function TabSwitcher({
                     <PlusMinus open={isOpen} />
                   </button>
                 </h3>
+                {/* Barra de progreso del modo automático */}
+                {isOpen && running && (
+                  <motion.span
+                    key={`progress-${shown}`}
+                    aria-hidden="true"
+                    className="block h-px origin-left bg-blue-400"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: AUTO_MS / 1000, ease: "linear" }}
+                  />
+                )}
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
