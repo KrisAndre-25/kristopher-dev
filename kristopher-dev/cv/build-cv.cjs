@@ -7,7 +7,21 @@
  * o con NODE_PATH apuntando a otra instalación de Playwright.
  */
 const path = require("node:path");
+const fs = require("node:fs");
 const { chromium } = require("playwright");
+const { PDFDocument } = require("pdf-lib");
+
+/** Metadatos que leen los ATS y buscadores de documentos (Chromium solo copia el <title>). */
+const META = {
+  title: "CV Kristopher Astudillo - Desarrollador Full Stack y AI Engineer",
+  author: "Kristopher André Astudillo Durán",
+  subject: "Curriculum vitae - Desarrollador Full Stack, AI Engineer",
+  keywords: [
+    "Desarrollador Full Stack", "AI Engineer", "Spec-Driven Development", "React", "TypeScript",
+    "JavaScript", "Java", "Spring Boot", "Node.js", "PostgreSQL", "AWS", "Terraform", "Docker",
+    "Playwright", "QA Automation", "Claude Code", "Figma", "Scrum", "Kanban",
+  ],
+};
 
 (async () => {
   const src = path.resolve(__dirname, "cv.html");
@@ -27,5 +41,14 @@ const { chromium } = require("playwright");
   await page.goto("file:///" + src.replace(/\\/g, "/"));
   await page.pdf({ path: out, format: "A4", printBackground: false, preferCSSPageSize: true });
   await browser.close();
+
+  const pdf = await PDFDocument.load(fs.readFileSync(out));
+  pdf.setTitle(META.title);
+  pdf.setAuthor(META.author);
+  pdf.setSubject(META.subject);
+  pdf.setKeywords([META.keywords.join(", ")]);
+  pdf.setLanguage("es-CL");
+  pdf.setCreator("cv/cv.html + Playwright (Chromium)");
+  fs.writeFileSync(out, await pdf.save());
   console.log("CV generado en", out);
 })();
