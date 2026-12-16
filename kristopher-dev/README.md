@@ -40,8 +40,8 @@ presentacionales y reciben ese contenido como props, organizados en:
 |---|---|---|
 | React 18 | Tailwind CSS + `tailwindcss-animate` | Vite (bundler) |
 | TypeScript | Framer Motion / Motion | ESLint / `tsc` |
-| React Three Fiber + Three.js | Tabler Icons & Lucide Icons | Netlify (CI/CD) |
-| Netlify Functions (Groq) | GSAP | Git Flow + Conventional Commits |
+| Netlify Functions (Groq) | Tabler Icons & Lucide Icons | Netlify (CI/CD) |
+| — | — | Git Flow + Conventional Commits |
 | — | — | Claude Code (agente, skills, MCP) |
 
 ## ✨ Funcionalidades destacadas

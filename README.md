@@ -69,6 +69,8 @@ agente implementa, prueba y documenta conmigo.
 - **Commits trazables:** los commits hechos con el agente llevan la línea `Co-Authored-By: Claude`, para
   que quede registrado de forma transparente qué partes se trabajaron con IA.
 
+> Historial de versiones en [`CHANGELOG.md`](./CHANGELOG.md).
+
 > El código fuente completo vive en la carpeta [`kristopher-dev/`](./kristopher-dev) de este repositorio.
 
 ## 🛠️ Tech Stack & Herramientas
@@ -79,7 +81,7 @@ agente implementa, prueba y documenta conmigo.
 | Vite | Node.js | QA Automation (BDD) | Netlify (CI/CD) |
 | TypeScript | Gemini API · Groq API | JUnit 5 | Docker · Terraform |
 | Tailwind CSS | Claude Code · MCP | Vitest | AWS (laboratorio académico) |
-| Framer Motion · GSAP | Agentes y skills | — | Figma · Trello |
+| Framer Motion | Agentes y skills | — | Figma · Trello |
 
 ## 💡 Proyectos destacados
 
