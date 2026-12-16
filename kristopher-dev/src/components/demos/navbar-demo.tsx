@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   IconHome,
   IconTerminal2,
@@ -22,7 +22,6 @@ import {
   NavbarLogo,
 } from "@/components/ui/resizable-navbar";
 import { motion } from "framer-motion";
-import type { FloatingDockItem } from "@/components/ui/floating-dock";
 import { cn } from "@/lib/utils";
 import { Download } from "lucide-react";
 import { useOnePage } from "@/data/onepage";
@@ -42,6 +41,8 @@ const iconClass = "h-full w-full";
 function scrollToContact() {
   scrollToId("contacto");
 }
+
+type FloatingDockItem = { title: string; icon: ReactNode; href: string };
 
 export function NavbarDemo() {
   const { profile } = useContent();

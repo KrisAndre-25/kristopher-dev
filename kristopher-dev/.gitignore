@@ -6,6 +6,12 @@ dist
 
 # Archivos locales que no van al repo
 debug.log
-public/referencia_switch/
 
 .playwright-mcp/
+
+# Artefactos de compilación de TypeScript
+*.tsbuildinfo
+
+# Copias locales y material que no es parte del sitio
+/kristopher-dev/
+/plugins/
