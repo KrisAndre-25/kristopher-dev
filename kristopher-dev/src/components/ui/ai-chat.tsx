@@ -53,7 +53,7 @@ function bumpSessionCount() {
   }
 }
 
-/** Chat flotante con IA. Habla con la función del servidor, nunca con Gemini directo. */
+/** Chat flotante con IA. Habla con la función del servidor, nunca con el proveedor de IA directo. */
 export function AiChat({ strings: s }: { strings: AiChatStrings }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);

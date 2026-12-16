@@ -50,7 +50,7 @@ Este sitio no es solo una vitrina — es una muestra en vivo de cómo trabajo.
   optimizados desde `/public/`, sin llamadas a un backend.
 
 - **Chat con IA:** asistente propio sobre Netlify Functions. La API key nunca llega al navegador; el
-  servidor prueba **Gemini → Groq (GPT-OSS) → respuestas preparadas sin IA**, con límite por IP y por
+  servidor usa **Groq (GPT-OSS)** y, si falla, **respuestas preparadas sin IA**, con límite por IP y por
   sesión, así que el chat nunca queda sin responder.
 
 ## 🤖 Hecho con agentes de IA
@@ -108,7 +108,7 @@ inestables.
 <td width="33%" valign="top">
 
 **🌐 Este portafolio**
-SPA en React + Vite + TypeScript con animaciones a medida, i18n propio y un chat con IA (Gemini/Groq)
+SPA en React + Vite + TypeScript con animaciones a medida, i18n propio y un chat con IA (Groq)
 con respaldo sin IA. Desarrollado con Claude Code. Documentado en detalle en [`kristopher-dev/README.md`](./kristopher-dev/README.md).
 
 [Ver en vivo ↗](https://kristopher-astudillo-portfolio.netlify.app) · [Repositorio ↗](https://github.com/KrisAndre-25/kristopher-dev)

@@ -41,7 +41,7 @@ presentacionales y reciben ese contenido como props, organizados en:
 | React 18 | Tailwind CSS + `tailwindcss-animate` | Vite (bundler) |
 | TypeScript | Framer Motion / Motion | ESLint / `tsc` |
 | React Three Fiber + Three.js | Tabler Icons & Lucide Icons | Netlify (CI/CD) |
-| Netlify Functions (Gemini / Groq) | GSAP | Git Flow + Conventional Commits |
+| Netlify Functions (Groq) | GSAP | Git Flow + Conventional Commits |
 | — | — | Claude Code (agente, skills, MCP) |
 
 ## ✨ Funcionalidades destacadas
@@ -50,7 +50,7 @@ presentacionales y reciben ese contenido como props, organizados en:
 - 📅 **Timeline responsivo** — recorrido de experiencia laboral y stack técnico que se adapta de escritorio a móvil sin perder legibilidad.
 - 📄 **Descarga directa de CV** — botón en el Hero y en Contacto que descarga el PDF actualizado sin salir del sitio.
 - 🌐 **Contenido bilingüe (ES/EN)** — sistema de i18n propio sobre un único archivo de contenido por idioma.
-- 🤖 **Chat con IA** — Netlify Function que prueba Gemini, luego Groq (GPT-OSS) y, si ninguno responde, contesta con respuestas preparadas. Límite por IP y por sesión; la key nunca llega al navegador.
+- 🤖 **Chat con IA** — Netlify Function con Groq (GPT-OSS); si no responde, contesta con respuestas preparadas. Límite por IP y por sesión; la key nunca llega al navegador.
 - ♿ **Accesibilidad cuidada** — contraste AA, foco visible, navegación por teclado y soporte de `prefers-reduced-motion` en todas las animaciones.
 
 ## 🚀 Guía de ejecución local

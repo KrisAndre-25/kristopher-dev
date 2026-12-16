@@ -2,8 +2,8 @@
  * Chat con IA del portafolio (Netlify Function, runtime v2).
  *
  * El navegador nunca ve la API key: llama a /.netlify/functions/chat y esta
- * función reenvía la conversación a Gemini con la key guardada en la variable
- * de entorno GEMINI_API_KEY (Netlify → Site configuration → Environment variables).
+ * función reenvía la conversación a Groq con la key guardada en la variable
+ * de entorno GROQ_API_KEY (Netlify → Site configuration → Environment variables).
  *
  * Respuesta: texto plano completo (el navegador lo lee igual que un stream).
  *
@@ -14,18 +14,13 @@
  * - Tamaño máximo por mensaje, por historial y de la respuesta.
  * - No guarda ni registra el contenido de las conversaciones.
  *
- * Proveedores, en orden (todos opcionales, el primero que responda gana):
- *   1. Gemini  — GEMINI_API_KEY (+ GEMINI_MODEL opcional)
- *   2. Groq    — GROQ_API_KEY   (+ GROQ_MODEL opcional). Nivel gratis sin
- *                tarjeta: https://console.groq.com/keys
- *   3. Local   — respuestas preescritas del portafolio (sin IA, siempre).
- * La cabecera `x-chat-source` indica "gemini", "groq" o "local".
+ * Proveedor: Groq (nivel gratis, sin tarjeta) con GROQ_API_KEY y GROQ_MODEL
+ * opcional; si falla o no hay key, responde con las respuestas preescritas del
+ * portafolio (sin IA). La cabecera `x-chat-source` indica "groq" o "local".
  */
 import { SYSTEM_INSTRUCTION } from "../../src/data/ai-context";
 import { localAnswer } from "../../src/data/local-answers";
 
-const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-const API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_DEFAULT_MODEL = "openai/gpt-oss-20b";
 /** Si Groq retira un modelo (400/404), se prueban estos en orden. */
@@ -105,7 +100,7 @@ function parseMessages(body: unknown): ChatMessage[] | null {
   const valid = messages as ChatMessage[];
   if (valid[valid.length - 1].role !== "user") return null;
   if (valid.reduce((n, m) => n + m.content.length, 0) > MAX_TOTAL_CHARS) return null;
-  // Gemini exige que la conversación empiece con el usuario.
+  // La conversación debe empezar con el usuario.
   while (valid.length && valid[0].role !== "user") valid.shift();
   return valid.length ? valid : null;
 }
@@ -133,7 +128,7 @@ export default async (req: Request) => {
   const diag: Diag = {};
   // Respuesta completa (sin streaming): Groq responde en ~1 s y así se evitan
   // cortes de conexión entre el proveedor, Netlify y el navegador.
-  const answer = (await askGemini(messages, diag)) ?? (await askGroq(messages, diag));
+  const answer = await askGroq(messages, diag);
   if (!answer) return textResponse(localAnswer(lastQuestion), "local", diag);
   return new Response(answer.text, {
     headers: {
@@ -146,48 +141,9 @@ export default async (req: Request) => {
   });
 };
 
-type Answer = { source: "gemini" | "groq"; text: string };
+type Answer = { source: "groq"; text: string };
 
 const TIMEOUT_MS = 15000;
-
-async function askGemini(messages: ChatMessage[], diag: Diag): Promise<Answer | null> {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
-    diag.gemini = "nokey";
-    return null;
-  }
-  const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
-  const res = await fetch(`${API_BASE}/${encodeURIComponent(model)}:generateContent`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-      contents: messages.map((m) => ({
-        role: m.role === "assistant" ? "model" : "user",
-        parts: [{ text: m.content }],
-      })),
-      generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS },
-    }),
-  }).catch(() => null);
-  if (!res?.ok) {
-    // Solo el código de estado: nunca se registra el contenido del chat.
-    diag.gemini = String(res?.status ?? "network");
-    console.error("gemini_error", diag.gemini);
-    return null;
-  }
-  const data = (await res.json().catch(() => null)) as any;
-  const text = ((data?.candidates?.[0]?.content?.parts ?? []) as { text?: string; thought?: boolean }[])
-    .filter((p) => !p.thought)
-    .map((p) => p.text ?? "")
-    .join("")
-    .trim();
-  if (!text) {
-    diag.gemini = "empty";
-    return null;
-  }
-  return { source: "gemini", text };
-}
 
 async function askGroq(messages: ChatMessage[], diag: Diag): Promise<Answer | null> {
   const apiKey = process.env.GROQ_API_KEY?.trim();
@@ -205,7 +161,7 @@ async function askGroq(messages: ChatMessage[], diag: Diag): Promise<Answer | nu
       body: JSON.stringify({
         model,
         max_tokens: MAX_OUTPUT_TOKENS,
-        temperature: 0.4,
+        temperature: 0.3,
         messages: [{ role: "system", content: SYSTEM_INSTRUCTION }, ...messages],
       }),
     }).catch(() => null);
