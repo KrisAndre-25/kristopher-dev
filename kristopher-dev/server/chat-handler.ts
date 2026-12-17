@@ -26,18 +26,29 @@ import { localAnswer } from "../src/data/local-answers.js";
 declare const process: { env: Record<string, string | undefined> };
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const GROQ_DEFAULT_MODEL = "openai/gpt-oss-20b";
+const GROQ_DEFAULT_MODEL = "openai/gpt-oss-120b";
 /** Si Groq retira un modelo (400/404), se prueban estos en orden. */
-const GROQ_FALLBACK_MODELS = ["openai/gpt-oss-120b"];
+const GROQ_FALLBACK_MODELS = ["openai/gpt-oss-20b"];
 
 const MAX_MESSAGE_CHARS = 1000;
 const MAX_TURNS = 16;
 const MAX_TOTAL_CHARS = 8000;
-const MAX_OUTPUT_TOKENS = 600;
+const MAX_OUTPUT_TOKENS = 1600;
 const RATE_MAX = 20;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
+
+/** Idioma del último mensaje: inglés si usa palabras típicas en inglés y nada propio del español. */
+function isEnglish(text: string) {
+  if (/[áéíóúñ¿¡]/i.test(text)) return false;
+  const words = text.toLowerCase().match(/[a-z']+/g) ?? [];
+  const en = new Set(["the", "what", "is", "are", "how", "his", "he", "does", "do", "you", "can", "why", "who", "which", "about", "with", "skills", "hire", "experience", "and", "of", "hi", "hello", "thanks"]);
+  return words.filter((w) => en.has(w)).length >= Math.min(2, words.length);
+}
+
+/** El chat muestra texto plano: se quitan los asteriscos de Markdown que a veces agrega el modelo. */
+const plain = (text: string) => text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/(^|\s)\*(\S[^*]*?)\*/g, "$1$2");
 
 const hits = new Map<string, number[]>();
 
@@ -151,7 +162,8 @@ type Answer = { source: "groq"; text: string };
 const TIMEOUT_MS = 15000;
 
 async function askGroq(messages: ChatMessage[], diag: Diag): Promise<Answer | null> {
-  const apiKey = process.env.GROQ_API_KEY?.trim();
+  // En Vercel la key se guardó como "groqapi"; GROQ_API_KEY queda para Netlify y el desarrollo local
+  const apiKey = (process.env.GROQ_API_KEY ?? process.env.groqapi)?.trim();
   if (!apiKey) {
     diag.groq = "nokey";
     return null;
@@ -166,8 +178,12 @@ async function askGroq(messages: ChatMessage[], diag: Diag): Promise<Answer | nu
       body: JSON.stringify({
         model,
         max_tokens: MAX_OUTPUT_TOKENS,
-        temperature: 0.3,
-        messages: [{ role: "system", content: SYSTEM_INSTRUCTION }, ...messages],
+        temperature: 0.6,
+        messages: [
+          { role: "system", content: SYSTEM_INSTRUCTION },
+          ...messages,
+          { role: "system", content: isEnglish(messages[messages.length - 1].content) ? "Answer entirely in English." : "Responde completamente en español." },
+        ],
       }),
     }).catch(() => null);
     const status = String(res?.status ?? "network");
@@ -176,7 +192,7 @@ async function askGroq(messages: ChatMessage[], diag: Diag): Promise<Answer | nu
       const text = String(data?.choices?.[0]?.message?.content ?? "").trim();
       if (text) {
         diag.groq = [...tried, "200"].join(",");
-        return { source: "groq", text };
+        return { source: "groq", text: plain(text) };
       }
       tried.push("200-empty");
       continue;
