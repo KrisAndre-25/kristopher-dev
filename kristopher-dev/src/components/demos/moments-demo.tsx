@@ -22,9 +22,10 @@ const SPREAD_DESKTOP = [
   [-500, -175, -7], [-170, -215, 4], [170, -205, -3], [500, -165, 6],
   [-420, 185, 5], [0, 215, -2], [420, 190, -5],
 ];
+// Celular: dos columnas sin superponerse, para que se lea cada pie de foto
 const SPREAD_MOBILE = [
-  [-92, -262, -6], [92, -248, 6], [0, -150, -2],
-  [-92, 150, 5], [92, 160, -5], [-48, 272, 3], [56, 282, -3],
+  [-80, -335, -3], [80, -335, 3], [-80, -140, 2],
+  [80, -140, -2], [-80, 140, -2], [80, 140, 3], [0, 335, -2],
 ];
 
 /**
@@ -37,7 +38,12 @@ export function MomentsDemo() {
   const en = language === "en";
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.6 });
+  const inView = useInView(ref, { amount: 0.35 });
+  // En el celular, una vez separadas se quedan así: el bloque es más alto que la pantalla
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (inView) setSeen(true);
+  }, [inView]);
   const [hover, setHover] = useState(false);
   const [touch, setTouch] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -53,8 +59,8 @@ export function MomentsDemo() {
     const el = ref.current;
     const ro = new ResizeObserver(() => {
       const w = el?.clientWidth ?? 0;
-      const reach = mq.matches ? 160 : 500; // distancia máxima al centro en cada diseño
-      const half = mq.matches ? 70 : 125; // media tarjeta más un margen
+      const reach = mq.matches ? 80 : 500; // distancia máxima al centro en cada diseño
+      const half = mq.matches ? 72 : 125; // media tarjeta más un margen
       setScaleX(Math.min(1, Math.max(0.5, (w / 2 - half) / reach)));
     });
     if (el) ro.observe(el);
@@ -64,7 +70,7 @@ export function MomentsDemo() {
     };
   }, []);
 
-  const open = touch ? inView : hover;
+  const open = touch ? seen : hover;
   const spread = mobile ? SPREAD_MOBILE : SPREAD_DESKTOP;
 
   return (
@@ -72,7 +78,7 @@ export function MomentsDemo() {
       ref={ref}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHover(false)}
-      className="relative h-[47rem] w-full overflow-hidden md:h-[46rem]"
+      className="relative h-[55rem] w-full overflow-hidden md:h-[46rem]"
     >
       <p className="absolute left-1/2 top-1/2 w-full max-w-md -translate-x-1/2 -translate-y-1/2 px-6 text-center text-2xl font-black text-neutral-500 md:text-4xl">
         {en ? "Moments where I grew into what I do today." : "Momentos en los que crecí como lo que hoy soy."}
@@ -103,7 +109,7 @@ export function MomentsDemo() {
                 : { type: "spring", stiffness: 140, damping: 18, delay: (open ? i : MOMENTS.length - 1 - i) * 0.035 }
             }
             whileHover={open && !reduce ? { scale: 1.06, zIndex: 20 } : undefined}
-            className="absolute left-1/2 top-1/2 -ml-16 -mt-[5.25rem] w-32 rounded-md bg-neutral-900 p-2 shadow-2xl md:-ml-28 md:-mt-36 md:w-56 md:p-3"
+            className="absolute left-1/2 top-1/2 -ml-16 -mt-[5.75rem] w-32 rounded-md bg-neutral-900 p-2 shadow-2xl md:-ml-28 md:-mt-36 md:w-56 md:p-3"
           >
             <img
               src={m.image}
