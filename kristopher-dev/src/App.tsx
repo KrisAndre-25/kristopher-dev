@@ -8,16 +8,17 @@ import { LoaderComponent } from "./components/ui/loader";
 import { ScrollProgress } from "./components/scroll/ScrollProgress";
 import { SectionReveal } from "./components/scroll/SectionReveal";
 import { useUiStrings } from "./data/ui-strings";
+import { installAnchorScroll } from "./lib/smooth-scroll";
 import { useLanguage } from "./hooks/useLanguage";
 
 // Todo lo que vive debajo del hero se carga bajo demanda para aligerar
 // el bundle inicial (las secciones con animaciones y galerías quedan fuera
 // del chunk crítico de arranque).
-const HeroScrollDemo = lazy(() =>
-  import("./components/demos/hero-scroll-demo").then((m) => ({ default: m.HeroScrollDemo })),
+const StackDemo = lazy(() =>
+  import("./components/demos/stack-demo").then((m) => ({ default: m.StackDemo })),
 );
-const AboutDemo = lazy(() =>
-  import("./components/demos/about-demo").then((m) => ({ default: m.AboutDemo })),
+const ProfileStatement = lazy(() =>
+  import("./components/demos/profile-statement").then((m) => ({ default: m.ProfileStatement })),
 );
 const SkillsDemo = lazy(() =>
   import("./components/demos/skills-demo").then((m) => ({ default: m.SkillsDemo })),
@@ -27,12 +28,6 @@ const ProjectCardsDemo = lazy(() =>
 );
 const CertificationsDemo = lazy(() =>
   import("./components/demos/certifications-demo").then((m) => ({ default: m.CertificationsDemo })),
-);
-const TimelineDemo = lazy(() =>
-  import("./components/sections/timeline-section").then((m) => ({ default: m.TimelineDemo })),
-);
-const AvailabilityDemo = lazy(() =>
-  import("./components/demos/availability-demo").then((m) => ({ default: m.AvailabilityDemo })),
 );
 const ContactDemo = lazy(() =>
   import("./components/demos/contact-demo").then((m) => ({ default: m.ContactDemo })),
@@ -55,6 +50,9 @@ export default function App() {
   const t = useUiStrings();
   const { language } = useLanguage();
   const [loading, setLoading] = useState(true);
+
+  // Los enlaces de la barra llevan al contenido de cada sección, completo si cabe
+  useEffect(() => installAnchorScroll(), []);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1400);
@@ -94,60 +92,48 @@ export default function App() {
           </section>
 
 
-          <section id="tecnologias" className="px-4 py-20 sm:py-24">
+          <section id="perfil" className="px-6 py-20 sm:py-24">
+            <SectionReveal>
+              <Suspense fallback={null}>
+                <ProfileStatement />
+              </Suspense>
+            </SectionReveal>
+          </section>
+
+          <section id="tecnologias" className="px-6 py-20 sm:py-24">
             <Suspense fallback={null}>
-              <HeroScrollDemo />
+              <StackDemo />
             </Suspense>
           </section>
 
-          <section id="perfil" className="px-4 py-20 sm:py-24">
-            <SectionReveal>
-            <Suspense fallback={null}>
-              <AboutDemo />
-            </Suspense>            </SectionReveal>
-          </section>
 
-          <section id="habilidades" className="py-20 sm:py-24">
+          <section id="habilidades" className="px-6 py-20 sm:py-24">
             <SectionReveal>
             <Suspense fallback={null}>
               <SkillsDemo />
             </Suspense>            </SectionReveal>
           </section>
 
-          <section id="proyectos" className="px-4 py-20 sm:py-24">
+          <section id="proyectos" className="px-6 py-20 sm:py-24">
             <SectionReveal>
-            <SectionHeading number="03" eyebrow={t.proyectos.eyebrow} title={t.proyectos.title} />
+            <SectionHeading number="04" icon="rocket_launch" eyebrow={t.proyectos.eyebrow} title={t.proyectos.title} />
             <Suspense fallback={null}>
               <ProjectCardsDemo />
             </Suspense>            </SectionReveal>
           </section>
 
-          <section id="certificaciones" className="px-4 py-20 sm:py-24">
+          <section id="certificaciones" className="px-6 py-20 sm:py-24">
             <SectionReveal>
             <Suspense fallback={null}>
               <CertificationsDemo />
             </Suspense>            </SectionReveal>
           </section>
 
-          <section id="trayectoria" className="px-4 py-20 sm:py-24">
-            <SectionReveal>
-            <SectionHeading number="05" eyebrow={t.trayectoria.eyebrow} title={t.trayectoria.title} />
-            <Suspense fallback={null}>
-              <TimelineDemo />
-            </Suspense>            </SectionReveal>
-          </section>
-
-          <section id="disponibilidad" className="py-20 sm:py-24">
-            <SectionReveal>
-            <Suspense fallback={null}>
-              <AvailabilityDemo />
-            </Suspense>            </SectionReveal>
-          </section>
-
-          <section id="contacto" className="px-4 py-20 sm:py-24">
+          <section id="contacto" className="px-6 py-20 sm:py-24">
             <SectionReveal>
             <SectionHeading
-              number="07"
+              number="06"
+              icon="mail"
               eyebrow={t.contacto.eyebrow}
               title={
                 <>

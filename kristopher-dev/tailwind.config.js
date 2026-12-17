@@ -4,6 +4,10 @@ export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      // Accesibilidad: ningún texto del sitio baja de 14 px (text-xs = text-sm).
+      fontSize: {
+        xs: ["0.875rem", { lineHeight: "1.25rem" }],
+      },
       colors: {
         white: "rgb(var(--c-white) / <alpha-value>)",
         black: "rgb(var(--c-black) / <alpha-value>)",
@@ -34,7 +38,7 @@ export default {
       },
       fontFamily: {
         sans: [
-          "Inter",
+          "Roboto",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",

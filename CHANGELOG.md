@@ -5,6 +5,31 @@ Todos los cambios relevantes del portafolio. El formato sigue
 [versionado semántico](https://semver.org/lang/es/). Los commits siguen
 [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
 
+## [2.3.0] — 2026-12-17
+
+Rediseño con criterios de diseño (revisado con Roco): menos texto, más jerarquía
+y una sola interacción fuerte por sección.
+
+### Cambiado
+- Hero con nombre a escala de cartel, rol en dos líneas y retrato ASCII con
+  bordes difuminados.
+- Títulos de sección con un ícono de Google Material Symbols en lugar del número,
+  a la misma distancia de la barra al navegar.
+- Qué hago: un resumen breve y cercano con las ideas clave destacadas.
+- Stack: solo los nombres de las herramientas, con filas que se levantan al
+  pasar el cursor y, en el celular, al hacer scroll.
+- Habilidades como índice tipográfico con el porqué en grande y lo importante
+  resaltado.
+- Proyectos como íconos que abren un detalle; O.inc y Parés & Álvarez por
+  separado; DMAIX destacado con capturas que cambian y nombre en degradado.
+- Certificaciones: el carrusel se mantiene y la lista pasa a íconos.
+- Contacto: solo los íconos de Gmail, WhatsApp y LinkedIn.
+- Animaciones de entrada al aparecer cada sección.
+- Navegación: subrayado al pasar el cursor y scroll sin retrocesos.
+
+### Eliminado
+- Secciones Trayectoria y Disponibilidad, y el formulario de contacto.
+
 ## [2.2.0] — 2026-12-16
 
 ### Cambiado

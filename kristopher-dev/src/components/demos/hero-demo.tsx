@@ -1,10 +1,9 @@
 import { BackgroundBeams } from "@/components/ui/background-beams";
-import { Download } from "lucide-react";
-import { IconBrandGithub } from "@tabler/icons-react";
+import { AsciiPhoto } from "@/components/ui/ascii-photo";
+import { ArrowLink } from "@/components/ui/arrow-button";
 import { useUiStrings } from "@/data/ui-strings";
 import { useContent } from "@/data/useContent";
 import { useOnePage } from "@/data/onepage";
-import { ScrollVelocityDemo } from "./scroll-velocity-demo";
 
 /**
  * Primer pantallazo: quién soy, qué hago y dos acciones (CV y GitHub).
@@ -15,45 +14,56 @@ export function HeroDemo() {
   const t = useUiStrings();
   const { profile } = useContent();
   const h = useOnePage().hero;
+  const [firstName, ...rest] = t.hero.welcomeTitle.split(" ");
+  const lastName = rest.join(" ");
+  const [roleMain, roleRest] = t.hero.subtitle.split(" · ");
 
   return (
-    <div className="flex h-[calc(100svh-var(--nav-h))] min-h-[30rem] flex-col">
-      <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-neutral-950 px-4 antialiased">
-        <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <h1 className="bg-gradient-to-b from-white to-neutral-400 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-6xl lg:text-7xl">
-            {t.hero.welcomeTitle}
+    <div className="flex min-h-[calc(100svh-var(--nav-h))] flex-col">
+      <div className="relative flex flex-1 flex-col justify-center overflow-hidden bg-neutral-950 px-6 py-10 antialiased">
+        <div className="relative z-10 mx-auto w-full max-w-6xl">
+          {/* Retrato animado solo desde tablet: en móvil el Home queda en texto, simple y legible */}
+          <div className="pointer-events-none absolute right-[-2rem] top-1/2 hidden w-[min(46vw,80svh,38rem)] -translate-y-1/2 md:block">
+            <AsciiPhoto
+              src={profile.photo}
+              alt={`Retrato de ${profile.fullName}`}
+              width={608}
+              height={608}
+              className="!h-auto !w-full [mask-image:radial-gradient(closest-side,#000_58%,transparent_92%)]"
+            />
+          </div>
+          <div className="hero-intro relative">
+          {/* Nombre en dos líneas, a escala de cartel: se adapta al ancho y al alto de la pantalla */}
+          <h1 className="font-black uppercase leading-[0.92] tracking-[-0.03em] text-[clamp(2.9rem,min(14.2vw,11svh),8.5rem)] md:text-[clamp(3.5rem,min(8.4vw,16svh),8.5rem)]">
+            <span className="sr-only">{t.hero.welcomeTitle}</span>
+            <span aria-hidden="true" className="block text-white">{firstName}</span>
+            <span
+              aria-hidden="true"
+              className="block bg-gradient-to-r from-sky-300 via-blue-400 to-blue-600 bg-clip-text pb-[0.08em] text-transparent"
+            >
+              {lastName}
+            </span>
           </h1>
-          <p className="mt-4 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-sky-400 [text-wrap:balance] sm:mt-5 sm:text-sm sm:tracking-[0.22em]">
-            {t.hero.subtitle}
+          {/* Lo que soy, también grande: dos líneas como el nombre */}
+          <p className="mt-5 text-[clamp(1.55rem,min(7.6vw,5svh),3.4rem)] font-semibold md:text-[clamp(1.9rem,min(4vw,7svh),3.75rem)] leading-[1.08] tracking-tight sm:mt-7">
+            <span className="block text-neutral-100">{roleMain}</span>
+            {roleRest && <span className="block whitespace-nowrap text-sky-400">{roleRest}</span>}
           </p>
-          <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-neutral-400 sm:mt-5 sm:max-w-xl sm:text-lg">
-            {t.hero.pitch}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10">
-            <a
-              href={profile.cv}
-              download={profile.cvName}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-neutral-950 shadow-[0_8px_30px_-8px_rgba(56,189,248,0.55)] transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
+          {/* En móvil un botón bajo otro (ancho completo); desde 640 px, lado a lado y del mismo ancho */}
+          <div className="mt-7 grid w-full max-w-md grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4">
+            <ArrowLink href={profile.cv} download={profile.cvName} className="w-full">
               {h.cv}
-            </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-semibold text-white transition hover:border-sky-400/60 hover:text-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
-            >
-              <IconBrandGithub className="h-4 w-4" aria-hidden="true" />
+            </ArrowLink>
+            <ArrowLink href={profile.github} target="_blank" rel="noopener noreferrer" variant="outline" className="w-full">
               GitHub
-            </a>
+            </ArrowLink>
+          </div>
           </div>
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-60">
           <BackgroundBeams />
         </div>
       </div>
-      <ScrollVelocityDemo />
     </div>
   );
 }

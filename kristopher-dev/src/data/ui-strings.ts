@@ -4,6 +4,7 @@ export const uiStrings = {
   es: {
     nav: {
       inicio: "Inicio",
+      queHago: "Qué hago",
       stack: "Stack",
       habilidades: "Habilidades",
       panorama: "Panorama",
@@ -31,7 +32,6 @@ export const uiStrings = {
     hero: {
       welcomeTitle: "Kristopher Astudillo",
       subtitle: "Desarrollador Full Stack · AI Engineering",
-      pitch: "Construyo aplicaciones web de punta a punta y uso IA para entregarlas más rápido y con calidad.",
     },
     stackSection: {
       eyebrow: "Stack técnico",
@@ -43,6 +43,9 @@ export const uiStrings = {
       metodologia: "Metodología",
       metodologiaValue: "Ágil · tableros Kanban",
       heading: "Desarrollador Full Stack enfocado en AI Engineering",
+      eyebrow: "Qué hago",
+      statement:
+        "Soy desarrollador Full Stack y me gusta **resolver problemas reales con software**. Antes de escribir código, entiendo qué necesita quien lo va a usar. Trabajo con **agentes de IA** para avanzar más rápido sin descuidar la calidad, y lo que aprendo lo **explico en simple**.",
       techLine: "React & TypeScript • Java & Spring Boot • Agentes de IA • Spec-driven development",
       paragraph:
         "Desarrollador Full Stack con base sólida en React, TypeScript, Java y Spring Boot, enfocado en crecer como AI Engineer. He construido productos completos: una plataforma de match académico desplegada en AWS con Terraform, un sistema de trazabilidad industrial con IA probado en planta y la migración de un sitio estático a React. Trabajo con spec-driven development: defino primero qué debe hacer el software y cómo validarlo, y uso agentes de IA (Claude Code, Codex) para implementarlo más rápido y con calidad, respaldado por mi experiencia en testing automatizado con Playwright. Me organizo con metodologías ágiles y busco sumarme de forma estable a un equipo de desarrollo.",
@@ -81,34 +84,28 @@ export const uiStrings = {
         "Desde 2017 trabajando con personas: eso hoy se nota en cómo comunico, colaboro y diseño procesos.",
       transferable: [
         {
-          title: "Comunicación clara",
-          description:
-            "Desde 2017 trabajo de cara al público: eso me enseñó a escuchar y a explicar sin tecnicismos. Hoy traduzco lo técnico para equipos no técnicos, presento en vivo (como en la EXPO APS 2026) y documento la arquitectura para que cualquiera pueda continuar el trabajo sin fricción.",
+          title: "Comunico lo técnico en simple",
+          description: "Para que equipos no técnicos **decidan con información clara**.",
         },
         {
-          title: "Trabajo multidisciplinario",
-          description:
-            "He construido software junto a ingenieros industriales, equipos de salud y líderes técnicos. Escucho primero, entiendo el problema desde su disciplina y después propongo: así el resultado resuelve la necesidad real y no solo la técnica.",
+          title: "Trabajo con otras disciplinas",
+          description: "**Entiendo el problema real** antes de escribir código.",
         },
         {
-          title: "Metodología ágil · Kanban",
-          description:
-            "Organizo mi trabajo con metodología ágil en tableros Kanban: tareas visibles, prioridades claras, poco trabajo en curso y entregas continuas. En DMAIX, mi dupla (Ing. Civil Industrial) propuso Lean Six Sigma para la operación de la planta; yo traduje esos procesos a software y gestioné el desarrollo con Kanban. Hoy, en O.inc, trabajo con dailies y Trello junto al equipo del cliente.",
+          title: "Organizo con Kanban",
+          description: "Prioridades visibles y **entregas continuas**, sin cuellos de botella.",
         },
         {
-          title: "Calma bajo presión",
-          description:
-            "Turnos de alta demanda en caja y atención, y eventos en vivo como la transcripción de más de 177.000 palabras en la EXPO APS, me enseñaron a priorizar, mantener el foco y resolver problemas sin perder el trato con las personas.",
+          title: "Mantengo la calma bajo presión",
+          description: "Priorizo y **resuelvo en vivo**, como en la EXPO APS 2026.",
         },
         {
-          title: "Enseñar y acompañar",
-          description:
-            "Capacité a compañeros nuevos en cada trabajo y, en el programa Duplas Intergeneracionales, acompañé a mi dupla en el uso de herramientas digitales e IA. Compartir conocimiento acelera al equipo completo, no solo a mí.",
+          title: "Enseño y acompaño",
+          description: "Compartir lo que sé **acelera a todo el equipo**.",
         },
         {
-          title: "Mejora continua",
-          description:
-            "Itero con feedback real: DMAIX pasó de V1 a V2 según lo que pedía el taller, y en Speaknosis estabilicé más de 15 pruebas inestables. Propongo mejoras cuando veo una oportunidad y mido el impacto antes de dar algo por cerrado.",
+          title: "Mejoro con feedback real",
+          description: "Itero y **mido el impacto** antes de dar algo por cerrado.",
         },
       ],
       portrait: {
@@ -359,16 +356,6 @@ export const uiStrings = {
           ],
         },
         {
-          period: "2025 — 2026",
-          heading: "Especialización y certificaciones complementarias",
-          paragraph: "Cursos realizados para fortalecer el perfil técnico:",
-          bullets: [
-            "Angular Basics (Simplilearn).",
-            "HTML y CSS Intensivo: camino hacia React (Udemy).",
-            "Cursos y certificaciones en testing automatizado e integración continua.",
-          ],
-        },
-        {
           period: "2024",
           heading: "Inicio de formación técnico-profesional",
           bullets: [
@@ -429,7 +416,6 @@ export const uiStrings = {
         { label: "Modalidad", value: "Remoto, híbrido o presencial" },
         { label: "Ubicación", value: "Santiago, Chile" },
         { label: "Incorporación", value: "Inmediata" },
-        { label: "Rol", value: "Full Stack y AI Engineering" },
       ],
     },
     contacto: {
@@ -556,6 +542,7 @@ export const uiStrings = {
   en: {
     nav: {
       inicio: "Home",
+      queHago: "What I do",
       stack: "Stack",
       habilidades: "Skills",
       panorama: "Overview",
@@ -583,7 +570,6 @@ export const uiStrings = {
     hero: {
       welcomeTitle: "Kristopher Astudillo",
       subtitle: "Full Stack Developer · AI Engineering",
-      pitch: "I build web applications end to end and use AI to ship them faster and with quality.",
     },
     stackSection: {
       eyebrow: "Tech stack",
@@ -595,6 +581,9 @@ export const uiStrings = {
       metodologia: "Methodology",
       metodologiaValue: "Agile · Kanban boards",
       heading: "Full Stack Developer focused on AI Engineering",
+      eyebrow: "What I do",
+      statement:
+        "I'm a Full Stack developer who enjoys **solving real problems with software**. Before writing code, I make sure I understand what the people using it need. I work with **AI agents** to move faster without cutting corners on quality, and I **explain what I learn simply**.",
       techLine: "React & TypeScript • Java & Spring Boot • AI agents • Spec-driven development",
       paragraph:
         "Full Stack Developer with a solid foundation in React, TypeScript, Java and Spring Boot, focused on growing as an AI Engineer. I have built complete products: an academic matching platform deployed on AWS with Terraform, an AI-powered industrial traceability system tested on the plant floor, and the migration of a static site to React. I work with spec-driven development: I define first what the software must do and how to validate it, then use AI agents (Claude Code, Codex) to implement it faster and with quality, backed by my experience in automated testing with Playwright. I work with agile methodologies and I'm looking to join a development team in a stable, long-term role.",
@@ -633,34 +622,28 @@ export const uiStrings = {
         "Working with people since 2017: it shows in how I communicate, collaborate and design processes.",
       transferable: [
         {
-          title: "Clear communication",
-          description:
-            "I've worked face-to-face with the public since 2017: it taught me to listen and to explain without jargon. Today I translate technical topics for non-technical teams, present live (like at APS EXPO 2026) and document architecture so anyone can pick up the work without friction.",
+          title: "I explain technical work simply",
+          description: "So non-technical teams can **decide with clear information**.",
         },
         {
-          title: "Multidisciplinary teamwork",
-          description:
-            "I've built software alongside industrial engineers, healthcare teams and tech leads. I listen first, understand the problem from their discipline, and then propose: that way the result solves the real need, not just the technical one.",
+          title: "I work across disciplines",
+          description: "**I understand the real problem** before writing code.",
         },
         {
-          title: "Agile methodology · Kanban",
-          description:
-            "I organize my work with agile methodology on Kanban boards: visible tasks, clear priorities, limited work in progress and continuous delivery. In DMAIX, my teammate (an Industrial Civil Engineer) proposed Lean Six Sigma for plant operations; I translated those processes into software and managed development with Kanban. Today at O.inc I work with dailies and Trello alongside the client team.",
+          title: "I organize with Kanban",
+          description: "Visible priorities and **continuous delivery**, no bottlenecks.",
         },
         {
-          title: "Calm under pressure",
-          description:
-            "High-demand shifts in retail and service, plus live events like transcribing 177,000+ words at APS EXPO, taught me to prioritize, stay focused and solve problems without losing the human touch.",
+          title: "I stay calm under pressure",
+          description: "I prioritize and **solve problems live**, like at APS EXPO 2026.",
         },
         {
-          title: "Teaching & mentoring",
-          description:
-            "I trained new coworkers at every job and, in the Intergenerational Duos program, coached my teammate on digital and AI tools. Sharing knowledge speeds up the whole team, not just me.",
+          title: "I teach and support",
+          description: "Sharing what I know **speeds up the whole team**.",
         },
         {
-          title: "Continuous improvement",
-          description:
-            "I iterate on real feedback: DMAIX went from V1 to V2 based on what the shop floor needed, and at Speaknosis I stabilized 15+ flaky tests. I suggest improvements when I spot them and measure impact before calling it done.",
+          title: "I improve with real feedback",
+          description: "I iterate and **measure the impact** before calling it done.",
         },
       ],
       portrait: {
@@ -911,16 +894,6 @@ export const uiStrings = {
           ],
         },
         {
-          period: "2025 — 2026",
-          heading: "Specialization and complementary certifications",
-          paragraph: "Courses taken to strengthen the technical profile:",
-          bullets: [
-            "Angular Basics (Simplilearn).",
-            "Intensive HTML & CSS: the road to React (Udemy).",
-            "Courses and certifications in automated testing and continuous integration.",
-          ],
-        },
-        {
           period: "2024",
           heading: "Start of technical/professional training",
           bullets: [
@@ -981,7 +954,6 @@ export const uiStrings = {
         { label: "Work mode", value: "Remote, hybrid or on-site" },
         { label: "Location", value: "Santiago, Chile" },
         { label: "Start date", value: "Immediate" },
-        { label: "Role", value: "Full Stack and AI Engineering" },
       ],
     },
     contacto: {

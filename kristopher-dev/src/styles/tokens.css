@@ -2,7 +2,7 @@
   /* Los colores viven en themes.css (una paleta por tema). */
 
   /* ── Tipografía ───────────────────────────────────────── */
-  --display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --display: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
 
   /* ── Escala tipográfica fluida ────────────────────────── */

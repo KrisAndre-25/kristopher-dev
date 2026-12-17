@@ -224,15 +224,16 @@ export function AiChat({
         onClick={() => (open ? close() : setOpen(true))}
         aria-expanded={open}
         aria-controls={open ? titleId : undefined}
+        aria-label={open ? s.close : s.triggerLabel}
+        title={open ? s.close : s.triggerLabel}
         style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
         className={cn(
-          "fixed right-4 z-[150] h-12 items-center gap-2 rounded-full border max-lg:[html[data-nav-open]_&]:!hidden border-sky-400/40 bg-neutral-950/90 pl-3.5 pr-4 text-sm font-semibold text-white shadow-[0_0_30px_-8px_rgba(56,189,248,0.6)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400",
+          "fixed right-4 z-[150] h-12 w-12 items-center justify-center rounded-full border max-lg:[html[data-nav-open]_&]:!hidden border-sky-400/40 bg-neutral-950/90 text-white shadow-[0_0_30px_-8px_rgba(56,189,248,0.6)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400",
           // En móvil el panel es pantalla completa y se cierra desde su cabecera.
           open ? "hidden sm:flex" : "flex",
         )}
       >
-        {open ? <IconX className="h-5 w-5" aria-hidden="true" /> : <IconSparkles className="h-5 w-5 text-sky-300" aria-hidden="true" />}
-        <span>{open ? s.close : s.triggerLabel}</span>
+        {open ? <IconX className="h-5 w-5" aria-hidden="true" /> : <IconSparkles className="h-6 w-6 text-sky-300" aria-hidden="true" />}
       </button>
 
       <AnimatePresence>
@@ -275,7 +276,7 @@ export function AiChat({
             <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overflow-x-hidden overscroll-contain px-4 py-4 [-webkit-overflow-scrolling:touch]" aria-live="polite" aria-busy={streaming}>
               <Bubble role="assistant">{s.greeting}</Bubble>
               {s.credit && (
-                <p className="flex items-start gap-1.5 pl-1 text-[0.68rem] leading-snug text-neutral-500">
+                <p className="flex items-start gap-1.5 pl-1 text-xs leading-snug text-neutral-500">
                   <IconCode className="mt-px h-3.5 w-3.5 shrink-0 text-sky-400/80" aria-hidden="true" />
                   {s.credit}
                 </p>
@@ -283,7 +284,7 @@ export function AiChat({
 
               {messages.length === 0 && (
                 <div>
-                  <p className="mb-2 text-[0.7rem] font-medium uppercase tracking-widest text-neutral-500">{s.suggestionsLabel}</p>
+                  <p className="mb-2 text-xs font-medium uppercase tracking-widest text-neutral-500">{s.suggestionsLabel}</p>
                   <ul className="flex flex-wrap gap-2">
                     {s.suggestions.map((q) => (
                       <li key={q}>
@@ -306,7 +307,7 @@ export function AiChat({
                     {m.content || (streaming && i === messages.length - 1 ? <Thinking label={s.thinking} /> : null)}
                   </Bubble>
                   {m.local && m.content && (
-                    <p className="mt-1 pl-1 text-[0.65rem] text-neutral-500">{s.localNote}</p>
+                    <p className="mt-1 pl-1 text-xs text-neutral-500">{s.localNote}</p>
                   )}
                 </div>
               ))}
@@ -354,7 +355,7 @@ export function AiChat({
                   </button>
                 )}
               </div>
-              <p className="mt-2 px-1 text-[0.65rem] leading-snug text-neutral-500">{s.disclaimer}</p>
+              <p className="mt-2 px-1 text-xs leading-snug text-neutral-500">{s.disclaimer}</p>
             </form>
           </motion.div>
         )}

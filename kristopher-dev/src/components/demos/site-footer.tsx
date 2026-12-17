@@ -14,10 +14,11 @@ export function SiteFooter() {
       title: f.navTitle,
       links: [
         { label: t.nav.inicio, href: "#inicio" },
+        { label: t.nav.queHago, href: "#perfil" },
+        { label: t.nav.stack, href: "#tecnologias" },
         { label: t.nav.habilidades, href: "#habilidades" },
         { label: t.nav.proyectos, href: "#proyectos" },
         { label: t.nav.certificaciones, href: "#certificaciones" },
-        { label: t.nav.trayectoria, href: "#trayectoria" },
       ],
     },
     {
@@ -25,7 +26,7 @@ export function SiteFooter() {
       links: [
         { label: "StudyMatch", href: "#proyectos" },
         { label: "DMAIX", href: t.proyectos.dmaix.link, external: true },
-        { label: "Speaknosis", href: "#trayectoria" },
+        { label: "Speaknosis", href: "#proyectos" },
         { label: "Lagartopiedra", href: "https://lagartopiedra.cl", external: true },
         { label: f.repoLabel, href: profile.githubRepo, external: true },
       ],

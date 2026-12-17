@@ -22,7 +22,7 @@ export function LanguageToggle({ className }: { className?: string }) {
     >
       <span
         className={cn(
-          "flex h-6 w-6 items-center justify-center rounded-full bg-white text-[0.6rem] font-bold text-neutral-800 shadow-md transition-transform duration-300 ease-out",
+          "flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs font-bold text-neutral-800 shadow-md transition-transform duration-300 ease-out",
           isEn ? "translate-x-6" : "translate-x-0",
         )}
       >

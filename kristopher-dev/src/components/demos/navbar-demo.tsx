@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   IconHome,
+  IconUser,
   IconTerminal2,
   IconSparkles,
   IconFolderCode,
   IconCertificate,
-  IconRoute,
-  IconWorld,
   IconMail,
   IconChevronDown,
 } from "@tabler/icons-react";
@@ -49,12 +48,11 @@ export function NavbarDemo() {
 
   const items: FloatingDockItem[] = [
     { title: t.nav.inicio, href: "#inicio", icon: <IconHome className={iconClass} /> },
+    { title: t.nav.queHago, href: "#perfil", icon: <IconUser className={iconClass} /> },
     { title: t.nav.stack, href: "#tecnologias", icon: <IconTerminal2 className={iconClass} /> },
     { title: t.nav.habilidades, href: "#habilidades", icon: <IconSparkles className={iconClass} /> },
     { title: t.nav.proyectos, href: "#proyectos", icon: <IconFolderCode className={iconClass} /> },
     { title: t.nav.certificaciones, href: "#certificaciones", icon: <IconCertificate className={iconClass} /> },
-    { title: t.nav.trayectoria, href: "#trayectoria", icon: <IconRoute className={iconClass} /> },
-    { title: t.nav.disponibilidad, href: "#disponibilidad", icon: <IconWorld className={iconClass} /> },
     { title: t.nav.contacto, href: "#contacto", icon: <IconMail className={iconClass} /> },
   ];
 
@@ -165,8 +163,8 @@ export function NavbarDemo() {
 
 /** Secciones que van en la barra; el resto entra en "Más". Inicio lo cubre
  *  el logo y Contacto el botón "Hablemos", así la barra respira. */
-const PRIMARY = ["#tecnologias", "#habilidades", "#proyectos", "#trayectoria"];
-const SECONDARY = ["#certificaciones", "#disponibilidad"];
+const PRIMARY = ["#perfil", "#tecnologias", "#habilidades", "#proyectos", "#certificaciones"];
+const SECONDARY: string[] = [];
 
 function NavLinks({ items, activeHref }: { items: FloatingDockItem[]; activeHref: string }) {
   const { language } = useLanguage();
@@ -193,7 +191,7 @@ function NavLinks({ items, activeHref }: { items: FloatingDockItem[]; activeHref
 
   const linkClass = (active: boolean) =>
     cn(
-      "relative flex h-10 items-center whitespace-nowrap px-3.5 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 xl:px-4",
+      "group/link relative flex h-10 items-center whitespace-nowrap px-2.5 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 xl:px-4",
       active ? "text-white" : "text-neutral-400 hover:text-white",
     );
 
@@ -201,8 +199,16 @@ function NavLinks({ items, activeHref }: { items: FloatingDockItem[]; activeHref
     <motion.span
       layoutId="nav-underline"
       aria-hidden="true"
-      className="absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-blue-400 xl:inset-x-4"
+      className="absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full bg-blue-400 xl:inset-x-4"
       transition={{ type: "spring", stiffness: 420, damping: 34 }}
+    />
+  );
+
+  // Subrayado del hover: se dibuja de izquierda a derecha y al salir se retira hacia la derecha
+  const hoverLine = (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-2.5 -bottom-0.5 h-[2px] origin-right scale-x-0 rounded-full bg-gradient-to-r from-sky-300 via-blue-400 to-blue-600 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:origin-left group-hover/link:scale-x-100 group-focus-visible/link:origin-left group-focus-visible/link:scale-x-100 motion-reduce:transition-none xl:inset-x-4"
     />
   );
 
@@ -215,12 +221,13 @@ function NavLinks({ items, activeHref }: { items: FloatingDockItem[]; activeHref
             <li key={item.href} className="relative">
               <a href={item.href} aria-current={isActive ? "true" : undefined} className={linkClass(isActive)}>
                 {item.title}
-                {isActive && underline}
+                {isActive ? underline : hoverLine}
               </a>
             </li>
           );
         })}
 
+        {secondary.length > 0 && (
         <li ref={moreRef} className="relative">
           <button
             type="button"
@@ -234,7 +241,7 @@ function NavLinks({ items, activeHref }: { items: FloatingDockItem[]; activeHref
               className={cn("h-3.5 w-3.5 transition-transform duration-200", open && "rotate-180")}
               aria-hidden="true"
             />
-            {moreActive && underline}
+            {moreActive ? underline : hoverLine}
           </button>
 
           {open && (
@@ -268,6 +275,7 @@ function NavLinks({ items, activeHref }: { items: FloatingDockItem[]; activeHref
             </motion.ul>
           )}
         </li>
+        )}
       </ul>
     </nav>
   );

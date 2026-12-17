@@ -104,7 +104,7 @@ export function AsciiPhoto({
       role="img"
       aria-label={alt}
       style={{ width, height }}
-      className={cn("block", className)}
+      className={cn("ascii-photo block", className)}
     />
   );
 }

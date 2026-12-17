@@ -1,8 +1,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ShieldCheck, ExternalLink, FileText, X } from "lucide-react";
+import { ExternalLink, FileText, X } from "lucide-react";
 import type { Cert } from "@/data/content";
 import { useContent } from "@/data/useContent";
+import { MIcon } from "@/components/ui/m-icon";
 import { useUiStrings } from "@/data/ui-strings";
 import { useOutsideClick } from "@/hooks/use-outside-click";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -64,32 +65,43 @@ export function CertificationsDemo() {
           style={{ backgroundImage: `linear-gradient(to left, ${EDGE_FADE})` }}
         />
         {/* Capa de texto: no intercepta clics, así llegan a los certificados */}
-        <div className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-between pb-6 pt-10 text-center">
-          <SectionHeading number="04" eyebrow={t.certificaciones.eyebrow} className="px-4" />
-          <p className="px-6 font-mono text-[0.7rem] uppercase tracking-widest text-neutral-300">
+        <div className="pointer-events-none relative z-10 flex h-full flex-col items-start justify-between pb-6 pt-10 text-left">
+          <SectionHeading number="05" icon="verified" eyebrow={t.certificaciones.eyebrow} />
+          <p className="mx-auto flex w-full max-w-6xl items-center gap-2 font-mono text-xs uppercase tracking-widest text-neutral-300">
             {t.certificaciones.gridHint}
           </p>
         </div>
       </TiltedGridHero>
 
       {/* Lista accesible (teclado y lectores de pantalla) con los mismos destinos */}
-      <nav aria-label={t.certificaciones.listLabel} className="border-t border-white/10 px-4 py-6">
-        <ul className="mx-auto grid max-w-5xl grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      <nav aria-label={t.certificaciones.listLabel} className="py-10 md:py-12">
+        {/* Un ícono por certificado, sin tarjeta: debajo, quién lo emite */}
+        <ul className="mx-auto grid max-w-6xl grid-cols-3 gap-x-3 gap-y-8 px-6 sm:gap-x-6 lg:grid-cols-6">
           {certifications.map((cert) => (
-            <li key={cert.id} className="flex">
-              {/* Todas las tarjetas: mismo alto, padding y alineación */}
+            <li key={cert.id} className="flex items-start justify-center">
               <button
                 type="button"
                 onClick={() => setActive(cert)}
-                className="flex h-[5.25rem] w-full items-center gap-3 rounded-2xl border border-white/10 bg-neutral-900/70 px-4 py-3 text-left transition hover:-translate-y-0.5 hover:border-sky-400/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                aria-label={`${cert.name}, ${cert.org}`}
+                title={cert.name}
+                className="group flex w-full flex-col items-center gap-3 rounded-3xl p-2 text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
               >
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-mono text-[0.62rem] uppercase tracking-widest text-sky-400">{cert.org}</span>
-                  <span className="mt-1 line-clamp-2 text-sm font-medium leading-snug text-neutral-100 [text-wrap:balance]">{cert.name}</span>
+                <span className="relative transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-105 motion-reduce:group-hover:translate-y-0">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-full bg-sky-500 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-40"
+                  />
+                  <MIcon
+                    name="workspace_premium"
+                    className="relative !text-[4rem] text-sky-400 [font-variation-settings:'FILL'_1,'wght'_500,'GRAD'_0,'opsz'_48] sm:!text-[4.75rem]"
+                  />
                 </span>
-                {cert.verifyUrl && (
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" aria-label={t.certificaciones.verificable} />
-                )}
+                <span className="flex flex-col gap-1">
+                  <span className="text-base font-semibold leading-tight text-neutral-200 sm:text-lg">{cert.org.split(" · ")[0]}</span>
+                  {cert.org.includes(" · ") && (
+                    <span className="text-xs leading-snug text-neutral-500 [text-wrap:balance]">{cert.org.split(" · ").slice(1).join(" · ")}</span>
+                  )}
+                </span>
               </button>
             </li>
           ))}
@@ -168,7 +180,7 @@ function CertModal({
             <h3 id={titleId} className="mt-1 text-xl font-semibold text-white">
               {cert.name}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+            <p className="mt-2 text-base leading-[1.7] text-neutral-300">
               {cert.summary}
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
