@@ -29,6 +29,9 @@ const ProjectCardsDemo = lazy(() =>
 const CertificationsDemo = lazy(() =>
   import("./components/demos/certifications-demo").then((m) => ({ default: m.CertificationsDemo })),
 );
+const MomentsDemo = lazy(() =>
+  import("./components/demos/moments-demo").then((m) => ({ default: m.MomentsDemo })),
+);
 const ContactDemo = lazy(() =>
   import("./components/demos/contact-demo").then((m) => ({ default: m.ContactDemo })),
 );
@@ -128,6 +131,13 @@ export default function App() {
               <CertificationsDemo />
             </Suspense>            </SectionReveal>
           </section>
+
+          {/* Momentos: fotos para arrastrar, sin título ni lugar en el menú */}
+          <div aria-label="Momentos" role="group">
+            <Suspense fallback={null}>
+              <MomentsDemo />
+            </Suspense>
+          </div>
 
           <section id="contacto" className="px-6 py-20 sm:py-24">
             <SectionReveal>

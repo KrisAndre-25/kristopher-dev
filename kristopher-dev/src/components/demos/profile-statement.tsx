@@ -17,7 +17,7 @@ export function ProfileStatement() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="text-[clamp(1.7rem,5.4vw,3.6rem)] font-normal leading-[1.3] tracking-tight text-neutral-300 [text-wrap:pretty]"
+        className="text-[clamp(1.45rem,3.6vw,2.75rem)] font-normal leading-[1.35] tracking-tight text-neutral-300 [text-wrap:pretty]"
       >
         {p.statement.split("**").map((part, i) =>
           i % 2 ? (
