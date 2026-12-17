@@ -88,16 +88,16 @@ export const uiStrings = {
           description: "Para que equipos no técnicos **decidan con información clara**.",
         },
         {
+          title: "Me adapto rápido",
+          description: "Nuevo equipo, stack o prioridad: **aporto desde el primer día**.",
+        },
+        {
           title: "Trabajo con otras disciplinas",
           description: "**Entiendo el problema real** antes de escribir código.",
         },
         {
           title: "Organizo con Kanban",
           description: "Prioridades visibles y **entregas continuas**, sin cuellos de botella.",
-        },
-        {
-          title: "Mantengo la calma bajo presión",
-          description: "Priorizo y **resuelvo en vivo**, como en la EXPO APS 2026.",
         },
         {
           title: "Enseño y acompaño",
@@ -626,16 +626,16 @@ export const uiStrings = {
           description: "So non-technical teams can **decide with clear information**.",
         },
         {
+          title: "I adapt quickly",
+          description: "New team, stack or priority: **I contribute from day one**.",
+        },
+        {
           title: "I work across disciplines",
           description: "**I understand the real problem** before writing code.",
         },
         {
           title: "I organize with Kanban",
           description: "Visible priorities and **continuous delivery**, no bottlenecks.",
-        },
-        {
-          title: "I stay calm under pressure",
-          description: "I prioritize and **solve problems live**, like at APS EXPO 2026.",
         },
         {
           title: "I teach and support",
