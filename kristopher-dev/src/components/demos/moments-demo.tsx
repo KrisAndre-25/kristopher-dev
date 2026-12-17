@@ -81,7 +81,7 @@ export function MomentsDemo() {
       className="relative h-[55rem] w-full overflow-hidden md:h-[46rem]"
     >
       <p className="absolute left-1/2 top-1/2 w-full max-w-md -translate-x-1/2 -translate-y-1/2 px-6 text-center text-2xl font-black text-neutral-500 md:text-4xl">
-        {en ? "Moments where I grew into what I do today." : "Momentos en los que crecí como lo que hoy soy."}
+        {en ? "Moments that shaped me." : "Momentos que me formaron."}
       </p>
       {!touch && (
         <p
