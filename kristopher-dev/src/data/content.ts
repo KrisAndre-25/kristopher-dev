@@ -16,7 +16,7 @@ export const profile = {
     "https://www.linkedin.com/in/kristopher-astudillo-dur%C3%A1n-b69083312/",
   github: "https://github.com/KrisAndre-25",
   githubRepo: "https://github.com/KrisAndre-25/kristopher-dev",
-  portfolio: "https://kristopher-astudillo-portfolio.netlify.app/",
+  portfolio: "https://kristopher-astudillo.vercel.app/",
   photo: "kristopher.jpg",
   cv: "/cv/CV_Kristopher_Astudillo.pdf",
   cvName: "CV-Kristopher-Astudillo.pdf",
@@ -613,7 +613,7 @@ export const intents: Intent[] = [
     keys: ["contacto", "contactar", "correo", "email", "mail", "gmail", "escribir", "hablar", "comunicar"],
     question: "¿Cómo lo contacto?",
     answer:
-      "Por correo a kristopherastudillo@gmail.com, por WhatsApp al +56 9 5090 2425, o por LinkedIn. Los botones están en la sección de Contacto, al final de la página. También puedes compartir este portafolio: kristopher-astudillo-portfolio.netlify.app. Responde el mismo día.",
+      "Por correo a kristopherastudillo@gmail.com, por WhatsApp al +56 9 5090 2425, o por LinkedIn. Los botones están en la sección de Contacto, al final de la página. También puedes compartir este portafolio: kristopher-astudillo.vercel.app. Responde el mismo día.",
     suggested: true,
   },
   {

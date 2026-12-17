@@ -15,3 +15,7 @@ debug.log
 # Copias locales y material que no es parte del sitio
 /kristopher-dev/
 /plugins/
+
+
+.vercel
+.env*

@@ -5,13 +5,13 @@
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Netlify](https://img.shields.io/badge/Netlify-Deployed-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
 **Portafolio profesional: Full Stack con foco en AI Engineering. Desarrollado con Claude Code.**
 Interfaces rápidas, accesibles y con una experiencia de usuario cuidada.
 
-[**🚀 Ver sitio en vivo**](https://kristopher-astudillo-portfolio.netlify.app) · [Reportar un bug](https://github.com/KrisAndre-25/kristopher-dev/issues)
+[**🚀 Ver sitio en vivo**](https://kristopher-astudillo.vercel.app) · [Reportar un bug](https://github.com/KrisAndre-25/kristopher-dev/issues)
 
 </div>
 
@@ -40,7 +40,7 @@ presentacionales y reciben ese contenido como props, organizados en:
 |---|---|---|
 | React 18 | Tailwind CSS + `tailwindcss-animate` | Vite (bundler) |
 | TypeScript | Framer Motion / Motion | ESLint / `tsc` |
-| Netlify Functions (Groq) | Tabler Icons & Lucide Icons | Netlify (CI/CD) |
+| Vercel Functions (Groq) | Tabler Icons & Lucide Icons | Vercel |
 | — | — | Git Flow + Conventional Commits |
 | — | — | Claude Code (agente, skills, MCP) |
 
@@ -50,7 +50,7 @@ presentacionales y reciben ese contenido como props, organizados en:
 - 📅 **Timeline responsivo** — recorrido de experiencia laboral y stack técnico que se adapta de escritorio a móvil sin perder legibilidad.
 - 📄 **Descarga directa de CV** — botón en el Hero y en Contacto que descarga el PDF actualizado sin salir del sitio.
 - 🌐 **Contenido bilingüe (ES/EN)** — sistema de i18n propio sobre un único archivo de contenido por idioma.
-- 🤖 **Chat con IA** — Netlify Function con Groq (GPT-OSS); si no responde, contesta con respuestas preparadas. Límite por IP y por sesión; la key nunca llega al navegador.
+- 🤖 **Chat con IA** — función serverless en Vercel con Groq (GPT-OSS); si no responde, contesta con respuestas preparadas. Límite por IP y por sesión; la key nunca llega al navegador.
 - ♿ **Accesibilidad cuidada** — contraste AA, foco visible, navegación por teclado y soporte de `prefers-reduced-motion` en todas las animaciones.
 
 ## 🚀 Guía de ejecución local

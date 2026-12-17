@@ -25,7 +25,7 @@ export const profile = {
     "https://www.linkedin.com/in/kristopher-astudillo-dur%C3%A1n-b69083312/",
   github: "https://github.com/KrisAndre-25",
   githubRepo: "https://github.com/KrisAndre-25/kristopher-dev",
-  portfolio: "https://kristopher-astudillo-portfolio.netlify.app/",
+  portfolio: "https://kristopher-astudillo.vercel.app/",
   photo: "kristopher.jpg",
   cv: "/cv/CV_Kristopher_Astudillo.pdf",
   cvName: "CV-Kristopher-Astudillo.pdf",
@@ -556,7 +556,7 @@ export const intents: Intent[] = [
     keys: ["contact", "reach", "email", "mail", "gmail", "write", "talk", "get in touch"],
     question: "How do I contact him?",
     answer:
-      "By email at kristopherastudillo@gmail.com, by WhatsApp at +56 9 5090 2425, or via LinkedIn. The buttons are in the Contact section, at the bottom of the page. You can also share this portfolio: kristopher-astudillo-portfolio.netlify.app. He replies the same day.",
+      "By email at kristopherastudillo@gmail.com, by WhatsApp at +56 9 5090 2425, or via LinkedIn. The buttons are in the Contact section, at the bottom of the page. You can also share this portfolio: kristopher-astudillo.vercel.app. He replies the same day.",
     suggested: true,
   },
   {

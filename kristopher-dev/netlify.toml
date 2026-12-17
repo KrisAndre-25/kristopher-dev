@@ -7,6 +7,13 @@
 [functions]
   directory = "netlify/functions"
 
+# El sitio llama a /api/chat (la ruta de Vercel); en Netlify se redirige a la función.
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

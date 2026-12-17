@@ -32,7 +32,7 @@ export type AiChatStrings = {
   };
 };
 
-const ENDPOINT = "/.netlify/functions/chat";
+const ENDPOINT = "/api/chat";
 const MAX_CHARS = 1000;
 /** Tope por pestaña, además del límite por IP del servidor: protege la cuota. */
 const SESSION_MAX = 30;

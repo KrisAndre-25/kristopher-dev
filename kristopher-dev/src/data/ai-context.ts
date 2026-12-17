@@ -5,7 +5,7 @@
  *
  * Solo datos y texto: este archivo no debe importar React ni nada del navegador.
  */
-import { profile, project, experience, stackGroups, certifications, levelLabel } from "./content";
+import { profile, project, experience, stackGroups, certifications, levelLabel } from "./content.js";
 
 const speaknosis = experience[0];
 

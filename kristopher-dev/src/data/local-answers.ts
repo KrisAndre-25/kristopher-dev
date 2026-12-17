@@ -6,8 +6,8 @@
  *
  * Solo datos y lógica: no importa React ni nada del navegador.
  */
-import { intents as intentsEs, assistantFallback as fallbackEs } from "./content";
-import { intents as intentsEn, assistantFallback as fallbackEn } from "./content.en";
+import { intents as intentsEs, assistantFallback as fallbackEs } from "./content.js";
+import { intents as intentsEn, assistantFallback as fallbackEn } from "./content.en.js";
 
 type Intent = { keys: string[]; answer: string };
 
