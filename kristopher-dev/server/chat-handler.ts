@@ -31,6 +31,7 @@ const GROQ_DEFAULT_MODEL = "openai/gpt-oss-120b";
 const GROQ_FALLBACK_MODELS = ["openai/gpt-oss-20b"];
 
 const MAX_MESSAGE_CHARS = 1000;
+const MAX_ASSISTANT_CHARS = 2500;
 const MAX_TURNS = 16;
 const MAX_TOTAL_CHARS = 8000;
 const MAX_OUTPUT_TOKENS = 1600;
@@ -107,14 +108,21 @@ function parseMessages(body: unknown): ChatMessage[] | null {
     const role = (m as ChatMessage)?.role;
     const content = (m as ChatMessage)?.content;
     if ((role !== "user" && role !== "assistant") || typeof content !== "string") return null;
-    const text = content.trim();
-    if (!text || text.length > MAX_MESSAGE_CHARS) return null;
+    let text = content.trim();
+    if (!text) return null;
+    // Las preguntas del visitante tienen tope; las respuestas del asistente
+    // pueden ser largas, así que se recortan en vez de rechazar la conversación.
+    if (text.length > MAX_MESSAGE_CHARS) {
+      if (role === "user") return null;
+      text = text.slice(0, MAX_ASSISTANT_CHARS);
+    }
     return { role, content: text } as ChatMessage;
   });
   if (messages.some((m) => m === null)) return null;
   const valid = messages as ChatMessage[];
   if (valid[valid.length - 1].role !== "user") return null;
-  if (valid.reduce((n, m) => n + m.content.length, 0) > MAX_TOTAL_CHARS) return null;
+  // Si la conversación crece demasiado, se olvidan los mensajes más antiguos.
+  while (valid.length > 1 && valid.reduce((n, m) => n + m.content.length, 0) > MAX_TOTAL_CHARS) valid.shift();
   // La conversación debe empezar con el usuario.
   while (valid.length && valid[0].role !== "user") valid.shift();
   return valid.length ? valid : null;
