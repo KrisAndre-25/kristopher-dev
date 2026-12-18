@@ -13,13 +13,14 @@ const { PDFDocument } = require("pdf-lib");
 
 /** Metadatos que leen los ATS y buscadores de documentos (Chromium solo copia el <title>). */
 const META = {
-  title: "CV Kristopher Astudillo - Desarrollador Full Stack y AI Engineer",
+  title: "CV Kristopher Astudillo - Desarrollador Full Stack y Desarrollador de Software",
   author: "Kristopher André Astudillo Durán",
-  subject: "Curriculum vitae - Desarrollador Full Stack, AI Engineer",
+  subject: "Curriculum vitae - Desarrollador Full Stack, Desarrollador de Software, Desarrollo con IA",
   keywords: [
-    "Desarrollador Full Stack", "AI Engineer", "Spec-Driven Development", "React", "TypeScript",
-    "JavaScript", "Java", "Spring Boot", "Node.js", "PostgreSQL", "AWS", "Terraform", "Docker",
-    "Playwright", "QA Automation", "Claude Code", "Figma", "Scrum", "Kanban",
+    "Desarrollador Full Stack", "Desarrollador de Software", "Software Engineer", "Frontend", "Backend",
+    "React", "TypeScript", "JavaScript", "Java", "Spring Boot", "Node.js", "API REST", "SQL", "PostgreSQL",
+    "AWS", "Docker", "Terraform", "Inteligencia Artificial", "Agentes de IA", "LLM", "Claude Code",
+    "Playwright", "Agile", "Scrum", "Kanban",
   ],
 };
 
