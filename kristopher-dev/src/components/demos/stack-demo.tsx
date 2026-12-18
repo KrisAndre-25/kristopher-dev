@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { useContent } from "@/data/useContent";
 import { useUiStrings } from "@/data/ui-strings";
-import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Level } from "@/data/content";
 
@@ -68,11 +67,16 @@ function StackRow({ title, items }: { title: string; items: Tool[] }) {
       onPointerEnter={enter}
       onPointerLeave={leave}
       data-active={active}
-      className={cn(
-        "relative grid items-center gap-5 border-b border-white/10 px-1 py-7 transition-[translate,padding,box-shadow] duration-300 ease-out md:grid-cols-[0.7fr_1.6fr] md:gap-10 md:py-9",
-        active && "z-10 -translate-y-2 px-5 shadow-[0_22px_50px_-10px_rgba(37,99,235,0.5)] md:px-7 motion-reduce:translate-y-0",
-      )}
+      // La fila no se mueve: es la zona que detecta el cursor. Si subiera con el hover,
+      // en el borde inferior el cursor quedaría fuera y el efecto parpadearía.
+      className={cn("relative border-b border-white/10", active && "z-10")}
     >
+      <div
+        className={cn(
+          "pointer-events-none relative grid items-center gap-5 px-1 py-7 transition-[translate,padding,box-shadow] duration-300 ease-out md:grid-cols-[0.7fr_1.6fr] md:gap-10 md:py-9",
+          active && "-translate-y-2 px-5 shadow-[0_22px_50px_-10px_rgba(37,99,235,0.5)] md:px-7 motion-reduce:translate-y-0",
+        )}
+      >
       {/* Relleno que entra desde arriba o desde abajo */}
       <span
         aria-hidden="true"
@@ -114,14 +118,7 @@ function StackRow({ title, items }: { title: string; items: Tool[] }) {
           );
         })}
       </ul>
-      {/* Flecha que entra al encenderse, como en Lagarto Rock */}
-      <ArrowRight
-        aria-hidden="true"
-        className={cn(
-          "absolute right-5 top-7 h-7 w-7 text-[#fff] transition-[opacity,translate] duration-300 md:top-1/2 md:-translate-y-1/2",
-          active ? "opacity-100" : "-translate-x-4 opacity-0",
-        )}
-      />
+      </div>
     </li>
   );
 }
